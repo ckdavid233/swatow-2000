@@ -3,7 +3,8 @@
 import numpy as np
 from PIL import Image, ImageFilter
 from lettering import canvas, rule, glyph, block, seal, finish, SONG, DARK
-from edit import SRC, DELIVERY, NAME
+from edit import SRC, DELIVERY, NAME, MASTER, COUNT, FPS
+from master import take_still
 from print_stock import apply, PRINT
 
 SCALE = 2
@@ -27,13 +28,16 @@ def proof():
     rule(ink, 51, 1029, 159, BROWN, 0.868)
 
     def panel(n, x, y, w, h, mid, detail=None):
-        with Image.open(SRC / f"{n:05d}.jpg") as pic:
+        frame, graded = take_still(SRC, MASTER, n, COUNT, FPS)
+        with frame as pic:
             q = pic.width
             size = round(h / w * q)
             top = max(0, min(pic.height - size, round(pic.height * mid - 0.5 * size)))
             plate = pic.crop((0, top, q, top + size))
             plate = plate.resize((w * dpi, h * dpi), Image.Resampling.LANCZOS)
-        plate = apply(plate, 1.076).filter(ImageFilter.UnsharpMask(1.12, 26, 3))
+        if not graded:
+            plate = apply(plate, 1.076)
+        plate = plate.filter(ImageFilter.UnsharpMask(1.12, 26, 3))
         paper.paste(plate, (x * dpi, y * dpi))
         if detail:
             block(ink, detail, x + w / 2, y + h + 29, 25, 3.1, SONG, DARK, 0.34)

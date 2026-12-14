@@ -5,7 +5,8 @@ from zipfile import ZipFile, ZIP_STORED
 import json
 import os
 from PIL import Image, ImageFilter
-from edit import NAME, REEL, DELIVERY, SRC
+from edit import NAME, REEL, DELIVERY, SRC, MASTER, COUNT, FPS
+from master import take_still
 from lettering import canvas, block, glyph, seal, rule, finish, LIGHT, DARK, SONG
 from print_stock import apply, PRINT
 
@@ -51,11 +52,10 @@ def typography(colour, variant, scale):
 
 
 def shot(n, scale=2):
-    with Image.open(SRC / f"{n:05d}.jpg") as f:
-        img = f.convert("RGB")
+    img, graded = take_still(SRC, MASTER, n, COUNT, FPS)
     if scale != 2:
         img = img.resize((1080 * scale, 1920 * scale), Image.Resampling.LANCZOS)
-    colour = apply(img, 1.12)
+    colour = img if graded else apply(img, 1.12)
     colour = colour.filter(ImageFilter.UnsharpMask(radius=0.84 * scale, percent=28, threshold=3))
     return colour
 

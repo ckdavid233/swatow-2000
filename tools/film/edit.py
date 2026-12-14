@@ -5,13 +5,13 @@ master. Keep the picture in 4:4:4 until after the lettering. All in and out
 points refer to frame numbers on the 30 Hz camera timeline.
 """
 import argparse
-import os
 import subprocess as sp
 from pathlib import Path
 from time import perf_counter
 from PIL import Image
 import soundfile as sf
 from lettering import ART, ROOT, plates
+from master import inspect_master, signal_rec709
 from print_stock import PRINT, cube
 
 FPS, COUNT = 30, 900
@@ -24,12 +24,23 @@ MASTER = DELIVERY / (NAME + "-4K无字版.mp4")
 
 
 def check_negative(start, end, src=SRC):
+    if src.is_file():
+        inspect_master(src, COUNT, FPS)
+    else:
+        check_stills(src, start, end)
+    check_mix(start, end)
+
+
+def check_stills(src, start, end):
     for n in range(start, end):
         frame = src / f"{n:05d}.jpg"
         with Image.open(frame) as pic:
             if not (pic.format == "JPEG" and pic.size == (2160, 3840)):
                 raise ValueError(f"Source frame {n} is {pic.format}, {pic.size}")
             pic.verify()
+
+
+def check_mix(start, end):
     sound = sf.info(str(WAV))
     if not (sound.samplerate == 48000 and sound.frames == 48000 * COUNT // FPS and sound.channels == 2):
         raise ValueError("Unexpected audio format or duration")
@@ -69,20 +80,27 @@ def encode(dest, start=0, end=COUNT, clean=False, quick=False, src=SRC):
         "-xerror",
         "-filter_complex_threads",
         "6",
-        "-threads",
-        "3",
-        "-framerate",
-        str(FPS),
-        "-start_number",
-        str(start),
-        "-i",
-        str(src / "%05d.jpg"),
-        "-ss",
-        f"{start/FPS:.9f}",
-        "-i",
-        str(WAV),
     ]
-    graph = [f"[0:v]{colour(width)},setpts=PTS-STARTPTS[stock]"]
+    if src.is_file():
+        if clean or dest == src.resolve():
+            raise ValueError("A graded master can only feed a separate subtitled edit")
+        cmd += ["-threads", "6", "-ss", f"{start/FPS:.9f}", "-i", str(src.resolve())]
+        # Do not apply the print LUT twice or tag the Rec.709 source as JPEG.
+        stock = f"scale={width}:{width*16//9}:in_range=tv:out_range=tv:in_color_matrix=bt709:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv444p,setsar=1"
+    else:
+        cmd += [
+            "-threads",
+            "3",
+            "-framerate",
+            str(FPS),
+            "-start_number",
+            str(start),
+            "-i",
+            str(src.resolve() / "%05d.jpg"),
+        ]
+        stock = colour(width)
+    cmd += ["-ss", f"{start/FPS:.9f}", "-i", str(WAV)]
+    graph = [f"[0:v]{stock},setpts=PTS-STARTPTS[stock]"]
     base = "stock"
     seen = 0
     for layer in [] if clean else plates():
@@ -181,18 +199,25 @@ def encode(dest, start=0, end=COUNT, clean=False, quick=False, src=SRC):
                 print(f"{n:4}/{frames} frames  {perf_counter()-start_time:6.1f}s", flush=True)
         if proc.wait() != 0:
             raise RuntimeError("Encode failed")
-    os.replace(partial, dest)
+    signal_rec709(partial, dest)
     print(f"{dest.name} {dest.stat().st_size/1e6:.2f} MB", flush=True)
     return dest
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("clean", "release", "both", "check"))
+    ap.add_argument("mode", choices=("clean", "release", "both", "check", "tags"))
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--stop", type=int, default=155)
     ap.add_argument("--source", type=Path, default=SRC)
     args = ap.parse_args()
+    if args.mode == "tags":
+        for p in (REEL, MASTER):
+            if p.is_file():
+                signal_rec709(p, p)
+        return
+    if args.source.is_file() and args.mode in ("clean", "both"):
+        ap.error("Choose check or release when reading a graded master")
     if args.mode == "check":
         encode(PRINT / "proof.mp4", args.start, args.stop, False, True, args.source)
     if args.mode in ("release", "both"):

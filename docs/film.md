@@ -61,4 +61,18 @@ python tools/film/publish.py
 python tools/film/album.py
 ```
 
-验片程序逐帧检查时间戳、画面变化、亮度和帧数，并检测声道、采样率、整片响度和真峰值。应再查看 `build/print` 下的两张分镜表并播放检查。只有校验过的发布版会进入压缩包。包内有成片、封面及发布文案。4K 无字版单独保存。`album.py` 另出一张 3∶4 的《搭建手记》，只用成片中的原始镜头。
+验片程序逐帧检查时间戳、画面变化、亮度和帧数，并检测声道、采样率、整片响度和真峰值。应再查看 `build/print` 下的两张分镜表并播放检查。只有校验过的发布版会进入压缩包。包内有成片、封面及发布文案。4K 无字版单独保存。`album.py` 另出一张 3∶4 的《搭建手记》，只用成片中的镜头。
+
+## 清理取景帧之后修改字卡或音乐
+
+保留 `dist/film` 中的 4K 无字版和 `build/mix/open-again.wav` 即可修改字幕。音轨也可以通过 `mix.py` 重新生成。下例复用已经调色的画面，不再重复应用查找表。封面和搭建手记也能从无字版按帧号提取画面。
+
+```powershell
+$master = 'dist/film/汕头小公园·再转一圈-4K无字版.mp4'
+python tools/film/edit.py check --source $master --start 489 --stop 549
+python tools/film/edit.py release --source $master
+python tools/film/qc.py release
+python tools/film/publish.py
+```
+
+修改模型或相机仍需按上面的步骤重新取景。
