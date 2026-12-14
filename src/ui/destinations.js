@@ -5,6 +5,7 @@ import { $, $$, TAU, clip } from '../render/device.js'
 import { hudState, playClock, sceneAssets } from '../runtime/state.js'
 import { activePanel, applyWeather, coarse, shortcutHint, showPanel, toast, warp } from './panel.js'
 import { inspection, leaveSteps } from './layers.js'
+import { inHall, inStairs, toHall, cabSpace, STORE } from '../shared/department.js'
 
 // Real local metres; cut between the unmodelled streets, never draw a fictitious route.
 const places = [
@@ -28,15 +29,70 @@ const places = [
     390,
     '客厅',
   ],
+  [
+    '百货营业厅',
+    410,
+    ...passage('hall', 0.05, -4.96),
+    'hall',
+    '安平路 · 穿过木门，在楼下看看老柜台',
+    411,
+    '内厅',
+  ],
+  [
+    '老电梯',
+    412,
+    ...passage('hall', -2.77, -15.19),
+    'hall',
+    '对着电梯按 E，进轿厢再按一次选楼层',
+    416,
+    '二楼',
+  ],
+  [
+    '哈哈镜',
+    414,
+    ...passage('hall', 4.63, -16.364),
+    'hall',
+    '走楼梯到半层，按 E 看看镜子里的骑楼',
+    413,
+    '楼梯口',
+  ],
+  [
+    '百货二楼',
+    415,
+    ...passage('hall', 5.32, -8.02),
+    'hall',
+    '针织与玩具 · 从天井看吊灯，转身望街心',
+    417,
+    '窗外',
+  ],
+  [
+    '发条小巴',
+    419,
+    ...passage('hall', 9.741, -11.617),
+    'hall',
+    '二楼玩具柜 · 对着微缩小公园按 E 上发条',
+    420,
+    '近处',
+  ],
+  [
+    '收音机柜台',
+    422,
+    ...passage('hall', -2.746, -7.499),
+    'hall',
+    '一楼家电柜 · 按 E 转动调频旋钮，听一段小曲',
+    426,
+    '过道',
+  ],
 ]
 const placeZones = {
+  hall: [...passage('hall', 0, -9.45), 39.1, '百货大楼 · 营业厅'],
   centre: [-3.813, -1.573, 116, '街心与骑楼'],
   guoping: [1.815, -79.421, 47, '国平路'],
   xinguan: [134.049, 36.766, 52, '新关街'],
   post: [16.557, 265.25, 63, '外马路'],
   home: [27.394, -1.623, 15.53, '骑楼二楼'],
 }
-const miniWidth = { centre: 61, guoping: 42, xinguan: 37, post: 47, home: 13.6 }
+const miniWidth = { hall: 29.8, centre: 61, guoping: 42, xinguan: 37, post: 47, home: 13.6 }
 let nextPlace = 0,
   otherView = false,
   area = '',
@@ -52,6 +108,7 @@ const skyPicks = [
   ['月夜', '#111d2b,#263451 64%,#ac834a'],
 ]
 function zoneHere() {
+  if (inHall(eye.x, eye.z, player.deck ? 4.16 : 0.224)) return 'hall'
   return player.room
     ? 'home'
     : eye.z > 163
@@ -65,6 +122,12 @@ function zoneHere() {
 function districtName(x, z) {
   const radial = Math.hypot(x, z)
   if (player.room) return '中秋家宴'
+  if (inHall(x, z, player.deck ? 4.16 : 0.224)) {
+    const [u, v] = toHall(x, z)
+    if (cabSpace(u, v)) return '百货大楼 · 电梯'
+    if (inStairs(u, v)) return v < -14.18 ? '半楼 · 哈哈镜' : '百货大楼 · 楼梯'
+    return player.deck ? '百货大楼 · 二楼' : '百货大楼 · 一楼'
+  }
   if (radial < 6.48) return '中山纪念亭'
   if (radial < 12.33) return '小公园街心'
   if (z > 163) return localPlace('post', x, z)[1] < -2.9 ? '邮政营业厅' : '外马路 · 邮局前'
@@ -83,8 +146,10 @@ function districtName(x, z) {
   if (x > 18.2 && z > -7) return '沿街铺面'
   return '汕头小公园'
 }
-const bayOf = (z) => (z === 'guoping' ? 'centre' : z)
+const bayOf = (z) => (z === 'guoping' || z === 'hall' ? 'centre' : z)
 function canWalk(j) {
+  const k = otherView && places[j][6] ? places[j][6] : places[j][1]
+  if (player.deck !== Number([415, 416, 417, 419, 420].includes(k)) || k === 414) return false
   return bayOf(zoneHere()) === bayOf(places[j][4])
 }
 function setDestination(i, alternate = false) {
@@ -145,6 +210,10 @@ function paperPins(zone, w, h, x0, z0, s) {
         5: [-1.4, -5.3],
         8: [6.1, -4.7],
       }[j] || [0, 0]
+    if (zone === 'hall')
+      [dx, dy] = { 12: [7, 6], 13: [-5, 7], 14: [-6, -7], 15: [5, 1], 16: [-7, -3], 17: [-3, 10] }[j] || [
+        0, 0,
+      ]
     if (zone === 'post') [dx, dy] = j === 10 ? [6, -1] : [-7, 2]
     if (zone === 'home') {
       dx = -6
@@ -225,7 +294,26 @@ function drawPlan(c, zone, x0, z0, s, mini) {
     }
     c.restore()
   }
-  if (zone === 'home') {
+  if (zone === 'hall') {
+    const pt = (u, v) => passage('hall', u, v)
+    const angle = STORE.yaw
+    const inside = mini ? '#f1dfbf21' : '#d5c4a3'
+    const exterior = Array.from({ length: 8 }, (_, i) => {
+      let a = (i - 3.5) * STORE.bayAngle
+      return pt(24.8 * Math.sin(a), 24.8 * (Math.cos(a) - 1))
+    })
+    path([...exterior, pt(13.37, -18.84), pt(-13.37, -18.84)], dark, 0.134, inside, true)
+    for (let [u, v, W, D] of [
+      [4.63, -13.37, 2.09, 3.12],
+      [-2.77, -16.59, 1.973, 1.35],
+      [-1.76, -8.189, 3.5, 1.453],
+    ])
+      area(...pt(u, v), W, D, angle, mini ? '#18464e88' : '#ac9d80', dark, 0.103)
+    for (let i = 0; i < 13; i++)
+      path([pt(2.57, -10.25 - 0.296 * i), pt(6.692, -10.25 - 0.296 * i)], dark, 0.048)
+    for (let u of [-11.44, -5.735, 2.146, 7.653, 11.749])
+      for (let v of [-10.04, -15.142]) area(...pt(u, v), 0.267, 0.267, angle, dark, dark, 0.032)
+  } else if (zone === 'home') {
     let [x, z] = passage('home', 0, -4.33)
     area(x, z, 2.534, 4.31, bearings.home.angle, mini ? '#c6b89d1a' : '#ddcfab', dark, 0.057)
     for (let [u, v, a, b, k] of [

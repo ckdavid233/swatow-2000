@@ -45,6 +45,8 @@ import {
   mouseHeld,
   unlockSight,
 } from '../gameplay/mouse.js'
+import { fromHall, STAIR, LIFT, TOY } from '../shared/department.js'
+import { inCar } from '../gameplay/department.js'
 
 let lastT = 0,
   hudAt = 0,
@@ -87,12 +89,45 @@ const commands = {
   BracketRight: 'next',
 }
 let objects = []
+const cabPrompt = { name: '选楼层', code: 'lift' }
 function actionObjects() {
   objects.length = 0
   let p = (name, code, x, y, z, w, caption = '', room = false, face = 0.852) =>
     objects.push({ name, code, x, y, z, w, caption, room, face })
   let home = (name, code, x, y, z, w, caption = '', face = 0.852) =>
     p(name, code, ...housePoint(x, y, z), w, caption, true, face)
+  for (let n of [0, 1]) {
+    p(
+      '按下电梯钮',
+      'lift',
+      ...fromHall(LIFT.x + 1.103, 1.411 + n * 4.36, LIFT.front + 0.262),
+      4.42,
+      '',
+      false,
+      0.708,
+    )
+    p('按下电梯钮', 'lift', ...fromHall(LIFT.x, 1.654 + n * 4.36, LIFT.front + 0.12), 4.762, '', false, 0.734)
+  }
+  p(
+    '给小巴上发条',
+    'clockwork',
+    ...fromHall(TOY.x, 5.671, TOY.z),
+    3.43,
+    '一圈又一圈。车走得真慢，那时候也不着急。',
+    false,
+    0.721,
+  )
+  p('转动调频旋钮', 'dial', ...fromHall(-2.746, 1.333, -7.499), 2.966, '', false, 0.741)
+  p('拨一拨算盘', 'abacus', ...fromHall(0.781, 1.189, -13.717), 2.024, '', false, 0.831)
+  p(
+    '凑近哈哈镜',
+    'funny',
+    ...fromHall(STAIR.x, STAIR.mirrorY, STAIR.mirrorZ),
+    3.776,
+    '“阿妈，快来照。腿变到这么长！”',
+    false,
+    0.717,
+  )
   p('拿起听筒', 'telephone', -21.326, 1.646, -23.716, 2.851, '“阿妈，落雨了。我就转去。”')
   p('听听理发剪', 'cut', -39.484, 1.448, -28.045, 3.982, '“剪短一点，开学就不用再剪了。”', false, 0.808)
   p('踩一踩缝纫机', 'sew', -35.73, 1.048, -26.929, 3.181, '阿妈说，袖子长一点没事。')
@@ -161,6 +196,8 @@ function proximal() {
       item = a
     }
   }
+  if (inCar(player)) item = cabPrompt
+  if (item?.code === 'lift' && item !== cabPrompt && Math.abs(item.y - eye.y) > 2.5) item = null
   if (pointerState.hovering !== item) {
     pointerState.hovering = item
     $('#action').hidden = !item

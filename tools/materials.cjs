@@ -48,7 +48,7 @@ function bind(index) {
   let style = 0
   if (!name && tex?.startsWith('stock')) kind = 44
   if (tex?.startsWith('paint_')) {
-    if (name === 'leaves' || kind === 71 || (kind >= 93 && kind <= 95)) {
+    if (name === 'leaves' || kind >= 117 || kind === 71 || (kind >= 93 && kind <= 95)) {
       layer = leafs.length + tiles.length
       leafs.push(tex)
     } else {

@@ -19,9 +19,9 @@ struct GlassV {
  let view=normalU(G.eye.xyz-i.p);
  var n=normalU(i.normal);
  if(dot(n,view)<0.){n=-n;}
- let area=clamp(province(i.p),0,6);
+ let area=clamp(province(i.p),0,probeLast);
  let dirty=textureSample(contamination,repeated,i.uv*.87,5).r;
- let rain=G.climate.y;
+ let rain=select(G.climate.y,0.,area>=indoorProbe);
  let grain=textureSample(contamination,repeated,i.uv*vec2f(4.27,1.613),4).xy;
  let beads=ss(.39,.515,grain.x*.47+grain.y*.39)*rain;
  let flow=vec3f(grain.x-.52,grain.y-.37,.01);
@@ -38,6 +38,10 @@ struct GlassV {
  let op=clamp(select(.22,.089,store)+.501*fres+.085*beads+.045*dirty,0.,.989);
  let add=select(.16,.088,store)+.711*fres;
  var surface=color+(image*mix(vec3f(.798,.886,.828),vec3f(.962),fres)+G.key.rgb*high)*add+.019*beads;
+ if(area>=indoorProbe){
+    surface*=.689+.087*dirty;
+    surface+=vec3f(.896,.797,.582)*pow(sat(1.-abs(r.y-.582)*3.67),35.)*.037;
+ }
  if(inspect()==602){return vec4f(n*.5+.5,1.);}
  if(inspect()==603){return vec4f(.062,.091,.107,1.);}
  if(inspect()==604){return vec4f(.013,.013,.013,1.);}

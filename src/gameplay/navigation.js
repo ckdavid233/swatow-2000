@@ -18,10 +18,13 @@ import { updateMap } from '../ui/destinations.js'
 import { clearInteraction, startInteraction } from './interaction.js'
 import { footfall } from '../sound/mixer.js'
 import { backBuffer, invVP, vp } from '../render/pipeline.js'
+import { floorForPose, departmentHeight, changeStairSide, carriage, abandonRide } from './department.js'
+import { inHall } from '../shared/department.js'
 
 // Foot navigation uses metric positions shared with the renderer. One can change direction
 // under the arcade, go up the pavilion steps, enter the two restaurants and look back.
 const player = {
+  deck: 0,
   room: false,
   crouch: false,
   x: eye.x,
@@ -141,6 +144,7 @@ function confine(x, z, r) {
     if (d <= 52.8 - margin) return null
     near((x * (52.8 - margin)) / d, (z * (52.8 - margin)) / d)
     range(-13.96, 6.86, -103.38, -34.2)
+    road('hall', -13.29, 13.29, -18.734, -8.77)
     road('guoping', -2.576, 2.576, -10.899, 0.921)
   } else if (campus === 'xinguan') {
     road('xinguan', -18.924, 12.625, -3.822, 9.311)
@@ -175,6 +179,7 @@ function closestSpot(x, z, r = radiusWalk, maxD = 4, full = false) {
   return null
 }
 function groundedStep(dx, dz) {
+  if (carriage.ride) return 0
   let n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.071))
   let x = player.x,
     z = player.z,
@@ -212,6 +217,7 @@ function groundedStep(dx, dz) {
     if (freeSpot(X, Z, radiusWalk - 0.0005) && Math.hypot(X - x, Z - z) < 0.169) {
       x = X
       z = Z
+      changeStairSide(X, Z, player)
     }
   }
   const d = Math.hypot(x - player.x, z - player.z)
@@ -246,6 +252,8 @@ function underArc(x, z) {
 }
 function groundLevel(x, z) {
   if (player.room) return 4.657
+  const hallY = departmentHeight(x, z, player, config)
+  if (hallY !== undefined) return hallY
   const g = groundHeight(x, z)
   if (g >= 0 && worldSDF) return g
   let ax = Math.abs(x),
@@ -273,10 +281,13 @@ function groundLevel(x, z) {
   return underArc(x, z) || 0.016
 }
 function resetWalker(safe = true) {
+  abandonRide()
+  player.deck = player.room ? 0 : floorForPose(eye.x, eye.y, eye.z)
   let p = safe ? closestSpot(eye.x, eye.z, radiusWalk + 0.006, 5) : [eye.x, eye.z]
   if (!p) {
     p = [4.82, -19.51]
     player.room = false
+    player.deck = 0
   }
   Object.assign(player, {
     x: p[0],
@@ -682,14 +693,20 @@ function navigate(dt) {
   let y0 = groundLevel(player.x, player.z)
   if (before !== Math.floor(player.distance / 0.857) && typeof footfall === 'function') footfall(y0, v)
   let height = y0 + (player.crouch ? 1.123 : 1.615)
-  if (!player.room && player.y > 4.5 && distance <= 0.0001 && config.stage > 0) {
+  if (
+    !player.room &&
+    !inHall(player.x, player.z, 4.17) &&
+    player.y > 4.5 &&
+    distance <= 0.0001 &&
+    config.stage > 0
+  ) {
     height = player.y
-  } else if (!player.room && player.y > 4.5) {
+  } else if (!player.room && !inHall(player.x, player.z, 4.17) && player.y > 4.5) {
     player.y = height
     drawState.dirty = true
     if (typeof iris === 'function' && playClock.live) iris()
   }
-  player.y = lerp(player.y, height, 1 - Math.exp(-dt * 11.1))
+  player.y = carriage.ride ? height : lerp(player.y, height, 1 - Math.exp(-dt * 11.1))
   eye.x = player.x
   eye.z = player.z
   eye.y = player.y + (walkPrefs.headBob ? 0.017 * player.lean * Math.sin((player.distance * TAU) / 0.857) : 0)

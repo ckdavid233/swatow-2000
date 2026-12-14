@@ -14,6 +14,7 @@ blocks = [
     ("kitchen", 114, 22, 41, 35, 0.04, 0),
     ("post", -9, 247, 53, 48, 0.04, 0),
     ("up", 22, -6, 12, 8, 0.02, 4.65),
+    ("department", -41, 12, 34, 42, 0.029, 4.539),
 ]
 
 
@@ -51,6 +52,12 @@ def sceneFor(active):
 # windscreens, glazing and furniture continue to have an independent envelope.
 use = (hi > 0.071) & (lo < 3.196) & (~np.isin(s >> 21, [4, 6]))
 roomActive = (hi > 4.666) & (lo < 6.56) & (~np.isin(s >> 21, [4, 6]))
+# Moving car panels are constrained at runtime. Neither closed landing door
+# is baked into the clearance fields for both states.
+moving_ids = [100 + i for i, record in enumerate(meta["mechanisms"]) if 20 <= record[-1] <= 23]
+moving_faces = np.isin(s >> 21, moving_ids)
+use &= ~moving_faces
+roomActive &= ~moving_faces
 groundFaces = (lo >= -0.105) & (hi < 1.245) & (hi - lo < 0.023) & (~np.isin(s >> 21, [4, 6]))
 X = pos[T[:, 0], 0]
 Z = pos[T[:, 0], 2]

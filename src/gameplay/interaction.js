@@ -2,6 +2,10 @@ import { listening, softGain, streetSound } from '../sound/mixer.js'
 import { $, clip, config, lerp } from '../render/device.js'
 import { playClock, pointerState } from '../runtime/state.js'
 import { eye } from '../camera/views.js'
+import { turnKey, updateToys } from './counter-toys.js'
+import { tickLift, pressButton, inCar, liftActionLabel, carriage } from './department.js'
+import { player, sendWalker, haltJourney } from './navigation.js'
+import { fromHall, LIFT } from '../shared/department.js'
 
 // A single bundled, locally synthesised sounds reel, divided into two-second
 // cues. The same small acoustic events punctuate the film and the walk.
@@ -18,6 +22,7 @@ const cues = {
   buggy: 9,
 }
 let effects = {
+  funny: -50,
   sew: -50,
   post: -50,
   telephone: -50,
@@ -71,6 +76,7 @@ function clearInteraction() {
 }
 function objectLabel(item) {
   if (!item) return ''
+  if (item.code === 'lift') return liftActionLabel(player.deck, inCar(player), config)
   if (item.code === 'steam') return config.lid > 0.49 ? '盖上蒸笼' : '掀开蒸笼'
   if (item.code === 'television') return effects.tvOn ? '关掉电视' : '打开电视'
   if (item.code === 'buggy') return effects.seatOpen ? '放下三轮车座垫' : '翻起三轮车座垫'
@@ -83,8 +89,19 @@ function startInteraction(code, manual = true, item = null) {
     t = playClock.simTime
   if (t - a.last < 0.24 || (code === a.lastName && t - a.last < 0.406)) return false
   if ((code === 'post' || code === 'sew') && t - a[code] < (code === 'post' ? 1.02 : 1.62)) return false
+  if (!turnKey(code, t, config)) return false
   a.last = t
   a.lastName = code
+  if (code === 'lift') {
+    if (carriage.phase !== 'rest') return false
+    haltJourney(true)
+    if (!inCar(player) && config[player.deck ? 'liftTop' : 'liftBottom'] > 0.77) {
+      const [x, y, z] = fromHall(LIFT.x, 1.49 + player.deck * 4.36, LIFT.front - 1.309)
+      return sendWalker([x, z], fromHall(LIFT.x + 0.825, y, LIFT.front - 0.27))
+    }
+    return pressButton(player, config, streetSound)
+  }
+  if (code === 'funny') a.funny = t
   let sound = ['shoes', 'flyer', 'day'].includes(code) ? 'letter' : code
   if (code === 'post') {
     a.post = t
@@ -123,12 +140,17 @@ function startInteraction(code, manual = true, item = null) {
   return true
 }
 function respond(dt) {
+  tickLift(dt, player, config, streetSound)
   let a = effects,
     t = playClock.simTime
   const smooth = (v) => {
     let x = clip(v)
     return x * x * (3 - 2 * x)
   }
+  updateToys(t, config)
+  const mirrorT = t - a.funny
+  if (mirrorT < 3.1)
+    config.funhouse = Math.sin(mirrorT * 6.21) * Math.pow(Math.max(0, 1 - mirrorT / 2.78), 1.147)
   if (t - a.post < 1.37) {
     let d = t - a.post
     config.stamp = smooth((d - 0.091) / 0.275) * (1 - smooth((d - 0.503) / 0.312))

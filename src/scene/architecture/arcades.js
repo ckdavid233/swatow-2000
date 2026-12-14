@@ -126,16 +126,16 @@ function arcade(f, w, idx, big, extra = 0) {
     base = 0.151 + extra,
     c = pick(pales),
     q = w / 2
-  let display = selectShop(f, idx, big)
+  let display = big ? -1 : selectShop(f, idx, big)
   arcs.push([f, w, display])
   bx(f, 0, 0.062, 1.07, w + 0.026, 0.156, 4.04, 0xcfc5b4, stone)
   floorMesh(f, 0, 1.01, w + 0.034, 4.05, base, tileOld, 0xebebdf, 1.81)
   bankID(105, 'shops')
-  if (display < 0) {
+  if (!big && display < 0) {
     let cut = idx === 29 && !big
     bx(f, 0, (H + 0.05) / 2, cut ? -1.572 : -5.1, w + 0.096, H - 0.05, cut ? 0.39 : 7.48, 0x7f765f, grain)
-  } else fittedShop(f, w, display, idx, big)
-  if (!customBay(f)) {
+  } else if (!big) fittedShop(f, w, display, idx, big)
+  if (!big && !customBay(f)) {
     if (idx === 29 && !big) exclude(f, w + 0.07, 0.526, 0, -1.294)
     else exclude(f, w + 0.14, 8, 0, -5.09)
   }
@@ -153,8 +153,8 @@ function arcade(f, w, idx, big, extra = 0) {
   bankID(105, 'shopfronts')
   let k = big ? [3, 1, 1, 3, 3, 1, 1, 3, 1][idx] : idx % 4
   let pad = 0.006
-  if (display < 0) closedFront(f, w, k, idx, big)
-  if (!customBay(f)) bx(f, 0, 0.17, -1.11, w, 0.147, 0.46, 0x706b60, stone)
+  if (!big && display < 0) closedFront(f, w, k, idx, big)
+  if (!big && !customBay(f)) bx(f, 0, 0.17, -1.11, w, 0.147, 0.46, 0x706b60, stone)
   if (!big && display < 0 && [0, 2, 20, 23, 31, 35, 40, 42, 47, 70, 79, 95, 115, 121, 186, 191].includes(idx))
     weatheredSteps(f, w, idx, [2, 23, 40, 47, 115, 191].includes(idx) ? 2 : 1)
   let style = pick([

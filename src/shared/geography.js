@@ -1,6 +1,8 @@
 // Local east-positive / south-positive metres. The origin is the middle of the
 // Zhongshan pavilion (OSM 532956287). Building entrances take precedence over pin centroids.
+import { STORE } from './department.js'
 const bearings = {
+  hall: { name: '百货大楼营业厅', street: '安平路', x: STORE.x, z: STORE.z, angle: STORE.yaw },
   anping: { name: '百货大楼', street: '安平路 10 号', x: -19.2, z: 22.8, angle: 2.27 },
   guoping: { name: '飘香小食店', street: '国平路 39 号', x: 3.12, z: -79.25, angle: -Math.PI * 0.5 },
   xinguan: { name: '老妈宫粽球', street: '新关街 1–7 号', x: 136.22, z: 36.23, angle: 0.683 },

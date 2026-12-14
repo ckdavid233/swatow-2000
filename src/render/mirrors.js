@@ -42,6 +42,7 @@ import {
 import { shaders } from './shaders.js'
 import { sceneAssets } from '../runtime/state.js'
 import { eye } from '../camera/views.js'
+import { sites } from './probe-sites.js'
 
 // Rebuild local six-face reflection probes only on structural/light changes. Each one
 // re-renders the real city. The driving cabin and groceries are seen through a later glass layer.
@@ -51,15 +52,7 @@ let envBank,
   glassSets,
   probeDeck,
   lastProbeKey = ''
-const probeLocations = [
-  [-18.359, 1.126, 0.256],
-  [-33.784, 1.401, -6.765],
-  [-22.79, 1.417, -23.64],
-  [26.851, 1.296, 269.638],
-  [22.435, 1.151, -12.548],
-  [-8.129, 1.498, -55.731],
-  [-46.517, 1.556, -6.091],
-]
+const probeLocations = sites.map((k) => k.pos)
 function lensFace(p, k) {
   let axis = (k / 2) | 0,
     side = k % 2 ? -1 : 1,
@@ -147,12 +140,14 @@ function shootProbes(cmd, layout) {
     config.lights,
     config.stage > 0 && config.stage < 600 ? config.stage : 0,
   ].join('/')
-  if (key === lastProbeKey) return
-  lastProbeKey = key
+  const sector = [Math.floor(eye.x / 14), Math.floor(eye.z / 14), eye.y > 4.4].join('/')
+  if (key + sector === lastProbeKey) return
+  lastProbeKey = key + sector
   let { layers, depth, faces, W } = probeDeck
   let view = layout.slice(0)
   for (let k of faces) {
-    if (k.pos[2] > 163 !== eye.z > 163) continue
+    if (Math.hypot(k.pos[0] - eye.x, k.pos[2] - eye.z) > 58 || k.memo === key) continue
+    k.memo = key
     let { pos, matrix, params, image, bind } = k
     view.set(matrix.elements, 0)
     view.set(matrix.clone().invert().elements, 16)

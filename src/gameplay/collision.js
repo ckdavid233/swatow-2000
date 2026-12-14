@@ -12,6 +12,8 @@ import {
 import { campusAt } from '../shared/geography.js'
 import { eye, place } from '../camera/views.js'
 import { drawState } from '../runtime/state.js'
+import { storeClearance as insideClearance } from './department.js'
+import { inHall } from '../shared/department.js'
 
 // Clearance atlas built directly against the finished scene by footprint.py.
 // The floor, knee-height obstructions and overhead obstructions are independent.
@@ -50,6 +52,7 @@ async function loadClearance() {
 }
 function terrainOf(x, z) {
   if (player.room) return footprints.up
+  if (player.deck) return footprints.department
   return z > 163
     ? footprints.post
     : x > 98
@@ -81,7 +84,8 @@ function bodyClearance(x, z, short = player.crouch, full = false) {
   if (!worldSDF || (!full && inShowcase())) return 7
   const layer = terrainOf(x, z)
   if (!layer) return 7
-  return 0.0025 * slopeTex(x, z, layer, short ? layer.crouch : layer.standing)
+  const distance = 0.0025 * slopeTex(x, z, layer, short ? layer.crouch : layer.standing)
+  return player.room ? distance : insideClearance(x, z, player.deck, config, distance)
 }
 function pushBody(x, z, r) {
   let d = bodyClearance(x, z)
@@ -100,7 +104,7 @@ function ceilingCheck() {
   return bodyClearance(player.x, player.z, false) < radiusWalk + 0.001
 }
 function walkWalls(x, z) {
-  return player.room ? null : gridWalls.get(keyXZ(x, z))
+  return player.room || player.deck || inHall(x, z, 0.016) ? null : gridWalls.get(keyXZ(x, z))
 }
 function localFace(x, z) {
   return player.room ? 'home' : campusAt(x, z)

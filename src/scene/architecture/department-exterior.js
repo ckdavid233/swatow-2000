@@ -1,3 +1,4 @@
+import { dressBay } from '../department/front.js'
 import {
   Fwd,
   PI,
@@ -493,23 +494,6 @@ function waterTower(f) {
   for (let s of [-1, 1])
     for (let k of [-1, 1]) bx(t, s * 1.346, 27.119, k * 1.346, 0.174, 0.29, 0.189, 0xada28c, stone)
 }
-function departmentEntrance(F, w, j) {
-  for (let s of [-1, 1]) {
-    let g = Fwd(F, s * w * 0.223, -3.927)
-    let ww = j === 5 ? 2.04 : 1.841,
-      h = 2.599
-    for (let k of [-1, 1]) bx(g, k * ww * 0.5, 1.417, 0, 0.11, 2.549, 0.179, nsWhite, stone)
-    let arch = (u, v) => g((ww * 0.5 + 0.134 * v) * cos(PI * u), h + (0.664 + 0.136 * v) * sin(PI * u), 0.089)
-    surface(22, 1, arch, oldLime, nsWhite)
-    for (let h0 of [h, h + 0.083]) bx(g, 0, h0, 0.062, ww, 0.055, 0.107, 0x574535, wood)
-    for (let k = -4; k <= 4; k++) {
-      let X = k * ww * 0.1,
-        H = h + sqrt(1 - (k * 0.2) ** 2) * 0.618
-      bar(g, X, h, 0.063, X, H, 0.063, 0.0194, 0x715e43, shutter, 6)
-    }
-    for (let k = 0; k < 10; k++) rod(arch(k / 10, 0), arch((k + 1) / 10, 0), 0.032, 0x835b3a, shutter, 1, 7)
-  }
-}
 function nansheng() {
   let saved = geometrySeed.seed
   geometrySeed.seed = 38364
@@ -531,22 +515,23 @@ function nansheng() {
     bx(
       f,
       0,
-      (h + arcH) / 2,
+      (h + 8.48) / 2,
       -5.04,
       w + 0.005,
-      h - arcH,
+      h - 8.48,
       9.99,
       pick([0xddcba8, 0xd8c5a5, 0xe1ccae, 0xd8c8ab]),
       oldLime,
     )
-    if (j !== 1 && j !== 6) departmentEntrance(f, w, j)
+    // The two working floors share the arcade instead of a row of shallow shop boxes.
+    dressBay(f, w, j)
     for (let m = 0; m < 4; m++) {
       let y = arcH + m * 4.018
       if (!(j === 5 && (m === 2 || m === 3))) corniceRails(f, y, w, 0, m >= 2)
       if (m < 3) {
         if (j !== 5) {
           let W = m ? 2.552 : 2.736
-          deptWindow(f, 0, y + (m ? 0.692 : 0.638), -0.043, W, m ? 2.981 : 2.669, m, j, m === 0)
+          if (m) deptWindow(f, 0, y + (m ? 0.692 : 0.638), -0.043, W, m ? 2.981 : 2.669, m, j, m === 0)
           if (m) oldBalcony(f, y + 0.308, 0.871, 3.129, 0.863)
         }
         let x = w * 0.5

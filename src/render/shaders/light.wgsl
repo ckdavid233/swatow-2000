@@ -228,11 +228,14 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  let dX=p.xz-vec2f(136.22,36.23);
  let xg=ss(2.6,4.91,-dot(dX,vec2f(.631,.776)))*invs(2.463,3.371,abs(dot(dX,vec2f(.776,-.631))));
  let foyer=ss(239.45,241.57,p.z)*invs(258.31,260.51,p.z)*invs(5.661,6.518,abs(p.x-15.685))*invs(4.667,5.493,p.y);
- let interior=max(foyer,max(xg,max(dining,shops))*invs(3.49,4.17,p.y));
+ let dd=p.xz-vec2f(-14.75313,31.53904);
+ let sales=ss(3.51,5.2,-dot(dd,vec2f(.963315,-.268372)))*invs(13.44,14.4,abs(dot(dd,vec2f(-.268372,-.963315))))*invs(8.49,8.67,p.y);
+ let interior=max(sales,max(foyer,max(xg,max(dining,shops))*invs(3.49,4.17,p.y)));
  let streetLight=G.climate.z+interior*(.967*invs(.196,1.19,G.climate.z)+.137)*ss(.0,.107,G.climate.z);
  if(streetLight>.001&&p.y<16.8){
   let loc=vec2u(clamp(floor(p.xz/2.25+vec2f(48.,60.)),vec2f(0.),vec2f(143.,214.)));
-  let base=(loc.y*144u+loc.x)*12u;let maxIndex=select(12u,6u,d>36.||ricochet||G.speed.z<1.);
+  let upper=select(0u,144u*215u,p.y>=4.44&&sales>.45);
+  let base=(loc.y*144u+loc.x+upper)*12u;let maxIndex=select(12u,6u,d>36.||ricochet||G.speed.z<1.);
   var prevLight=vec3f(0.);
   for(var j=0u;j<maxIndex;j++){
    let id=grid[base+j];if(id==0u){break;}let s=bulbs[id];
@@ -252,10 +255,14 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  let local=streetLight*(fill*(.402+.255*ir.x)+bakedLight*vec3f(.363,.217,.124))*albedo*ambientOcclusion*(1.-.636*metal);
  var env=environment(specR,rough*7.0)*(.227+.62*ir.y)*(.63+.37*ambientOcclusion);
  let cell=province(p);
- if(G.screen.w<.5&&cell>=0&&rough<.497&&metal>.163&&p.y>.168){
+ if(G.screen.w<.5&&cell>=0&&rough<.497&&(metal>.163||cell>=indoorProbe)&&p.y>.168){
   let dir=probeDirection(p,specR,cell);let q=polarFace(dir);
   let image=textureSampleLevel(probes,clamped,q.xy,i32(q.z)+cell*6,0.).rgb;
-  env=mix(env,image,.929);
+  let caboff=p.xz-vec2f(-28.731114,38.3087);
+  let back=dot(caboff,vec2f(.963315,-.268373));
+  let cabinSkin=abs(dot(caboff,vec2f(-.268373,-.963315)))<1.194 && back< -.084 && back> -2.46;
+  let damped=mix(image,vec3f(.179,.139,.09),select(0.,.942,cabinSkin));
+  env=mix(env,damped,select(.929,.784,cell>=indoorProbe));
  }
  if(!ricochet&&wet>.031&&p.y<.27){
   let excursion=clamp(.062+1.206/d,.05,.112);
@@ -289,8 +296,33 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  }
  let materialStack=(solar+ambient+local+shine*select(1.,.175,foliage)+lamp+leafScatter+emerging);
  var sum=materialStack*(1.-fog)+scattering;
+ // The cabin lamp travels with the car. Static light probes cannot follow it.
+ if(p.x< -26.&&p.x> -33.&&p.z>36.&&p.z<42.){
+   let localXZ=p.xz-vec2f(-28.731114,38.3087);
+   let cabin=vec3f(dot(localXZ,vec2f(-.268373,-.963315)),p.y-.193-G.transit.x*4.36,dot(localXZ,vec2f(.963315,-.268373)));
+   let inside=invs(1.008,1.175,abs(cabin.x))*ss(-2.475,-2.264,cabin.z)*invs(-.059,.152,cabin.z)*ss(-.045,.032,cabin.y)*invs(2.208,2.377,cabin.y);
+   let lvec=vec3f(.0,2.179,-1.17)-cabin;
+   let cn=vec3f(dot(n.xz,vec2f(-.268373,-.963315)),n.y,dot(n.xz,vec2f(.963315,-.268373)));
+   let power=inside*(.251+.941*sat(dot(normalU(lvec),cn)))/(1.+dot(lvec,lvec)*.311);
+   sum+=vec3f(1.,.803,.601)*power*(albedo*(1.-.488*metal)+.028);
+ }
  if(rough<.015&&metal>.898&&!ricochet&&G.screen.w<.5){
-  let reflection=textureSampleLevel(dressing,clamped,st,0.).rgb;
+  var mirrorUV=st;
+  if(p.z>14.&&p.x< -23.){
+   let arc=vec3f(-.268373,0.,-.963315);
+   let m=p-vec3f(-31.797914,3.751,31.481283);
+   let ux=dot(m,arc)/1.307;
+   let ht=m.y/1.0615;
+   let focus=1.-.071*abs(ux);
+   let bend=sin(3.1416*ux)*cos(2.23*ht+G.table.x*1.91);
+   let dance=G.table.x;
+   let q=p+arc*(.281*bend+.181*ux*ht*ht+.06*dance)
+      +vec3f(0.,(-.296*sin(3.588*ht+.27*dance)+.143*sin(4.14*ux+.57*dance))*focus,0.);
+   let warped=posToUV(G.vp*vec4f(q,1.));
+   let fade=sat(min(min(st.x,st.y),min(1.-st.x,1.-st.y))*7.);
+   mirrorUV=mix(st,warped,fade);
+  }
+  let reflection=textureSampleLevel(dressing,clamped,mirrorUV,0.).rgb;
   sum=reflection*albedo*vec3f(.964,.899,.972)+vec3f(.009,.012,.011)+.018*ambient;
  }
  if(lv==601||debugStep(101,104)){

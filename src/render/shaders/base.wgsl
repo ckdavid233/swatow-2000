@@ -8,7 +8,7 @@ struct Params{
  vp:mat4x4f, inv:mat4x4f, sunVP:mat4x4f, oldVP:mat4x4f,
  eye:vec4f, size:vec4f, sun:vec4f, key:vec4f, sky:vec4f, haze:vec4f,
  climate:vec4f, screen:vec4f, speed:vec4f, refine:vec4f, lens:vec4f,
- gaze:vec4f,anchor:vec4f, misc:vec4f, action:vec4f,tales:vec4f,photo:vec4f, shutter:vec4f
+ gaze:vec4f,anchor:vec4f, misc:vec4f, action:vec4f,tales:vec4f,photo:vec4f, shutter:vec4f,transit:vec4f,mirrorClip:vec4f,meal:vec4f,table:vec4f
 }
 @group(0) @binding(0) var<uniform> G:Params;
 const pi=3.14159265;
@@ -48,29 +48,4 @@ fn polarFace(d:vec3f)->vec3f{
  if(axis.y>=axis.z){return vec3f(d.xz/max(axis.y,.0001)*.5+.5,select(3.,2.,d.y>0.));}
  return vec3f(d.xy/max(axis.z,.0001)*.5+.5,select(5.,4.,d.z>0.));
 }
-const P0=vec3f(-18.359,1.126,.256);
-const P1=vec3f(-33.784,1.401,-6.765);
-const P2=vec3f(-22.79,1.417,-23.64);
-const P3=vec3f(26.851,1.296,269.638);
-const P4=vec3f(22.435,1.151,-12.548);
-const P5=vec3f(-8.129,1.498,-55.731);
-const P6=vec3f(-46.517,1.556,-6.091);
-fn province(p:vec3f)->i32{
- if(distance(p.xz,P4.xz)<3.851){return 4;}
- if(distance(p.xz,P5.xz)<3.907){return 5;}
- if(distance(p.xz,P6.xz)<4.185){return 6;}
- if(distance(p.xz,P3.xz)<4.184){return 3;}
- if(distance(p.xz,P0.xz)<3.33){return 0;}
- if(distance(p.xz,P1.xz)<3.33){return 1;}
- if(distance(p.xz,P2.xz)<3.66){return 2;}
- return -1;
-}
-fn probeDirection(p:vec3f,ray:vec3f,cell:i32)->vec3f{
- let origins=array<vec3f,7>(P0,P1,P2,P3,P4,P5,P6);
- let origin=origins[clamp(cell,0,6)];
- let size=select(vec3f(6.7,12.72,8.81),vec3f(4.1,5.04,4.26),cell==2);
- let plane=select(origin-size,origin+size,ray>vec3f(0.));let y=select(.031,plane.y,ray.y>0.);
- let hit=(vec3f(plane.x,y,plane.z)-p)/select(vec3f(.0001),ray,abs(ray)>vec3f(.0001));
- let dist=min(min(hit.x,hit.z),hit.y);
- return normalU((p-origin)+ray*max(.3,dist));
-}
+// PROBE_LAYOUT

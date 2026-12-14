@@ -15,6 +15,10 @@
 - [商平无米粿的经营者口述](https://www.swatow.net.cn/article/detail/128)提到手工做皮、包韭菜、蒸熟再煎。门牌资料有出入，所以只写街名。
 - [汕头市国资委的爱西资料](https://www.shantou.gov.cn/gzw/zwgk/gzdt/content/post_2520876.html)与[老店资料](https://www.swatow.net.cn/index/article/detail/id/52)均指向国平路，记载卤瘦肉片、葱花和芝麻酱。[店面与汤碗照片](https://www.sttcq.com/ms/0/396.html)用于细节观察。
 
+[汕头市政府的南生公司资料](https://www.shantou.gov.cn/cnst/ztzl/cs/content/post_1362538.html)提到电梯门饰随楼层而异。[本地老埠文章](https://www.swatow.net.cn/index/article/detail/id/75)列出钟表、脚车、缝纫机、衬衫和玩具。[旧城采访](https://k.sina.cn/article_2396141933_8ed2396d0190015p7.html)提到带花纹的彩色地砖。模型让两层的电梯门框有不同的花卷和配色，楼梯半层另设实时变形的反射镜。
+
+游戏开放一、二楼。柱距、花砖花样、商品陈列与电梯内的按键据场景需要设计。微缩纪念亭、环城小客车和节前花灯为原创橱窗故事，不能当作当年的商品照片或商场实测平面图。
+
 ## 素材
 
 - 环境光和部分扫描材质来自 [Poly Haven](https://polyhaven.com/license)。远景店面与少量商品背景沿用项目早期生成的底图。主要店内货架、灯具、器皿、食品和可动部件均另建几何。

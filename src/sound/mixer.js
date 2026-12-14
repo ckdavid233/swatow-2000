@@ -3,6 +3,7 @@ import { toast } from '../ui/panel.js'
 import { eye } from '../camera/views.js'
 import { groundLevel, player } from '../gameplay/navigation.js'
 import { getWeather } from '../render/pipeline.js'
+import { clockworkNotes, tuneRadio } from './shop-cues.js'
 
 // The four stems are local. No stream, microphone, or network service is used.
 const listening = {
@@ -207,7 +208,32 @@ function playNotes(parts, pan = 0) {
 }
 function streetSound(kind) {
   let notes = []
-  if (kind === 'bicycle') {
+  if (kind === 'clockwork') notes = clockworkNotes()
+  else if (kind === 'dial') {
+    tuneRadio(listening)
+    for (const [j, key] of [67, 71, 74, 76, 74, 71].entries())
+      notes.push([1.28 + 0.221 * j, 440 * 2 ** ((key - 69) / 12), 0.023, 0.044, 0.466, 'triangle'])
+  } else if (kind === 'abacus') {
+    for (let j = 0; j < 8; j++)
+      notes.push([0.061 * j + 0.11 * Math.floor(j / 3), 657 + j * 36, 0.064, 0.0015, 0.068, 'triangle'])
+  } else if (kind === 'arrival') {
+    for (const [f, p, d] of [
+      [828, 0.072, 1.307],
+      [834, 0.035, 1.279],
+      [1703, 0.019, 0.773],
+      [2562, 0.015, 0.69],
+      [3340, 0.016, 0.348],
+    ]) {
+      notes.push([0, f, p, 0.002, d], [0.063, f * 1.0007, p * 0.096, 0.001, d * 0.78])
+    }
+  } else if (kind === 'switch') {
+    notes.push([0, 521, 0.03, 0.002, 0.068, 'triangle'], [0.088, 296, 0.044, 0.001, 0.093, 'triangle'])
+  } else if (kind === 'motor') {
+    for (let h of [49.7, 99.8, 149.7]) notes.push([0, h, 0.031, 0.357, 2.5])
+  } else if (kind === 'funny') {
+    for (const [i, f] of [932.33, 784, 587.33, 659.255, 932.33].entries())
+      notes.push([i * 0.108, f, 0.022, 0.008, 0.321])
+  } else if (kind === 'bicycle') {
     for (let [at, a] of [
       [0, 1],
       [0.188, 0.69],

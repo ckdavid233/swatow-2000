@@ -298,4 +298,4 @@ function windowCooler(F, x, y, z, style, near = true) {
   }
 }
 
-export { fans, milkPaint, windowCooler }
+export { fanWheel, steelCage, fans, milkPaint, windowCooler }

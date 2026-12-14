@@ -19,14 +19,18 @@ import {
 import { shaders } from './shaders.js'
 import { sceneAssets } from '../runtime/state.js'
 import { loadClearance } from '../gameplay/collision.js'
+import { nearbyLights } from './light-grid.js'
 
 let lightDepth, rooftops, terrain, detail, words, skies, lightTable, gridLight, mapSpray
 async function loadBank(files, width, height, srgb, name, options = {}) {
+  const rows = options.rows || 1
+  const layers = Math.ceil(files.length / rows)
+  if (layers > device.limits.maxTextureArrayLayers) throw Error(name + ' 贴图超出当前设备图层上限')
   const format = srgb ? 'rgba8unorm-srgb' : 'rgba8unorm'
   const levels = Math.max(1, Math.floor(Math.log2(Math.min(width, height))) - 1)
   let tex = device.createTexture({
     label: name,
-    size: [width, height, files.length],
+    size: [width, height * rows, layers],
     format,
     mipLevelCount: levels,
     usage: renderAttach | UT.COPY_DST,
@@ -49,10 +53,11 @@ async function loadBank(files, width, height, srgb, name, options = {}) {
       premultiplyAlpha: 'none',
       colorSpaceConversion: 'none',
     })
-    device.queue.copyExternalImageToTexture({ source: im }, { texture: tex, origin: [0, 0, i] }, [
-      width,
-      height,
-    ])
+    device.queue.copyExternalImageToTexture(
+      { source: im },
+      { texture: tex, origin: [0, (i % rows) * height, Math.floor(i / rows)] },
+      [width, height],
+    )
     im.close()
   }
   for (let u = 0; u < files.length; u += 6) {
@@ -61,7 +66,7 @@ async function loadBank(files, width, height, srgb, name, options = {}) {
   }
   let cmd = device.createCommandEncoder()
   for (let lvl = 1; lvl < levels; lvl++)
-    for (let layer = 0; layer < files.length; layer++) {
+    for (let layer = 0; layer < layers; layer++) {
       let sub = (m, dimension) =>
         tex.createView({
           dimension,
@@ -143,24 +148,11 @@ function lightField() {
   streetProps()
   let data = new Float32Array((sceneAssets.world.bulbs.length + 1) * 12)
   // Per-cell light culling. Avoids testing hundreds of shop lights per sample.
-  let r = new Uint32Array(144 * 215 * 12)
+  const r = nearbyLights(sceneAssets.world.bulbs)
   for (let [i, [p, c, w, d, k, dir, at]] of sceneAssets.world.bulbs.entries()) {
     let s = 12 * (i + 1)
     data.set([...p, d, ...c, w, ...(dir || [0, 0, 0]), at], s)
   }
-  for (let j = 0; j < 215; j++)
-    for (let i = 0; i < 144; i++) {
-      let x = (i - 47.5) * 2.25,
-        z = (j - 59.5) * 2.25
-      let q = sceneAssets.world.bulbs
-        .map(([p, c, w, d], id) => {
-          let dist = Math.hypot(x - p[0], z - p[2])
-          return [id + 1, dist < d + 1.62 ? w / (2.5 + dist * dist) : 0]
-        })
-        .filter((v) => v[1] > 0.004)
-        .sort((a, b) => b[1] - a[1])
-      for (let k = 0; k < Math.min(q.length, 12); k++) r[(j * 144 + i) * 12 + k] = q[k][0]
-    }
   lightTable = rawBuffer(data, UB.STORAGE, 'Luminaires')
   gridLight = rawBuffer(r, UB.STORAGE, 'XZ grid')
 }
@@ -275,7 +267,7 @@ async function assets() {
   progress(46, '调整凹凸与表面反光')
   detail = await loadBank(sceneAssets.bank.normal, 1024, 1024, false, 'Normals')
   progress(62, '挂起店招与门牌')
-  words = await loadBank(sceneAssets.bank.words, 928, 224, false, 'Letterpress')
+  words = await loadBank(sceneAssets.bank.words, 928, 224, false, 'Letterpress', { rows: 2 })
   progress(73, '点灯，布置天空')
   skies = await loadBank(sceneAssets.bank.sky, 2048, 1024, false, 'Horizon')
   await dataPromise

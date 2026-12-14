@@ -8,6 +8,11 @@ struct Material {info:vec4f,base:vec4f,ink:vec4f,attr:vec4f}
 @group(0) @binding(6) var edgeSam:sampler;
 @group(0) @binding(7) var<storage,read> shadowsXZ:array<vec4f>;
 @group(0) @binding(8) var<storage,read> mechanisms:array<vec4f>;
+// Two signs use a single texture layer. Keep derivatives in the local sign UV.
+fn readInk(st:vec2f,entry:i32)->vec4f{
+ let local=clamp(st,vec2f(.0012,.009),vec2f(.9988,.991));
+ return textureSample(letters,edgeSam,vec2f(local.x,(local.y+f32(entry&1))*.5),entry>>1);
+}
 fn groundContact(p:vec3f)->f32{
  let loc=vec2u(clamp(floor(p.xz/2.25+vec2f(48.,60.)),vec2f(0.),vec2f(143.,214.)));
  let pos=(loc.y*144u+loc.x)*4u;
@@ -51,6 +56,17 @@ fn drive(p:vec3f,id:i32,norm:bool)->vec3f{
   let v=q*c+cross(axis,q)*h+axis*dot(axis,q)*(1.-c);
   return select(v+o.xyz+pickDelta,v,norm);
  }
+ if(operation>=20&&operation<=23){
+    if(norm){return p;}
+    let level=G.transit.x;
+    let door=select(G.transit.y,G.transit.z,operation==21);
+    let translate=select(0.,level*4.36,operation>=22);
+    let slide=select(select(door,0.,operation==22),max(G.transit.y,G.transit.z),operation==23);
+    return p+vec3f(0.,translate,0.)+axis*o.w*slide;
+ }
+ if(operation==25){theta=G.table.w;}
+ if(operation==26){theta=-G.table.w*o.w;}
+ if(operation==24){return p+axis*select(G.table.z*o.w,0.,norm);}
  if(operation==12){theta=sin(time()*3.874)*o.w;}
  if(operation==10){theta=G.tales.w*sin(G.action.z)*o.w;}
  if(operation==11){return p+axis*select(o.w*G.tales.w*(.5-.5*cos(2.333333*G.action.z)),0.,norm);}
@@ -174,7 +190,7 @@ fn padEdges(p:vec2f)->f32{
  let test=inspect();
  let p=i.p;
  if(G.screen.y>.5&&G.screen.y<1.5&&(p.y<.068||kind==2||kind==3)){discard;}
- if(G.screen.y>1.5&&(p.z<G.misc.x+.006||kind==74)){discard;}
+ if(G.screen.y>1.5&&(dot(p,G.mirrorClip.xyz)+G.mirrorClip.w<.005||kind==74||kind==118)){discard;}
  var n=normalU(i.normal);let eye=G.eye.xyz-p;
  if(dot(n,eye)<0.){n=-n;}
  let uv=i.uv;
@@ -262,7 +278,7 @@ fn padEdges(p:vec2f)->f32{
  }else if(kind==15){
   let entry=i32(m.info.z);let typ=i32(m.info.w);
   let st=select(uv,vec2f(1.-uv.y,uv.x),m.attr.y>.5);
-  let ink=textureSample(letters,edgeSam,st,entry).r;
+  let ink=readInk(st,entry).r;
   if(typ==13&&ink<.457){discard;}
   let chips=tile(site*.531,5).r;let tooth=tile(site*1.896,1).b;
   let craze=tile(site*.386+vec2f(.51,.97),4).rgb;
@@ -288,8 +304,8 @@ fn padEdges(p:vec2f)->f32{
   }
   if(typ==12||typ==1){
    let g=vec2f(.0034,.0148);
-   let worn=textureSample(letters,edgeSam,st+g,entry).r;
-   let edgeSh=textureSample(letters,edgeSam,st-g,entry).r;
+   let worn=readInk(st+g,entry).r;
+   let edgeSh=readInk(st-g,entry).r;
    a*=1.-.662*max(.0,edgeSh-ink);
    a+=.311*m.ink.rgb*max(.0,ink-edgeSh);
    n=normalU(n+vec3f(0.,.73*(worn-edgeSh),0.));
@@ -313,7 +329,7 @@ fn padEdges(p:vec2f)->f32{
   if(kind==44){emit=a*(.12+.231*G.climate.z);}
   else{n=perturb(n,p,rect*.31,scratches(rect*.31,4),.267);}
  }else if(kind==45||kind==46){
-  let rec=textureSample(letters,edgeSam,uv,i32(m.info.z));
+  let rec=readInk(uv,i32(m.info.z));
   if(rec.a<.282){discard;}
   a=pow(max(rec.rgb,vec3f(.0001)),vec3f(2.2))*i.tint;roughness=.73;
  }else if(kind==4||kind==5||kind==6||kind==7||kind==16||kind==21||kind==26||kind==31){
@@ -349,7 +365,8 @@ fn padEdges(p:vec2f)->f32{
     let fall=invs(.04,1.455,p.y-.346*value2(vec2f(rect.x*2.467,4.1)));
     let streak=invs(.047,.231,runoff)*ss(.16,.601,1.-damp.r);
     let shell=stress+.386*(.318-body)+.364*(.312-rag)+.37*(.281-rubble)+.037*streak+.104*fall;
-    let strength=select(.511,.615,kind==5);
+    let innerStore=(i.ids>>21u)==3u && p.y<8.452 && p.x< -11. && p.z>14.;
+    let strength=select(.511,.615,kind==5)+select(0.,.066,innerStore);
     let broken=ss(strength-.005,strength+.007,shell);
     let lip=ss(strength-.025,strength-.008,shell)-broken;
     let cut=broken-ss(strength+.006,strength+.027,shell);
@@ -929,7 +946,8 @@ fn padEdges(p:vec2f)->f32{
  }
  else if(kind==28){a*=.76;roughness=.653;}
  else if(kind==37||kind==38){a*=.784+.674*tile(site*3.1,4).g;roughness=.441;}
- if(i.secondary.x>.001&&kind!=24&&kind!=74){
+ // DETAIL_SURFACES
+ if(i.secondary.x>.001&&kind!=24&&kind!=74&&kind!=118){
     let tr=vec3f(i.radiance.z,i.secondary.xy);
     let backlight=tr*tr*.684;
     let diffuseSource=G.sky.rgb*.971+G.key.rgb*G.sun.w*.241;

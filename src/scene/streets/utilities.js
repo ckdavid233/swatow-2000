@@ -59,7 +59,11 @@ const northLinks = [
   [12, 13],
   [13, 14],
   [13, 15],
-  [15, 16],
+  // The two end poles are behind the chords of the seven-facet façade.
+  // Carry the span outside the windows via two offset wall brackets.
+  [15, 20],
+  [20, 21],
+  [21, 16],
   [16, 17],
   [17, 18],
   [18, 19],
@@ -134,13 +138,49 @@ const erectPoles = () =>
 
 export function fitUtilities() {
   additionalRoots()
-  const poleFrames = erectPoles()
+  const poleFrames = erectPoles(),
+    wirePoles = poles.slice()
+  for (const index of [2, 5]) {
+    const [P, a] = facings.filter((f) => f[4])[index]
+    const origin = frame(P[0], P[2], a),
+      p = origin(-2.312, 8.414, 1.636)
+    const f = frame(p.x, p.z, a)
+    const h = 8.43
+    wirePoles.push([p.x, p.z, a, h])
+    poleFrames.push(f)
+    bankID(202, 'electric-fittings')
+    for (const y of [h - 0.159, h - 1.557]) {
+      bx(origin, -2.31, y, 0.294, 0.16, 0.265, 0.278, 0x60503d, roadRail)
+      bar(origin, -2.31, y, 0.311, -2.31, y, 1.671, 0.038, 0x55402c, roadRail)
+      bar(origin, -2.31, y - 0.427, 0.284, -2.31, y, 1.336, 0.021, 0x614330, roadRail)
+    }
+    bar(f, 0, h - 1.657, 0, 0, h + 0.114, 0, 0.033, 0x584232, roadRail)
+    bar(f, -1.008, h - 0.146, 0.137, 1.008, h - 0.146, 0.137, 0.04, 0x584232, roadRail)
+    for (const u of [-0.915, -0.393, 0.393, 0.915]) {
+      bar(f, u, h - 0.184, 0.133, u, h + 0.122, 0.133, 0.014, 0x5a493c, metal)
+      for (let j = 0; j < 3; j++)
+        cap(
+          f,
+          u,
+          h - 0.077 + 0.059 * j,
+          0.133,
+          u,
+          h - 0.015 + 0.059 * j,
+          0.133,
+          0.071,
+          0.036,
+          0xa5baa5,
+          whiteTile,
+          9,
+        )
+    }
+  }
   bankID(203, 'distribution')
   for (let [l, m] of northLinks) {
     let a = poleFrames[l],
       b = poleFrames[m],
-      p = poles[l][3],
-      q = poles[m][3]
+      p = wirePoles[l][3],
+      q = wirePoles[m][3]
     let c = 0
     for (let [slot, drop, radius] of [
       [-0.915, 0.92, 0.014],
@@ -164,7 +204,7 @@ export function fitUtilities() {
       )
     }
   }
-  for (let i = 0; i < poleFrames.length; i++) {
+  for (let i = 0; i < poleFrames.length - 2; i++) {
     let f = poleFrames[i],
       P = f(0, poles[i][3] - 1.55, 0.153),
       K = facings

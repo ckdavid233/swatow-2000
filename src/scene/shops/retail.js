@@ -806,7 +806,7 @@ function oldShopDress(f) {
   }
   surface(98, 28, cloth, cottonPrint(7), 0xffeee1)
   for (let v of [0.028, 0.931, 0.969])
-    surface(98, 2, (u, t) => cloth(u, v + 0.012 * t, 0.004), linenTrim, cream)
+    surface(98, 2, (u, t) => cloth(u, v + 0.012 * t, 0.004), getMaterial('cotton'), cream)
   for (let j = 0; j < 10; j++) {
     let p = cloth(j / 9, 0)
     scratchLine(
@@ -848,7 +848,6 @@ function oldShopDress(f) {
   }
   bar(f, -1.104, 2.327, -1.292, -1.109, 3.597, -1.291, 0.008, 0x634a36, cork, 6)
 }
-const linenTrim = curtain
 function cobblerStock(f, q) {
   let side = Fwd(f, q - 0.015, -3.858, -PI / 2)
   let levels = [0.353, 0.653, 0.948, 1.251, 1.594, 1.961, 2.304]

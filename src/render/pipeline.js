@@ -31,6 +31,7 @@ import { shaders } from './shaders.js'
 import { actuators, detail, floorMarks, terrain, words } from './resources.js'
 import { envBank, glassLayer, lightSet, prepareProbes, shootProbes } from './mirrors.js'
 import { prepareRain, rebuildRain, renderRain } from '../ui/settings.js'
+import { STORE, STAIR, toHall, fromHall } from '../shared/department.js'
 
 const fmt = ['rgba8unorm-srgb', 'rgba8unorm', 'rgba8unorm', 'rgba8unorm'],
   hdr = 'rgba16float'
@@ -319,6 +320,9 @@ function param(mirrored = false) {
   u.set([config.focus || 0, config.iris || 0, config.cinema || 0, config.moon || 0], 128)
   u[134] = config.tv || 0
   u[135] = config.staticBurst || 0
+  u.set([config.liftHeight || 0, config.liftBottom || 0, config.liftTop || 0, config.liftLit || 0], 136)
+  u.set([config.funhouse || 0, config.liftCall || 0, config.tray || 0, config.toy || 0], 148)
+  u.set([config.pan || 0, config.cook || 0, config.noodles || 0, config.shopSign || 0], 144)
   return u
 }
 const baseShader = () => 'diagnostic(off, derivative_uniformity);\n' + shaders.base + '\n'
@@ -557,20 +561,50 @@ function halton(i, b) {
 const shopZ = -29.24,
   shopPlane = new M4().makeScale(1, 1, -1).setPosition(0, 0, shopZ * 2),
   salonVP = new M4()
+const [mirrorX, , mirrorZ] = fromHall(STAIR.x, 0, STAIR.mirrorZ)
+const mn = Math.sin(STORE.yaw),
+  mz = Math.cos(STORE.yaw),
+  mb = -mn * mirrorX - mz * mirrorZ
+const wallPlane = new M4().set(
+  1 - 2 * mn * mn,
+  0,
+  -2 * mn * mz,
+  -2 * mn * mb,
+  0,
+  1,
+  0,
+  0,
+  -2 * mn * mz,
+  0,
+  1 - 2 * mz * mz,
+  -2 * mz * mb,
+  0,
+  0,
+  0,
+  1,
+)
 let shopCamera, shopU, shopBind
 function renderMirrors(cmd, frame) {
   const dx = eye.x + 39.542,
     dz = eye.z - shopZ
-  if (Math.abs(dx) > 21.7 || dz < 0.06 || dz > 28.5 || eye.y > 7.2 || Math.cos(eye.yaw) < -0.66) return
+  const [uHall, vHall] = toHall(eye.x, eye.z)
+  const landing = Math.abs(uHall - STAIR.x) < 7.1 && vHall > STAIR.mirrorZ && vHall < -4.56 && eye.y < 8.48
+  if (!landing && (Math.abs(dx) > 21.7 || dz < 0.06 || dz > 28.5 || eye.y > 7.2 || Math.cos(eye.yaw) < -0.66))
+    return
+  const [nx, nz, b] = landing ? [mn, mz, mb] : [0, 1, -shopZ]
   const camera = shopCamera,
     u = frame.slice(0)
-  salonVP.multiplyMatrices(vp, shopPlane)
+  salonVP.multiplyMatrices(vp, landing ? wallPlane : shopPlane)
   u.set(salonVP.elements, 0)
   u.set(salonVP.clone().invert().elements, 16)
-  u[66] = shopZ - dz
+  let offset = 2 * (eye.x * nx + eye.z * nz + b)
+  u[64] = eye.x - offset * nx
+  u[66] = eye.z - offset * nz
   u[93] = 2
-  u[110] = -u[110]
-  u[116] = shopZ
+  const dot = 2 * (u[108] * nx + u[110] * nz)
+  u[108] -= dot * nx
+  u[110] -= dot * nz
+  u.set([nx, 0, nz, b], 140)
   u.set([camera.w, camera.h, 1 / camera.w, 1 / camera.h], 68)
   device.queue.writeBuffer(shopU, 0, u)
   const p = cmd.beginRenderPass({

@@ -1,5 +1,6 @@
 import { drawState } from '../runtime/state.js'
 import { poseHere } from '../shared/geography.js'
+import { hallPose } from '../shared/department.js'
 
 const eye = { x: 4.76, y: 1.59, z: -20.3, yaw: 0, pitch: 0, fov: 53 }
 function place(v) {
@@ -468,4 +469,28 @@ function chooseOrientation() {
 chooseOrientation()
 place(doorways[0])
 
+doorways[410] = hallPose(0, 1.82, -1.6, -1.5, 2.3, -14, 68)
+doorways[411] = hallPose(0.9, 1.812, -6.173, -2, 2, -14.5, 72)
+doorways[412] = hallPose(-2.77, 1.81, -11, -2.77, 1.86, -15.27, 57)
+doorways[413] = hallPose(3.58, 1.82, -7.181, 4.2, 3.56, -14.316, 66)
+doorways[414] = hallPose(4.914, 3.97, -14.381, 4.614, 3.952, -16.45, 79)
+doorways[415] = hallPose(6.08, 6.164, -9.25, -1.8, 5.38, -6.74, 73)
+doorways[416] = hallPose(2.41, 6.17, -7.2, -2.77, 6.11, -15.2, 64)
+doorways[417] = hallPose(4, 6.1, -4.25, 7.4, 6.6, 9, 70)
+doorways[418] = hallPose(-2.77, 1.815, -17.1, -2.77, 1.48, -14.41, 61)
+doorways[419] = hallPose(7.473, 6.142, -10.632, 9.741, 5.758, -11.617, 57)
+doorways[420] = hallPose(9.118, 5.957, -10.647, 9.741, 5.73, -11.617, 42)
+doorways[421] = hallPose(9.127, 5.694, -10.461, 9.749, 5.775, -11.61, 38)
+doorways[422] = hallPose(-2.083, 1.681, -6.397, -2.748, 1.336, -7.661, 51)
+doorways[423] = hallPose(1.032, 1.641, -8.797, 1.893, 1.301, -8.117, 48)
+doorways[424] = hallPose(-7.256, 1.67, -11.087, -9.095, 1.474, -11.386, 55)
+doorways[425] = hallPose(-1.891, 1.658, -13.491, 0.72, 1.239, -13.182, 56)
+doorways[426] = hallPose(-1.269, 1.61, -5.639, -4.51, 1.854, -11.115, 64)
+doorways[427] = hallPose(-2.401, 6.03, -12.13, 8.391, 5.778, -11.032, 64)
+doorways[428] = hallPose(-2.812, 6.122, -9.995, -1.36, 4.7, -6.789, 68)
+doorways[429] = hallPose(-8.612, 1.423, -11.323, -8.986, 1.317, -11.518, 52)
+doorways[430] = hallPose(-7.598, 1.549, -15.628, -7.732, 1.234, -16.54, 53)
+doorways[431] = hallPose(-1.219, 1.583, -6.102, -0.217, 2.57, -13.528, 67)
+doorways[432] = hallPose(5.926, 6.01, -3.665, -1.46, 6.697, -1.562, 59)
+doorways[433] = hallPose(4.699, 3.993, -14.113, 4.614, 3.918, -16.411, 72)
 export { chooseOrientation, doorways, eye, place }

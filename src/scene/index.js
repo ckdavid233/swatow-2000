@@ -17,6 +17,7 @@ import { dressMarket } from './food/fruit-cart.js'
 import { ageStreets } from './streets/surface-details.js'
 import { fitUtilities } from './streets/utilities.js'
 import { furnishFlat } from './house/living-room.js'
+import { furnishDepartment } from './department/index.js'
 import { serializeWorld } from './core/serialize.js'
 
 // Preserve the order of deterministic geometry and its seeded variations.
@@ -39,4 +40,5 @@ dressMarket()
 ageStreets()
 fitUtilities()
 furnishFlat()
+furnishDepartment()
 serializeWorld()
