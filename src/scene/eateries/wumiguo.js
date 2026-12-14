@@ -47,8 +47,8 @@ export function cake(f, x, y, z, a = 0, size = 1, done = true, detail = 1, split
     let high = H * (0.976 + 0.036 * sin(t * 3) * w - 0.132 * w * w) + dz + dh
     return q(px, y + high, pz)
   }
-  const n = detail > 1 ? 74 : detail ? 26 : 15
-  const S = detail > 1 ? 23 : detail ? 8 : 4
+  const n = detail > 1 ? 113 : detail ? 26 : 15
+  const S = detail > 1 ? 35 : detail ? 8 : 4
   const pr = [
     [0, 0.092],
     [0.522, 0.042],
@@ -107,9 +107,9 @@ export function cake(f, x, y, z, a = 0, size = 1, done = true, detail = 1, split
       let dry = done && r() < 0.663
       ell(
         cp,
-        range(0.00059, 0.00178),
-        range(0.0002, 0.00071),
-        range(0.00082, 0.00261),
+        range(0.00054, 0.001569),
+        range(0.00012, 0.00044),
+        range(0.00088, 0.00327),
         pick(dry ? crust : greens),
         dry ? fried : chives,
         q.a + range(0, PI),
@@ -120,9 +120,9 @@ export function cake(f, x, y, z, a = 0, size = 1, done = true, detail = 1, split
         let t = tau * r(),
           R0 = range(0.142, 0.761)
         let path = Array.from({ length: 4 }, (_, k) =>
-          base(t + 0.067 * k, R0 + 0.067 * sin(k * 2 + phase), 0.00062),
+          base(t + 0.067 * k, R0 + 0.067 * sin(k * 2 + phase), 0.000112),
         )
-        splineTube(path, 0.0006, pick(crust), fried, 6, 4)
+        splineTube(path, 0.00052, pick(crust), fried, 13, 7)
       }
     }
   }
@@ -154,13 +154,21 @@ export function cake(f, x, y, z, a = 0, size = 1, done = true, detail = 1, split
     // again for a fraction of a second when the turner rolls the parcel over.
     surface(
       n,
-      12,
+      21,
       (u, v) => {
         let a = u * tau,
           r = v * 0.871 * R * circle(a),
           l = sin(a) * r,
           m = cos(a) * r * 0.855
-        return q(l, y + 0.000219 + 0.00029 * sin(l * 472 + phase) * sin(m * 357) + 0.0012 * v ** 6, m)
+        return q(
+          l,
+          y +
+            0.000139 +
+            0.00049 * sin(l * 472 + phase) * sin(m * 357) +
+            0.0012 * v ** 6 +
+            0.000218 * cos(l * 946 - m * 789),
+          m,
+        )
       },
       fried,
       0xc5822f,

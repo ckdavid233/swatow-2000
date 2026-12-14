@@ -11,6 +11,7 @@ import household from './surfaces/household.wgsl'
 import kitchens from './surfaces/kitchens.wgsl'
 import layout from './shaders/base.wgsl'
 import { siteShader } from './probe-sites.js'
+import tabletopTemplate from './surfaces/supper-table.wgsl'
 import cookshopTemplate from './surfaces/cookshop.wgsl'
 import department from './surfaces/department.wgsl'
 import worldTemplate from './shaders/world.wgsl'
@@ -33,12 +34,22 @@ const panPoint = foodPoint(
   py,
   pz + 0.089 * Math.cos(panAngle) - 0.052 * Math.sin(panAngle),
 )
-const [sx,sy,sz]=AIXI.boiler
-const skimPoint=foodPoint('aixi',sx+.108*Math.cos(-.063)+.047*Math.sin(-.063),sy,sz+.047*Math.cos(-.063)-.108*Math.sin(-.063))
-const cookshop = cookshopTemplate.replace('/* SKIMMER_CENTRE */',[skimPoint[0],skimPoint[2]].map(x=>x.toFixed(7)).join(',')).replace(
-  '/* GRIDDLE_CENTRE */',
-  [panPoint[0], panPoint[2]].map((v) => v.toFixed(7)).join(','),
+const [sx, sy, sz] = AIXI.boiler
+const skimPoint = foodPoint(
+  'aixi',
+  sx + 0.108 * Math.cos(-0.063) + 0.047 * Math.sin(-0.063),
+  sy,
+  sz + 0.047 * Math.cos(-0.063) - 0.108 * Math.sin(-0.063),
 )
+const cookshop = cookshopTemplate
+  .replace('/* SKIMMER_CENTRE */', [skimPoint[0], skimPoint[2]].map((x) => x.toFixed(7)).join(','))
+  .replace('/* GRIDDLE_CENTRE */', [panPoint[0], panPoint[2]].map((v) => v.toFixed(7)).join(','))
+const tableSite = atTable('aixi', 0, 0, 0, 1, 0, 0)
+const tableOrigin = tableSite.slice(0, 3)
+const tableAcross = tableOrigin.map((x, i) => tableSite[i + 3] - x)
+const tabletop = tabletopTemplate
+  .replace('/* TABLE_ANCHOR */', tableOrigin.map((v) => v.toFixed(8)).join(','))
+  .replace('/* TABLE_SIDES */', tableAcross.map((v) => v.toFixed(8)).join(','))
 const broth = atTable('aixi', 0.099, 0.0983 * 0.735 - 0.0146, -0.085, 0, 0, 0).slice(0, 3)
 const light =
   consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) + '\n' + lightTemplate
@@ -52,5 +63,5 @@ const world = worldTemplate
   .replace('// ASSEMBLY', () => assembly)
   .replace('// MECHANISMS', () => mechanisms)
   .replace('// SURFACE_CHAIN', () => chain)
-  .replace('// DETAIL_SURFACES', () => department + '\n' + cookshop)
+  .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop].join('\n'))
 export const shaders = { base, world, light, finish, drops, glass }

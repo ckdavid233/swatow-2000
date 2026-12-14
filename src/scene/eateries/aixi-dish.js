@@ -80,7 +80,7 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
     let points = [],
       freq = range(0.878, 1.481),
       level = (i / count - 0.416) * Math.min(0.0079, h * 0.253)
-    let n = quality > 1 ? 24 : 15
+    let n = quality > 1 ? 44 : 15
     for (let j = 0; j <= n; j++) {
       const u = j / n,
         theta = u * tau,
@@ -109,11 +109,11 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
     }
     splineTube(
       points,
-      range(0.00103, 0.00149) * (raw ? 1.19 : 1),
+      range(0.00103, 0.00149) * (raw ? 1.19 : 1.084),
       pick(raw ? salted : wheat),
       raw ? noodleRaw : eggThread,
-      quality > 1 ? 72 : quality ? 30 : 17,
-      quality > 1 ? 6 : 4,
+      quality > 1 ? 145 : quality ? 30 : 17,
+      quality > 1 ? 9 : 4,
     )
   }
   // A second, circumferential layer hides the packed core. Loose tails
@@ -141,8 +141,8 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
       range(0.00107, 0.00147),
       pick(raw ? salted : wheat),
       raw ? noodleRaw : eggThread,
-      raw ? 46 : 34,
-      5,
+      raw ? 46 : quality > 1 ? 69 : 34,
+      quality > 1 ? 8 : 5,
     )
   }
 }
@@ -169,49 +169,61 @@ function pork(f, x, y, z, angle, length, width, tilt, idx, hot = false) {
     let dx = l * Math.sign(c) * Math.abs(c) ** 0.737 * p * v,
       dz = w * Math.sign(s) * Math.abs(s) ** 0.715 * (0.936 + 0.081 * c) * p * v
     let curve =
-      k * (0.772 * sin(c * 3.793 * v + seed) + 0.423 * sin(7 * s * v + c) + 0.144 * sin(a * 9) * v * v) +
+      k * (0.772 * sin(c * 3.793 * v + seed) + 0.423 * sin(7 * s * v + c * v) + 0.144 * sin(a * 9) * v * v) +
       0.00056 * v * v +
       0.000484 * sin((7.61 * dx) / l + seed) * sin((4.339 * dz) / w - seed) +
-      0.00019 * sin((19.91 * dz) / w + 0.97 * idx)
+      0.00019 * sin((19.91 * dz) / w + 0.97 * idx) +
+      0.000174 * sin(dx * 1876 + seed + 1.76 * sin(dz * 282)) * cos(dz * 494 - seed) -
+      0.000529 * v ** 8 +
+      0.000267 * v ** 6 * sin(26 * a + seed)
     const X = x + dx * cos(angle) + dz * sin(angle)
     const Z = z + dz * cos(angle) - dx * sin(angle)
     const slope = hot ? 0 : -2.894 * (X * X + Z * Z)
     return q(dx, y + curve + tilt * dz + 0.043 * dx + extra + slope, dz)
   }
   let col = hot ? 0xe5c69f : pick([0xd29f85, 0xe6b19b, 0xd49c84, 0xca896e, 0xdca88b])
-  surface(57, 15, (u, v) => loc(u, v, 0), leanPork, col)
+  const thickness = (u) =>
+    0.00274 + 0.000428 * sin(tau * 5 * u + seed) + 0.00028 * sin(tau * 12 * u - 0.533 * seed)
+  surface(97, 26, (u, v) => loc(u, v, 0), leanPork, col)
   surface(
-    57,
-    4,
-    (u, v) => loc(u, 1 + 0.023 * sin(v * PI), -0.00362 * v),
+    97,
+    8,
+    (u, v) => loc(u, 1 + (0.033 + 0.009 * sin(13.7 * u + seed)) * sin(v * PI), -thickness(u) * v),
     braise,
     idx % 3 === 2 ? 0xb17347 : 0xd29a70,
   )
-  surface(57, 4, (u, v) => loc(u, v, -0.00362), leanPork, 0x99552f)
+  surface(97, 8, (u, v) => loc(u, v, -thickness(u) * v - 0.00237 * (1 - v)), leanPork, 0x99552f)
   let start = 0.052 + 0.146 * (idx % 3)
   surface(
     16,
     3,
-    (u, v) => loc(start + u * 0.312, 1 - (0.027 + 0.073 * sin(u * PI)) * v, 0.00048 + 0.00056 * sin(PI * v)),
+    (u, v) => loc(start + u * 0.312, 1 - (0.027 + 0.073 * sin(u * PI)) * v, 0.00009 + 0.00028 * sin(PI * v)),
     leanPork,
-    0xffdbad,
+    0xf2cd9e,
   )
   if (!hot) {
-    for (let j = 0; j < 18; j++) {
-      let start = (j * 0.618 + 0.123 * idx) % 1
-      let length = 0.092 + 0.161 * (1 + sin(j * 3.22))
-      const path = Array.from({ length: 7 }, (_, k) => {
-        let t = k / 6
-        return loc(start + 0.011 * sin(2.9 * t + j), 0.953 - length * t, 0.000162 + 0.000056 * sin(t * 7.61))
-      })
-      splineTube(path, 0.00011 + (j % 4) * 0.000029, j % 3 === 0 ? 0xf3ccad : 0xbd856f, leanPork, 8, 4)
+    // Short islands of braising liquid sit flush with the tapering edge.
+    // All fine fibres at the centre belong to the cut surface shader.
+    for (let j = 0; j < 3; j++) {
+      const origin = (0.371 * j + 0.172 * idx) % 1
+      const span = 0.127 + 0.044 * cos(j + seed)
+      surface(
+        18,
+        4,
+        (s, v) => {
+          let q = origin + span * s
+          const slip = sin(PI * s) ** 0.61
+          return loc(
+            q,
+            0.996 - (0.032 + 0.021 * cos(q * 74 + seed)) * slip * v,
+            0.00025 * slip * sin(v * PI) + 0.000046,
+          )
+        },
+        braise,
+        j === 2 ? 0xb16d38 : 0xa26339,
+      )
     }
   }
-  // Thin streak of sauce follows a short segment of the fibrous cut edge.
-  let line = Array.from({ length: 13 }, (_, i) =>
-    loc(0.432 + i * 0.025, 0.926 + 0.02 * sin(i * 2.8), 0.00039),
-  )
-  splineTube(line, 0.00032, 0xbc8155, braise, 22, 4)
   // Reuse the slice parameterization for fried garlic and celery so they
   // follow the actual surface rather than a flat layer above the bowl.
   return (u, v) => {
@@ -222,7 +234,7 @@ function pork(f, x, y, z, angle, length, width, tilt, idx, hot = false) {
 }
 export function dryNoodles(f, x, y, z, full = true) {
   const q = Fwd(f, x, z)
-  let rim = riceBowl(q, 0, y, 0, 0.104, 0xf4ebdb, 0x235b79, full ? 57 : 26)
+  let rim = riceBowl(q, 0, y, 0, 0.104, 0xf4ebdb, 0x235b79, full ? 109 : 26)
   lathe(
     q,
     0,
@@ -261,8 +273,8 @@ export function dryNoodles(f, x, y, z, full = true) {
           h + 0.00053,
           dz,
           i * 0.7,
-          pick([0x388030, 0x7c9d3b, 0x659233, 0x376b21]),
-          range(0.0013, 0.00271),
+          pick([0x478e36, 0x90af48, 0x73ae33, 0x437f2d]),
+          range(0.00142, 0.00287),
           range(0.0029, 0.0056),
         )
       }
@@ -273,7 +285,7 @@ export function dryNoodles(f, x, y, z, full = true) {
       [-0.021, 0.012, -1.303],
       [-0.023, -0.023, -1.962],
     ])
-      coriander(q, u, b + 0.0077 - 2.96 * (u * u + v * v), v, a, 0.0156)
+      coriander(q, u, b + 0.0055 - 2.96 * (u * u + v * v), v, a, 0.0171)
   }
   vapour(q, 0, b + 0.021, 0, 0.07, 0.315, 0.579)
   contact(q(0, y + 0.001, 0), 0.186, 0.187, q.a, 0.546)
@@ -281,7 +293,7 @@ export function dryNoodles(f, x, y, z, full = true) {
 function boneBroth(f, x, y, z) {
   const q = Fwd(f, x, z)
   const R = 0.0983,
-    t = riceBowl(q, 0, y, 0, R, 0xf2eddf, 0x2b516d, 47) - 0.0146
+    t = riceBowl(q, 0, y, 0, R, 0xf2eddf, 0x2b516d, 96) - 0.0146
   // The broth itself is shaded in the light pass, between the meniscus
   // and the geometry below it. The fish cake has a pepper-flecked cut face.
   for (let i = 0; i < 5; i++) {
@@ -338,6 +350,28 @@ function boneBroth(f, x, y, z) {
         oil,
         q.a + a,
       )
+  }
+  // Chips of pickled mustard lie under the oil, partly visible through the broth.
+  for (let j = 0; j < 23; j++) {
+    const theta = 2.39996 * j,
+      dx = 0.057 * cos(theta),
+      dz = 0.066 * sin(theta)
+    if (dx > 0.017 && dz > 0.012) continue
+    const a = Fwd(q, dx, dz, theta + 0.7)
+    const w = 0.0034 + 0.0016 * cos(1.37 * j),
+      l = 0.008 + 0.004 * sin(j)
+    surface(
+      8,
+      4,
+      (u, v) =>
+        a(
+          (u - 0.5) * l,
+          t - 0.0026 + 0.0013 * sin(u * 6 + j) + 0.0011 * cos(v * 5),
+          w * (v - 0.5) * (0.73 + 0.22 * cos(u * 8)),
+        ),
+      braise,
+      [0x918245, 0xa18d46, 0x86752c, 0x746421][j % 4],
+    )
   }
   spoon(q, 0.039, t - 0.012, 0.009, -1.028, 0.145)
   vapour(q, 0, t + 0.003, 0, 0.071, 0.429, 0.806)

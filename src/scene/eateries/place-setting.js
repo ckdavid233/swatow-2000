@@ -106,9 +106,9 @@ export function chiliSaucer(f, x, y, z, width = 0.048, ceramic = true) {
       [width * 0.816, 0],
       [0, 0],
     ],
-    0xbd3516,
+    ceramic ? 0xbd3516 : 0xc44a0e,
     relish,
-    38,
+    67,
   )
   for (let i = 0; i < 37; i++) {
     let t = i * 2.3998,
@@ -123,6 +123,27 @@ export function chiliSaucer(f, x, y, z, width = 0.048, ceramic = true) {
       i % 8 ? pick([0xec4316, 0x9c1405, 0xbf2411]) : 0xf5c973,
       relish,
       t,
+    )
+  }
+  // A few tiny seeds lie flat. Keep most of the strained sauce translucent.
+  for (let j = 0; j < 26; j++) {
+    const t = 2.39996 * j,
+      r = width * (0.127 + 0.652 * Math.sqrt((j + 0.167) / 26))
+    const dx = sin(t) * r,
+      dz = cos(t) * r
+    const g = Fwd(q, dx, dz, t * 1.726)
+    const cap = 0.0011 + 0.000272 * cos(9 * t)
+    surface(
+      12,
+      4,
+      (u, v) =>
+        g(
+          cap * v * cos(tau * u),
+          h + 0.000094 + 0.00037 * (1 - v * v) + 0.000112 * sin(tau * u) * v,
+          cap * v * (0.7 + 0.11 * cos(tau * u)) * sin(tau * u),
+        ),
+      relish,
+      j % 5 ? 0xdd4a0b : 0xf0b454,
     )
   }
   contact(q(0, y + 0.001, 0), width * 1.793, width * 1.793, q.a, 0.48)
@@ -247,8 +268,8 @@ export function scallion(f, x, y, z, a = 0, tint = 0x417c28, rad = 0.0034, lengt
 }
 export function coriander(f, x, y, z, angle = 0.12, l = 0.037) {
   let g = Fwd(f, x, z, angle)
-  const green = pick([0x3c7a27, 0x24581e, 0x42751e, 0x579130])
-  let e = range(0.004, 0.011)
+  const green = pick([0x458e2e, 0x386820, 0x568221, 0x62983c])
+  let e = range(0.0011, 0.0047)
   splineTube(
     [g(0, y, 0), g(l * 0.073, y + e * 0.91, l * 0.47), g(-0.001, y + e, l)],
     0.00083,
@@ -271,7 +292,7 @@ export function coriander(f, x, y, z, angle = 0.12, l = 0.037) {
             vv = v - 0.5
           return h(
             len * split * vv * (0.576 + 0.081 * sin(13 * u)),
-            base + 0.0082 * u + 0.013 * vv * vv * split + 0.003 * sin(u * 4.84),
+            base + 0.00241 * u + 0.00779 * vv * vv * split + 0.00196 * sin(u * 4.84),
             len * u - 0.00151 * cos(u * tau * 3) * vv,
           )
         },

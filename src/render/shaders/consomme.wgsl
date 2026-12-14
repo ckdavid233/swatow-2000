@@ -10,7 +10,7 @@ fn stockBetween(p:vec3f,v:vec3f,shaded:vec3f)->vec3f{
   let radius=length(surfacePt);
   let mask=invs(.0882,.0897,radius)*invs(.0,.0007,rel.y);
   if(mask<.002){return shaded;}
-  let gold=vec3f(.301,.205,.104);
+  let gold=vec3f(.257,.169,.083);
   let decay=exp(-lengthInStock*vec3f(16.7,22.45,31.1));
   let soup=shaded*decay+gold*(1.-decay);
   // Pinhead-size oil discs drift almost imperceptibly across the surface.
@@ -18,7 +18,7 @@ fn stockBetween(p:vec3f,v:vec3f,shaded:vec3f)->vec3f{
   let id=floor(tc);let rand=noise2(id+vec2f(-2.91,.33));
   let mid=vec2f(.28)+vec2f(noise2(id),noise2(id+59.))*.44;
   let b=fract(tc)-mid;let r=length(b);
-  let diameter=mix(.052,.251,rand*rand);
+  let diameter=mix(.059,.288,rand*rand);
   let rings=invs(.002,.036,abs(r-diameter));
   let density=ss(.264,.65,rand);
   let sheen=density*invs(diameter-.011,diameter+.023,r);
@@ -30,7 +30,7 @@ fn stockBetween(p:vec3f,v:vec3f,shaded:vec3f)->vec3f{
   let spec=reflect(-v,n);
   let strip=ss(.69,.782,spec.y)*invs(.08,.135,abs(spec.x+.185*spec.z+.097));
   let fresnel=.034+.70*pow(1.-sat(dot(n,v)),4.8);
-  let layer=mix(soup,vec3f(.58,.402,.167),.19*sheen);
-  let highlight=vec3f(.901,.794,.603)*(.031+.157*strip+.245*density*rings*sat(.57+b.y*2.62)+.126*edge);
+  let layer=mix(soup,vec3f(.515,.312,.109),.314*sheen);
+  let highlight=vec3f(.901,.794,.603)*(.024+.151*strip+.311*density*rings*sat(.57+b.y*2.62)+.126*edge);
   return mix(shaded,layer*(1.-fresnel)+highlight+fresnel*vec3f(.72,.69,.53),mask);
 }

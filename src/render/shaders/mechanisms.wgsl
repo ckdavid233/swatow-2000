@@ -43,7 +43,11 @@ fn drive(p:vec3f,id:i32,norm:bool)->vec3f{
    if(operation==35){
      if(norm){return p;}
      let v=p-o.xyz;let h=sat(v.y/o.w);let flutter=.0085*sin(h*4.71-time()*8.626)*h*(1.-h);
-     let q=o.xyz+vec3f(v.x,v.y*(.072+.928*noodles)-.031*(1.-noodles),v.z);
+     // Pin the hanging bight to the tips from first contact, including
+     // the middle of the lift. The free remainder is tucked in the nest.
+     let grip=ss(.86,.999,reach)*ss(.075,.125,v.y);
+     let tension=.0249*grip*(1.-noodles)+.00249*ss(.119,.13,v.y)*grip;
+     let q=o.xyz+vec3f(v.x,v.y*(.072+.928*noodles)-.031*(1.-noodles)+tension,v.z);
      return q+(side*(.028*h+flutter)+fore*(.027*h-.48*flutter))*noodles;
    }
    if(operation==37){
@@ -51,6 +55,26 @@ fn drive(p:vec3f,id:i32,norm:bool)->vec3f{
      let a=.569*pinch+.54*dunk;
      let v=q*cos(a)+cross(side,q)*sin(a)+side*dot(side,q)*(1.-cos(a));
      return select(v+o.xyz+intoSauce,v,norm);
+   }
+   if(operation==36 && reach<.791){
+     // The shorter pair rests next to the long pair. Resolve each shaft in
+     // its own cylindrical frame so the lacquer bands rotate with the tip.
+     let up=vec3f(0.,1.,0.);
+     let liveTip=side*(-.013)+up*(.002*o.w)+fore*(.0065*o.w);
+     let tail=side*.243+up*(.107+.021*o.w)+fore*(.15+.011*o.w);
+     let axis0=normalU(tail-liveTip);
+     let horiz=normalU(cross(axis0,up));
+     let vertical=cross(horiz,axis0);
+     let rel=select(p-o.xyz-liveTip,p,norm);
+     let k=ss(.018,.791,reach);
+     let offset=side*(-.217+.00649*o.w)+fore*(.078+.0037*o.w)-up*.09851;
+     let restAxis=normalU(-fore+side*(.095+.0121*o.w)+up*.0089);
+     let held=normalU(mix(restAxis,axis0,k)+up*.41*sin(pi*k));
+     let h1=normalU(cross(held,up));let v1=cross(h1,held);
+     let scale=select(mix(.215/length(tail-liveTip),1.,k),1.,norm);
+     let tip=mix(offset,liveTip+(side*.512+fore*.23+up*.209)*(1.-reach)+fore*o.w*(.025*(1.-reach)),k)
+       +up*(.156*sin(pi*k));
+     return h1*dot(rel,horiz)+v1*dot(rel,vertical)+held*(dot(rel,axis0)*scale)+select(o.xyz+tip,vec3f(0.),norm);
    }
    if(norm){return p;}
    let away=1.-reach;

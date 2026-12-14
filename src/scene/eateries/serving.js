@@ -51,11 +51,11 @@ export function noodleLift(f, x, y, z) {
     }
     splineTube(
       pts,
-      range(0.00103, 0.00131),
+      range(0.00112, 0.00138),
       pick([0xd49738, 0xd9a43d, 0xb07430, 0xbe7e2f, 0xe5b45b]),
       eggThread,
-      81,
-      8,
+      147,
+      11,
     )
   }
   end()

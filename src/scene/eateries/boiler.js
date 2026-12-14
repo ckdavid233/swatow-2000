@@ -209,14 +209,32 @@ function doubleVat(f, x, y, z) {
       rad = 0.071 + 0.185 * sqrt(r())
     let xx = -sin(t) * rad,
       zz = cos(t) * rad
-    ell(
-      g(xx, y + 0.051, zz),
-      range(0.011, 0.034),
-      range(0.008, 0.023),
-      range(0.012, 0.041),
-      pick([0xe3a981, 0xc27e4f, 0xb98059, 0xe5cfa4]),
+    const sx = range(0.011, 0.034),
+      sy = range(0.008, 0.023),
+      sz = range(0.012, 0.041)
+    const tint = pick([0xe1b58c, 0xb58b6a, 0xb79b77, 0xe5cead]),
+      rot = range(0, PI)
+    const m = Fwd(g, xx, zz, rot)
+    // A few crimped, partly submerged cuts catch the steam. No perfect
+    // round silhouettes against the dividing wall of the double boiler.
+    surface(
+      32,
+      16,
+      (u, v) => {
+        const a = u * tau,
+          theta = v * PI,
+          body = sin(theta),
+          tip = cos(theta)
+        const furrow = sin(13 * a + theta * 3.78 + j) * body
+        const r = 1 + 0.136 * sin(3 * a + j) * body + 0.052 * cos(5 * a - 4 * theta + j) + 0.056 * furrow
+        const u0 = sx * body * cos(a) * r
+        const v0 = sz * body * sin(a) * r
+        const curl =
+          0.004 * sin(251 * u0 + 1.838 * j) + 0.0041 * cos(153 * v0 - j) - 0.00081 * cos(tip * 7 + j)
+        return m(u0, y + 0.052 + sy * tip * 0.814 + curl * body + 0.0016 * furrow, v0)
+      },
       leanPork,
-      range(0, PI),
+      tint,
     )
   }
   for (let l = 0; l < 3; l++) {
