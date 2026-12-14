@@ -58,6 +58,7 @@ python tools/film/mix.py
 python tools/film/edit.py both
 python tools/film/qc.py
 python tools/film/publish.py
+python tools/film/album.py
 ```
 
-验片程序逐帧检查时间戳、画面变化、亮度和帧数，并检测声道、采样率、整片响度和真峰值。应再查看 `build/print` 下的两张分镜表并播放检查。只有校验过的发布版会进入压缩包。包内有成片、封面及发布文案。4K 无字版单独保存。
+验片程序逐帧检查时间戳、画面变化、亮度和帧数，并检测声道、采样率、整片响度和真峰值。应再查看 `build/print` 下的两张分镜表并播放检查。只有校验过的发布版会进入压缩包。包内有成片、封面及发布文案。4K 无字版单独保存。`album.py` 另出一张 3∶4 的《搭建手记》，只用成片中的原始镜头。

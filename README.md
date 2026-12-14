@@ -57,9 +57,10 @@ python tools/film/mix.py
 python tools/film/edit.py both
 python tools/film/qc.py
 python tools/film/publish.py
+python tools/film/album.py
 ```
 
-成片、无字版、封面和发布包都在 `dist/film`。原始取景序列仅用于合成。请先核对成片和发布包，再按需清理 `build/tests/final-4k` 中的编号图像。
+成片、无字版、封面、搭建手记和发布包都在 `dist/film`。原始取景序列仅用于合成。请先核对成片和发布包，再按需清理 `build/tests/final-4k` 中的编号图像。
 
 ## 改哪里
 

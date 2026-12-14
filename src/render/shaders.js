@@ -12,6 +12,7 @@ import kitchens from './surfaces/kitchens.wgsl'
 import layout from './shaders/base.wgsl'
 import { siteShader } from './probe-sites.js'
 import tabletopTemplate from './surfaces/supper-table.wgsl'
+import snackTemplate from './surfaces/tin-plate.wgsl'
 import cookshopTemplate from './surfaces/cookshop.wgsl'
 import department from './surfaces/department.wgsl'
 import worldTemplate from './shaders/world.wgsl'
@@ -50,6 +51,12 @@ const tableAcross = tableOrigin.map((x, i) => tableSite[i + 3] - x)
 const tabletop = tabletopTemplate
   .replace('/* TABLE_ANCHOR */', tableOrigin.map((v) => v.toFixed(8)).join(','))
   .replace('/* TABLE_SIDES */', tableAcross.map((v) => v.toFixed(8)).join(','))
+const snackSite = atTable('shangping', 0, 0, 0, 1, 0, 0)
+const snackOrigin = snackSite.slice(0, 3)
+const snackAlong = snackOrigin.map((x, i) => snackSite[i + 3] - x)
+const snack = snackTemplate
+  .replace('/* SNACK_ANCHOR */', snackOrigin.map((v) => v.toFixed(8)).join(','))
+  .replace('/* SNACK_SIDES */', snackAlong.map((v) => v.toFixed(8)).join(','))
 const broth = atTable('aixi', 0.099, 0.0983 * 0.735 - 0.0146, -0.085, 0, 0, 0).slice(0, 3)
 const light =
   consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) + '\n' + lightTemplate
@@ -63,5 +70,5 @@ const world = worldTemplate
   .replace('// ASSEMBLY', () => assembly)
   .replace('// MECHANISMS', () => mechanisms)
   .replace('// SURFACE_CHAIN', () => chain)
-  .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop].join('\n'))
+  .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop, snack].join('\n'))
 export const shaders = { base, world, light, finish, drops, glass }
