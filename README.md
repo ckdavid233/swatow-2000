@@ -45,6 +45,22 @@ npm run dev
 | `npm run pack` | 将已有编译数据与最新客户端再打包 |
 | `npm test` | 测试坐标、材质编号、资源和打包依赖 |
 
+## 短片《再转一圈》
+
+30 秒竖屏，16 个镜头。片头俯看八角平面，台阶、梁柱和三层亭檐依次落位。百货大楼、国平路和商平路分镜取景。橱窗里的铁皮小巴绕过微缩纪念亭，切回傍晚下雨的街心。
+
+[取景说明](docs/film.md)列出每段帧号、镜头与声音的修改方法。运行完整构建后，在已安装依赖的 Python 环境执行下列命令。需要可用的 WebGPU 显卡、桌面版 Chrome、FFmpeg、ffprobe 和中文字体。
+
+```powershell
+python tools/film/capture.py final-4k --master
+python tools/film/mix.py
+python tools/film/edit.py both
+python tools/film/qc.py
+python tools/film/publish.py
+```
+
+成片、无字版、封面和发布包都在 `dist/film`。原始取景序列仅用于合成。请先核对成片和发布包，再按需清理 `build/tests/final-4k` 中的编号图像。
+
 ## 改哪里
 
 | 目录 | 职责 |
@@ -62,6 +78,7 @@ npm run dev
 | `src/camera/`、`src/ui/`、`src/sound/` | 机位、导览、面板和环境声音 |
 | `tools/bake/` | 几何编译、间接光烘焙、灯具遮挡与通行图 |
 | `tools/tests/` | 独立浏览器里的画面和交互测试 |
+| `tools/film/` | 相机轨迹、分镜、录制、音乐、字幕、调色、编码与验片 |
 
 所有场景通过模块导入，无需手动拼接源码。搭建顺序见 [场景入口](src/scene/index.js)。场景采用米为单位，Y 向上，X 向东，Z 向南。顺序敏感的散布使用种子，独立店面宜在布局前后保存并恢复随机种子。
 

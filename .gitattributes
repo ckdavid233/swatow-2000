@@ -1,6 +1,7 @@
 * text=auto eol=lf
 *.jpg binary
 *.mp3 binary
+*.flac binary
 *.hdr binary
 *.png binary
 *.woff2 binary
