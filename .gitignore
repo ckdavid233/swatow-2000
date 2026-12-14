@@ -1,0 +1,22 @@
+# Reproducible caches, local exports and camera tests
+/build/
+/dist/
+/captures/
+/reports/
+*.log
+*.blend*
+*.bak
+*.partial
+*.npy
+*.npz
+*.py[cod]
+**/__pycache__/
+.venv/
+node_modules/
+.env
+.env.*
+.editorconfig.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

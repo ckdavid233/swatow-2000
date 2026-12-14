@@ -1,0 +1,9 @@
+# Python 3.12, binary wheels are recommended for Embree.
+numpy==1.26.4
+scipy==1.13.1
+Pillow==12.0.0
+trimesh==5.2.5
+embreex==4.4.0.post1
+playwright==1.65.2
+soundfile==0.13.1
+fonttools>=4.50,<5

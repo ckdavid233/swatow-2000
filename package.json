@@ -1,0 +1,29 @@
+{
+  "name": "swatow-2000",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "汕头小公园 · 三维街景漫游与实机取景",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs release",
+    "build:preview": "node tools/build.mjs preview",
+    "build:scene": "node tools/build.mjs scene",
+    "build:light": "node tools/build.mjs bake",
+    "build:client": "node tools/build.mjs client",
+    "pack": "node tools/build.mjs pack",
+    "dev": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "format": "prettier --write src tools tests --ignore-unknown"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "prettier": "3.5.3"
+  }
+}
