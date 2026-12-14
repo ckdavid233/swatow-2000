@@ -108,7 +108,11 @@ fn contactAO(p:vec3f,n:vec3f,uv:vec2f,d:f32,seed:f32)->f32{
  if(d>55.||G.screen.y>.5||G.speed.z<.4){return 1.;}
  let angle=6.283*seed;
  let cs=vec2f(cos(angle),sin(angle));let sn=vec2f(-cs.y,cs.x);
- let pixelRadius=clamp(.848*G.size.y/(d+.55),3.4,112.);
+ // Macro shots need a millimetre-scale occlusion lobe. The city-scale
+ // kernel otherwise washes away contact between a pork slice and noodles.
+ let closeRange=invs(.64,1.52,d)*ss(.75,.94,p.y);
+ let nearRadius=clamp(.027*G.size.y/max(.12,d),12.,214.);
+ let pixelRadius=mix(clamp(.848*G.size.y/(d+.55),3.4,112.),nearRadius,closeRange);
  var ground=0.;
  let N=select(12,7,G.speed.z<1.);
  for(var i=0;i<N;i++){
@@ -116,10 +120,10 @@ fn contactAO(p:vec3f,n:vec3f,uv:vec2f,d:f32,seed:f32)->f32{
   let c=uv+(cs*taps[j].x+sn*taps[j].y)*G.size.zw*pixelRadius*(.026+.78*sq(f32(i)/f32(N)));
   let z=textureLoad(metric,vec2i(c*G.size.xy),0);
   let delta=uvToPos(c,z)-p;let hit=length(delta);
-  let near=max(0.,dot(n,delta)/(.006+hit)-.118)*ss(.005,.038,hit)*invs(.07,1.05,hit);
+  let near=max(0.,dot(n,delta)/(mix(.006,.00077,closeRange)+hit)-.118)*ss(mix(.005,.00024,closeRange),mix(.038,.00189,closeRange),hit)*invs(mix(.07,.012,closeRange),mix(1.05,.067,closeRange),hit);
   ground+=near;
  }
- return max(.31,1.-ground*2.755/f32(N));
+ return max(.31,1.-ground*mix(2.755,2.179,closeRange)/f32(N));
 }
 fn reflectance(f0:vec3f,rough:f32,n:vec3f,v:vec3f,l:vec3f)->vec3f{
  let h=normalU(l+v);let nh=sat(dot(n,h));let nl=sat(dot(n,l));let nv=sat(dot(n,v));
@@ -167,10 +171,21 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
   let spokes=invs(.013,.019+pixel,radius*sin(s))*dash*invs(16.,21.,radius);
   let arcWidth=invs(.028,.04+pixel,min(min(mark,track),points));
   let outside=invs(.01,.024+pixel,abs(radius-13.388))*ss(.114,.286,fract(rAngle*68.75));
-  let draw=1.-ss(.04,.17,abs(G.misc.z-.067));
-  let ink=sat(.88*arcWidth+.496*spokes+.714*outside);
+  // A clockwise compass sweep marks the curb. A second hand marks the
+  // draft in red, just ahead of the first stones coming out of the plan.
+  let phase=fract(.5+rAngle/(2.*pi));
+  let advance=sat((step-.034)/.069);
+  let draw=ss(-.008,.008,advance-phase);
+  let tick=invs(.013,.045,abs(radius-9.108))*invs(.087,.169,step);
+  let mainTicks=invs(.01,.04,radius*sin(s))*ss(8.64,8.77,radius)*invs(9.454,9.512,radius);
+  let ink=sat(.881*arcWidth*(.44+.56*draw)+.496*spokes+.714*outside+.818*mainTicks+.742*tick*draw);
   let diagram=mix(cotton*guides,blue,graph+ink*invs(13.46,18.,radius));
-  tone=mix(tone,diagram,invs(.147,.476,step));
+  let meridian=invs(.019,.041,abs(radius-9.106))*invs(.002,.072,abs(phase-advance))*invs(.091,.121,step);
+  let red=vec3f(.413,.078,.041);
+  let markPoint=invs(.058,.087,abs(length(vec2f(radius*sin(s),oct-4.081))-.191));
+  let pencilMark=ss(.05,.101,step)*invs(.115,.182,step);
+  let page=mix(diagram,red,sat(meridian+pencilMark*.786*markPoint));
+  tone=mix(tone,page,invs(.147,.476,step));
  }
  // Derive the edges of the actual scene from the depth buffer. Delicate
  // lines break up into render materials along the advancing construction front.
@@ -299,6 +314,7 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  }
  let materialStack=(solar+ambient+local+shine*select(1.,.175,foliage)+lamp+leafScatter+emerging);
  var sum=materialStack*(1.-fog)+scattering;
+ if(p.x>102.&&p.z>187.){sum=stockBetween(p,v,sum);}
  // The cabin lamp travels with the car. Static light probes cannot follow it.
  if(p.x< -26.&&p.x> -33.&&p.z>36.&&p.z<42.){
    let localXZ=p.xz-vec2f(-28.731114,38.3087);

@@ -1,11 +1,13 @@
 // The scale is metric. Pan patina, glazed rims and the cooked edge have
 // separate microstructures. No photograph of a meal is mapped to a plane.
 if(kind>=132 && kind<=153) {
- let uvw=site;
+ let bind=i.rest;
+ let cut=vec2f(bind.x+.511*bind.y,bind.z-.717*bind.y);
+ let uvw=select(site,cut,part>=100);
  // Flatten two oblique tangents of the real position in metres, with no
  // dependence on the viewing vector. A cut scallion still has the same spots
  // if a light switches on or the camera circles the plate.
- let cut=vec2f(p.x+.511*p.y,p.z-.717*p.y);
+
  let pixel=max(length(dpdx(cut)),length(dpdy(cut)));
  let fine=invs(.00067,.0029,pixel);
  let farAttenuation=invs(.0028,.009,pixel);
@@ -20,13 +22,21 @@ if(kind>=132 && kind<=153) {
   let coat=tile(uvw*17.04,5).g;
   let pits=tile(uvw*31.371,1).g;
   let fresh=kind==132;
-  a=i.tint*(.711+.311*coat+.18*pits+.18*flake+.124*cells);
+  a=i.tint*(.789+.266*coat+.153*pits+.154*flake+.101*cells);
   roughness=select(.673+.146*pits,.209+.119*coat+.105*pits,fresh);
   metal=.008;
   n=perturb(n,p,uvw,scratches(uvw*12.731,3),select(.064,.094,fresh));
   let oilLine=pow(sat(dot(reflect(-vcoat,n),normalize(vec3f(-.271,.817,.347)))),21.);
   emit+=a*select(.019,.028,fresh)+vec3f(.082,.059,.026)*glancing;
-  if(fresh){emit+=vec3f(.346,.228,.104)*oilLine*(.61+.43*flake);roughness-=.061;}
+  if(fresh){
+    // Sesame dressing is thin and glossy on the raised strands, in small
+    // ochre clumps where it settles in the bowl. Keep the variation local.
+    let gravy=ss(.33,.733,crumb(bind*vec3f(74.,109.,94.))+.15*flake);
+    a*=mix(vec3f(.774,.618,.519),vec3f(1.077,1.028,.968),gravy);
+    let lampEdge=pow(sat(dot(reflect(-vcoat,n),normalize(vec3f(.619,.738,-.23)))),42.);
+    a*=vec3f(1.05,.993,.937);
+    emit+=(vec3f(.473,.273,.103)*oilLine+vec3f(.34,.232,.151)*lampEdge)*(.61+.43*flake);roughness-=.072;
+  }
  }else if(kind==133||kind==134){
   let z=uvw*vec2f(11.1,29.71);
   let fibers=tile(z+vec2f(.24*z.y,-.38*z.x),6).g;
@@ -34,14 +44,23 @@ if(kind>=132 && kind<=153) {
   let brine=tile(uvw*23.698,4).g;
   let strand=value2(vec2f(cut.x*317.1+cut.y*71.,cut.y*1278.2+cut.x*396.)+vec2f(.3*flake,2.33*cells));
   let sock=ss(.243,.829,.759*strand+.426*flake);
-  let soft=ss(.584,.849,.786*fat+.371*fibers+.413*cells);
+  let soft=ss(.704,.911,.756*fat+.371*fibers+.336*cells);
   let vein=ss(.547,.752,.537*strand+.41*cells+.198*flake);
   let trim=kind==134;
   a=mix(i.tint*(.623+.666*fibers+.271*brine),vec3f(.835,.572,.309),soft*select(.298,.151,trim));
-  a*=.531+.326*sock+.289*flake+.168*grit+.109*tgrain;
+  a*=.608+.273*sock+.254*flake+.16*grit+.087*tgrain;
   a=mix(a,vec3f(.946,.697,.512),.359*vein*fine);
   n=perturb(n,p,z,vec3f(scratches(z,6).xy+.64*frost.xy,1.),select(.302,.344,trim));
-  roughness=select(.393,.262,trim)+.105*brine-.077*soft;
+  let grain=crumb(bind*vec3f(846.,1189.,741.));
+  let grainyCut=ss(.209,.742,grain*.736+.34*grit);
+  let lean=ss(.528,.74,strand*.424+grain*.55+.198*flake);
+  a*=.81+.163*grainyCut+.188*lean;
+  if(!trim){
+    a=mix(a,vec3f(.665,.316,.205),.206*(1.-lean));
+    a*=vec3f(1.,.949,.934);
+    n=perturb(n,p,cut,vec3f(grain-.5,grainyCut-.5,1.),.229);
+  }
+  roughness=select(.445,.241,trim)+.103*brine-.065*soft;
   metal=.009;emit+=vec3f(.023,.009,.004)*(.479+.761*soft)+a*glancing*.093;
  }else if(kind==135 || kind==140){
   let v=tile(uvw*26.037,4).g;
@@ -66,71 +85,129 @@ if(kind>=132 && kind<=153) {
   if(chili){
    let bits=ss(.429,.841,flake*.617+grit*.247+.368*tgrain);
    a=mix(a,vec3f(.144,.003,.0007),.794*bits);
-   a+=vec3f(.382,.104,.003)*ss(.681,.888,.416*grit+.369*cells+.442*flake);
-   n=perturb(n,p,cut,frost,.309);
+   a+=vec3f(.272,.102,.005)*ss(.743,.958,.408*grit+.364*cells+.417*flake);
+   n=perturb(n,p,cut,frost,.169);
   }else if(clear){
     let oilMotes=smoothstep(.56,.594,cells+.117*flake);
+    if(part<100 && G.meal.w>.001){
+      // Relate small concentric disturbances to the water falling from
+      // nineteen separate groups of draining holes, never to camera space.
+      let cc=vec2f(/* SKIMMER_CENTRE */)+G.meal.z*vec2f(-.0402,-.0452);
+      let rel=p.xz-cc;
+      var rip=vec2f(0.);
+      for(var stream=0;stream<6;stream++){
+        let k=f32(stream);let frac=fract(k*.6180339+.129);
+        let tick=fract(time()*(3.46+.71*frac)+frac+.013);
+        let dir=vec2f(cos(2.39*k),sin(2.39*k));
+        let v0=rel-dir*(.023+.051*frac);
+        let r0=length(v0);let w=r0-.076*tick;
+        let amp=(1.-tick)*ss(.0,.068,tick)*invs(.001,.013,abs(w));
+        rip+=amp*sin(495.*w)*v0/max(r0,.0006);
+      }
+      let h0=.137*G.meal.w*invs(.098,.158,length(rel));
+      n=normalU(n+vec3f(rip.x,0.,rip.y)*h0);
+      emit+=vec3f(.693,.523,.327)*h0*abs(rip.x+.71*rip.y);
+    }
     a*=.713+.196*flake+.12*grit-.103*oilMotes;
     n=perturb(n,p,cut,frost,.074);
   }
-  if(boiling){a*=.49+.167*G.meal.y;}
+  if(boiling){
+    a*=.49+.167*G.meal.y;
+    if(part<100){
+      // Fine amber residues and shearing hot oil radiate away from the
+      // roll. Project the disturbances at their actual location in the pan.
+      let centre=vec2f(/* GRIDDLE_CENTRE */);
+      let arc=distance(p.xz,centre);
+      let heat=time()*.281;
+      let oilspot=value2(p.xz*vec2f(19.,14.)+vec2f(-heat,heat*.251));
+      let flour=ss(.81,.965,.666*flake+.429*grit)*ss(.397,.639,oilspot);
+      let bubbles=ss(.847,.973,.697*tgrain+.383*grit+.029*oilspot)*ss(.48,.766,.628*oilspot+.413*cells);
+      let adv=G.meal.x-.719;
+      let pulse=select(G.meal.x,adv,G.meal.x>.6);
+      let margin=arc-.026-.482*pulse+.0027*(oilspot-.511);
+      let wake=sin(margin*512.)*invs(.002,.029,abs(margin));
+      let splash=ss(.0,.113,G.meal.x)*invs(.161,.396,G.meal.x)+ss(.717,.818,G.meal.x)*invs(.86,.997,G.meal.x);
+      let wavex=.039*oilspot+.038*wake*splash;
+      n=normalU(n+vec3f(wavex,0.,wavex*.53));
+      a=a*(.713+.584*oilspot)+vec3f(.091,.046,.016)*flour;
+      emit+=vec3f(.179,.131,.064)*bubbles+vec3f(.024,.016,.003)*flour*oilspot;
+    }
+  }
   roughness=select(.127,.189,chili)+.052*mottle+.056*spice;
   metal=select(.045,.237,boiling);
+  if(chili && part>=100){
+    a=vec3f(.798,.044,.004)*(.912+.17*grit);
+    emit+=vec3f(.129,.008,.002);
+  }
   emit+=a*(.023+glancing*.07);
+  let skyRibbon=pow(sat(dot(reflect(-vcoat,n),normalize(vec3f(.48,.79,-.22)))),65.);
+  if(!boiling){emit+=vec3f(.51,.365,.213)*skyRibbon;}
+  if(part>=100){
+    let ov=mechanisms[(part-100)*2+1].w;
+    if(abs(ov-31.)<.02 || abs(ov-34.)<.02 || abs(ov-41.)<.02){
+      // A wet specular rim wraps the small bubbles. A convex highlight moves
+      // with the camera, even in the shade under the shop's striped awning.
+      let capLight=sat(dot(n,normalU(vec3f(-.64,.75,.43))));
+      a*=.32;roughness=.104;
+      if(abs(ov-31.)<.02){emit+=vec3f(.413,.362,.256)*(.47+glancing);}
+      emit+=vec3f(1.,.84,.64)*(.127*glancing+1.891*pow(capLight,23.)+.738*skyRibbon);
+    }
+  }
  }else if(kind==138 || kind==139){
   let crisp=kind==139;
+  if(part>=100&&abs(mechanisms[(part-100)*2+1].w-32.)<.01){
+    // A crust that faced down during the bake sees the ceiling upon landing.
+    let flip=ss(.16,.91,G.meal.x);
+    let lit=sat(.163+.916*n.y)*flip;
+    diffuse.x=mix(diffuse.x,.823,lit);
+    diffuse.y=mix(diffuse.y,.471,lit);
+    diffuse.w=mix(diffuse.w,.43,lit);
+  }
   let pore=tile(uvw*11.124,3).g;
   let scorched=tile(uvw*7.105,4).g;
   let pastry=tile(uvw*16.64,5).g;
   let filling=tile(uvw*4.014,8).g;
   let leaf=ss(.471,.693,scorched+.39*pastry+.46*filling-.193*pore);
   let golden=ss(.659,1.021,pastry+.763*pore+.264*scorched);
-  let shade=ss(.48,.71,filling+.431*scorched);
-  let inside=mix(vec3f(.027,.058,.009),vec3f(.14,.209,.038),shade+.281*pastry);
-  let steamed=mix(i.tint*(.759+.51*pore+.172*pastry),inside,leaf*.908);
-  let edge=mix(vec3f(.247,.087,.014),vec3f(.731,.423,.119),.27+.73*golden);
-  let fried=mix(steamed,edge,ss(.481,.774,pore+.442*scorched+.243*pastry)*(.461+.449*golden));
-  a=select(steamed,fried,crisp);
   let soot=ss(.587,.879,scorched+.26*filling)*ss(.292,.592,pastry+.151*pore);
   // Broken white starch lies across the minced greens. The browned areas
   // have a thin orange border and isolated dark specks at the contact face.
   let pulp=value2(cut*64.13+vec2f(.87,-.44));
   let chop=value2(vec2f(cut.x*239.+cut.y*38.,cut.y*147.+cut.x*74.));
-  let crimp=value2(vec2f(p.y*417.+p.z*144.,p.x*369.-p.z*133.));
+  let crimp=crumb(bind*vec3f(311.,412.,218.));
   let flaky=ss(.503,.727,.331*cells+.188*flake+.169*tgrain+.251*chop+.129*grit+.192*crimp);
-  let starch=.081+.774*flaky;
+  let grain3=crumb(bind*vec3f(253.,426.,329.));
+  let strata=crumb(bind*vec3f(110.,189.,102.));
+  let starch=.064+.634*ss(.342,.653,.31*flaky+.479*strata+.263*grain3);
   let charred=ss(.474,.688,.437*pulp+.278*flake+.183*grit+.215*chop);
   let cooked=ss(.481,.647,.326*cells+.149*tgrain+.209*flake+.139*grit+.241*crimp);
   let scorchedBits=ss(.59,.749,.357*flake+.263*tgrain+.183*cells+.211*grit);
   let chive=mix(vec3f(.007,.02,.0017),vec3f(.074,.113,.021),.862*chop+.138*tgrain);
   let ivory=mix(vec3f(.322,.279,.164),vec3f(.895,.816,.621),.81*grit+.19*cells);
   let raw=mix(chive,ivory,.93*starch);
-  let crust=mix(vec3f(.218,.073,.013),vec3f(.69,.293,.043),clamp(.33*flake+.41*chop+.371*grit,0.,1.));
-  let hot=mix(mix(chive,ivory,starch*.882),crust,cooked*ss(.263,.554,pulp+.19*chop));
+  let crust=mix(vec3f(.142,.033,.004),vec3f(.625,.257,.039),clamp(.33*flake+.41*chop+.371*grit,0.,1.));
+  let crackle=ss(.453,.664,.44*pulp+.257*cells+.199*chop+.144*flake+.084*tgrain);
+  let hot=mix(mix(chive,ivory,starch*.84),crust,sat(.209*golden+.346*cooked+.773*crackle));
   let charface=hot*(1.-.814*scorchedBits);
-  a=mix(raw,charface,select(.172,.989,crisp))*(.573+.533*crimp);
-  a*=.83+.32*tgrain+.289*grit-.096*soot;
-  a=mix(a,vec3f(.006,.024,.003),charred*.378*(1.-starch));
-  n=perturb(n,p,cut,frost,.796);
+  a=mix(raw,charface,select(.218,.989,crisp))*(.573+.533*crimp);
+  a*=.76+.266*grain3+.193*tgrain+.191*grit-.08*soot;
+  a=mix(a,vec3f(.006,.024,.003),charred*.312*(1.-starch));
+  a=mix(a,vec3f(.016,.048,.006),.63*ss(.554,.78,.537*strata+.369*grain3+.117*cells)*(1.-.723*select(0.,1.,crisp)));
+  n=perturb(n,p,cut,frost,.552);
 
-  n=perturb(n,p,uvw,vec3f(scratches(uvw*9.28,3).xy+.472*scratches(uvw*22.86,1).xy,1.),select(.361,.696,crisp));
-  roughness=.215+.209*scorched+.104*pastry-.094*pore;metal=.014;
+  n=perturb(n,p,uvw,vec3f(scratches(uvw*9.28,3).xy+.472*scratches(uvw*22.86,1).xy,1.),select(.25,.584,crisp));
+  roughness=.177+.171*scorched+.102*pastry-.061*pore;metal=.014;
   emit+=vec3f(.017,.011,.005)*(1.-leaf)+a*glancing*.075;
-  if(part>=100 && G.taste.x>.001){
-   let first=(part-100)*2;
-   let op=mechanisms[first+1];
-   if(abs(op.w-37.)<.01){
-    let axis=op.xyz;let fore=vec3f(-axis.z,0.,axis.x);
-    let pinch=G.bite.z;let dunk=G.bite.w;
-    let shift=axis*(.1615*dunk)+fore*(.1127*dunk)+vec3f(0.,.128*pinch-.025*dunk,0.);
-    let delta=p-mechanisms[first].xyz-shift;
-    // The stain sticks to the cake, even as the chopsticks rotate it upright.
-    let theta=.6441-(.569*pinch+.54*dunk);
-    let dipY=delta.y*cos(theta)-dot(delta,fore)*sin(theta);
-    let sauce=G.taste.x*invs(-.0146,-.0132,dipY+.0041*(flake-.591));
-    a=mix(a,vec3f(.698,.052,.008)*(.516+.607*grit+.224*tgrain),sauce);
-    roughness=mix(roughness,.152,sauce);
-   }
+  // Wet translucency in the thin skin, with broken highlights on the crust.
+  let glint=pow(sat(dot(reflect(-vcoat,n),normalize(vec3f(.372,.768,-.617)))),54.);
+  let glaze=ss(.18,.76,grain3+.29*pulp);
+  emit+=vec3f(.443,.326,.191)*glint*glaze+vec3f(.033,.026,.014)*glancing*(.28+.74*strata);
+  if(crisp){
+    let pore3=crumb(bind*vec3f(1033.,1447.,1169.));
+    let blister=ss(.713,.864,pore3*.803+grit*.203);
+    a*=1.06-.261*blister-.189*ss(.657,.777,pore3+.113*strata);
+    roughness=mix(roughness,.243,ss(.38,.72,pore3)*.592);
+    n=perturb(n,p,cut,vec3f(pore3-.5,grain3-.5,1.),.326);
   }
  }else if(kind==141||kind==151){
   let pit=tile(uvw*4.193,5).rgb;
@@ -201,5 +278,23 @@ if(kind>=132 && kind<=153) {
  }else{
   let age=tile(uvw*2.07,5).g;
   a=i.tint*(.807+.233*age);roughness=.711;
+ }
+ // The same viscous film wraps both the broken skin and the exposed
+ // chive leaves. Dye is evaluated once in its lowest pose, using local
+ // coordinates so a later change of angle never moves the wet boundary.
+ if(part>=100 && (kind==138||kind==139||kind==140) && G.taste.x>.001){
+    let first=(part-100)*2;
+    let op=mechanisms[first+1];
+    if(abs(op.w-37.)<.01){
+      let fore=vec3f(-op.z,0.,op.x);
+      let rest=i.rest-mechanisms[first].xyz;
+      let dipY=rest.y*cos(.6441)-dot(rest,fore)*sin(.6441);
+      let height=dipY+.0039*(flake-.591)+.0014*(tgrain-.5);
+      let sauce=G.taste.x*invs(-.0114,-.0091,height);
+      let slim=radians(4.)*invs(.00014,.0013,abs(height+.01055));
+      a=mix(a,vec3f(.522,.0381,.0032)*(.692+.476*grit+.213*tgrain),sauce);
+      roughness=mix(roughness,.138,sauce);
+      emit+=sauce*(vec3f(.067,.0032,.0008)+slim*vec3f(.814,.302,.054));
+    }
  }
 }

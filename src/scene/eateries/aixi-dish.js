@@ -7,7 +7,6 @@ import {
   leanPork,
   braise,
   sesame,
-  soup,
   oil,
   noodleRaw,
   brothwear,
@@ -17,7 +16,32 @@ import { riceBowl, chiliSaucer, chopsticks, spoon, scallion, coriander, vapour }
 
 // Guoping Road. The strands are curves with a continuous 3D section, including
 // those draped over the pile in the enamel tray and those inside the skimmer.
-const wheat = [0xd6a14a, 0xe2b565, 0xcc9748, 0xefd183, 0xd6933c, 0xe1ae50, 0xc48535, 0xe6b971]
+const wheat = [0xd29b4c, 0xd7a45d, 0xcd8d40, 0xdab466, 0xd69c4c, 0xd9a859, 0xc58338, 0xe1ab5b]
+// Each portion has thin, hand-cut pieces rather than a single topping mesh.
+// Keep the right foreground clear for the lifted strands.
+const slicesAt = [
+  [-0.051, 0.0026, 0.019, 0.806, 0.056, 0.037, 0.066],
+  [-0.017, 0.0024, 0.054, -0.203, 0.052, 0.032, -0.088],
+  [0.059, 0.0027, -0.012, -1.252, 0.058, 0.034, 0.061],
+  [0.023, 0.0032, -0.044, 0.544, 0.064, 0.037, 0.086],
+  [-0.032, 0.0038, -0.029, -0.557, 0.065, 0.035, -0.065],
+  [-0.003, 0.0059, -0.004, 0.311, 0.061, 0.036, 0.046],
+  [-0.032, 0.0053, 0.029, -0.511, 0.041, 0.023, -0.073],
+  [0.039, 0.0055, -0.038, -0.932, 0.041, 0.027, 0.091],
+]
+function coverHeight(x, z, h) {
+  let dh = 0
+  for (const [u, , v, a, l, w] of slicesAt) {
+    const dx = x - u,
+      dz = z - v
+    const X = (dx * cos(a) - dz * sin(a)) / (l * 0.552)
+    const Z = (dx * sin(a) + dz * cos(a)) / (w * 0.568)
+    const k = Math.min(1, Math.max(0, (1.64 - X * X - Z * Z) * 2.19))
+    dh = Math.max(dh, k)
+  }
+  const limit = 0.1024 - 2.927 * (x * x + z * z)
+  return h - Math.max(0, h - limit) * dh
+}
 const salted = [0xe4ca8f, 0xd9bf85, 0xe8cd92, 0xf5dd9c, 0xd6b574, 0xd3b788]
 export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1) {
   const q = Fwd(f, x, z)
@@ -55,7 +79,7 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
       weave = range(1.796, 3.113)
     let points = [],
       freq = range(0.878, 1.481),
-      level = (i / count - 0.368) * Math.min(0.009, h * 0.26)
+      level = (i / count - 0.416) * Math.min(0.0079, h * 0.253)
     let n = quality > 1 ? 24 : 15
     for (let j = 0; j <= n; j++) {
       const u = j / n,
@@ -66,7 +90,8 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
       let across =
         offset +
         shift * sin(lap - 1.334) +
-        0.109 * sin(freq * theta + beta) +
+        0.101 * sin(freq * theta + beta) +
+        0.042 * sin(5.313 * theta + beta * 0.831) +
         0.0211 * cos(5.119 * theta + beta)
       let shrink = Math.max(1, Math.hypot(along, across) / 0.997)
       let a = (along * cos(angle) - across * sin(angle)) / shrink
@@ -77,22 +102,54 @@ export function nest(f, x, y, z, w, d, h, count = 106, raw = false, quality = 1)
         0.0027 * sin(lap + angle) +
         0.0019 * sin(theta * 4.14 + noise) -
         0.008 * (2 * u - 1) ** 8
+      if (quality === 2 && !raw && w > 0.091) {
+        yy = y - 0.06444 + coverHeight(a * w, b * d, yy - y + 0.06444)
+      }
       points.push(q(a * w, yy, b * d))
     }
     splineTube(
       points,
-      range(0.00104, 0.001382) * (raw ? 1.19 : 1),
+      range(0.00103, 0.00149) * (raw ? 1.19 : 1),
       pick(raw ? salted : wheat),
       raw ? noodleRaw : eggThread,
       quality > 1 ? 72 : quality ? 30 : 17,
       quality > 1 ? 6 : 4,
     )
   }
+  // A second, circumferential layer hides the packed core. Loose tails
+  // undercut the crest of a raw mound and curl back onto the enamel.
+  const layers = raw ? 44 : quality > 0 ? 21 : 5
+  for (let i = 0; i < layers; i++) {
+    const start = 2.399963 * i + noise,
+      rise = (i + 0.5) / layers
+    const steps = raw ? 33 : 23,
+      band = raw ? 2.8 : 2.11
+    let pts = []
+    for (let j = 0; j <= steps; j++) {
+      const u = j / steps,
+        a = start + band * u + 0.068 * sin(14 * u + start)
+      let v = rise + 0.116 * sin(u * 12 + start) + 0.046 * cos(u * 23.32 + noise)
+      let rad = 0.998 - 0.275 * v * v + 0.023 * cos(u * 35 + start)
+      let slope = 0.099 + 0.594 * v + 0.051 * sin(u * 31 - start)
+      let dx = cos(a) * rad,
+        dz = sin(a) * rad
+      let ht = Math.max(0.01, slope) - 0.093 * (2 * u - 1) ** 6
+      pts.push(q(w * dx, y + h * ht, d * dz))
+    }
+    splineTube(
+      pts,
+      range(0.00107, 0.00147),
+      pick(raw ? salted : wheat),
+      raw ? noodleRaw : eggThread,
+      raw ? 46 : 34,
+      5,
+    )
+  }
 }
 function pork(f, x, y, z, angle, length, width, tilt, idx, hot = false) {
   const q = Fwd(f, x, z, angle)
   let seed = 1.784 * idx,
-    k = range(0.0021, 0.0033),
+    k = range(0.0014, 0.0025),
     w = width * 0.5,
     l = length * 0.5
   // The dish is cut across boiled pork. The cured edge curls and has its
@@ -106,37 +163,62 @@ function pork(f, x, y, z, angle, length, width, tilt, idx, hot = false) {
       0.062 * sin(a * 2 - seed) +
       0.073 * sin(a * 3 + seed) +
       0.047 * cos(a * 6 + 2.84) +
-      0.021 * cos(13 * a + seed)
-    let dx = l * c * p * v,
-      dz = w * s * (0.936 + 0.081 * c) * p * v
+      0.024 * cos(13 * a + seed) +
+      0.0137 * sin(17 * a + seed * 0.5) +
+      0.026 * cos(9 * a - seed * 0.73)
+    let dx = l * Math.sign(c) * Math.abs(c) ** 0.737 * p * v,
+      dz = w * Math.sign(s) * Math.abs(s) ** 0.715 * (0.936 + 0.081 * c) * p * v
     let curve =
       k * (0.772 * sin(c * 3.793 * v + seed) + 0.423 * sin(7 * s * v + c) + 0.144 * sin(a * 9) * v * v) +
-      0.0027 * v * v
-    return q(dx, y + curve + tilt * dz + 0.055 * dx + extra, dz)
+      0.00056 * v * v +
+      0.000484 * sin((7.61 * dx) / l + seed) * sin((4.339 * dz) / w - seed) +
+      0.00019 * sin((19.91 * dz) / w + 0.97 * idx)
+    const X = x + dx * cos(angle) + dz * sin(angle)
+    const Z = z + dz * cos(angle) - dx * sin(angle)
+    const slope = hot ? 0 : -2.894 * (X * X + Z * Z)
+    return q(dx, y + curve + tilt * dz + 0.043 * dx + extra + slope, dz)
   }
-  let col = hot ? 0xd7a676 : pick([0xdbaf8a, 0xe6ba98, 0xe3b499, 0xc68f6e, 0xe5ad8d])
-  surface(31, 7, (u, v) => loc(u, v, 0), leanPork, col)
+  let col = hot ? 0xe5c69f : pick([0xd29f85, 0xe6b19b, 0xd49c84, 0xca896e, 0xdca88b])
+  surface(57, 15, (u, v) => loc(u, v, 0), leanPork, col)
   surface(
-    31,
+    57,
     4,
-    (u, v) => loc(u, 1 + 0.023 * sin(v * PI), -0.0044 * v),
+    (u, v) => loc(u, 1 + 0.023 * sin(v * PI), -0.00362 * v),
     braise,
     idx % 3 === 2 ? 0xb17347 : 0xd29a70,
   )
-  surface(31, 3, (u, v) => loc(u, v, -0.00439), leanPork, 0x99552f)
+  surface(57, 4, (u, v) => loc(u, v, -0.00362), leanPork, 0x99552f)
   let start = 0.052 + 0.146 * (idx % 3)
   surface(
     16,
     3,
-    (u, v) => loc(start + u * 0.312, 1 - (0.056 + 0.124 * sin(u * PI)) * v, 0.00048 + 0.00056 * sin(PI * v)),
+    (u, v) => loc(start + u * 0.312, 1 - (0.027 + 0.073 * sin(u * PI)) * v, 0.00048 + 0.00056 * sin(PI * v)),
     leanPork,
     0xffdbad,
   )
+  if (!hot) {
+    for (let j = 0; j < 18; j++) {
+      let start = (j * 0.618 + 0.123 * idx) % 1
+      let length = 0.092 + 0.161 * (1 + sin(j * 3.22))
+      const path = Array.from({ length: 7 }, (_, k) => {
+        let t = k / 6
+        return loc(start + 0.011 * sin(2.9 * t + j), 0.953 - length * t, 0.000162 + 0.000056 * sin(t * 7.61))
+      })
+      splineTube(path, 0.00011 + (j % 4) * 0.000029, j % 3 === 0 ? 0xf3ccad : 0xbd856f, leanPork, 8, 4)
+    }
+  }
   // Thin streak of sauce follows a short segment of the fibrous cut edge.
   let line = Array.from({ length: 13 }, (_, i) =>
     loc(0.432 + i * 0.025, 0.926 + 0.02 * sin(i * 2.8), 0.00039),
   )
-  splineTube(line, 0.00047, 0xbc8155, braise, 22, 4)
+  splineTube(line, 0.00032, 0xbc8155, braise, 22, 4)
+  // Reuse the slice parameterization for fried garlic and celery so they
+  // follow the actual surface rather than a flat layer above the bowl.
+  return (u, v) => {
+    const pos = loc(u, v, 0.00069)
+    const offset = pos.clone().sub(f(0, 0, 0))
+    return [offset.x * cos(f.a) - offset.z * sin(f.a), pos.y, offset.z * cos(f.a) + offset.x * sin(f.a)]
+  }
 }
 export function dryNoodles(f, x, y, z, full = true) {
   const q = Fwd(f, x, z)
@@ -157,45 +239,41 @@ export function dryNoodles(f, x, y, z, full = true) {
     sesame,
     37,
   )
-  nest(q, 0, rim - 0.012, 0, 0.093, 0.091, 0.039, full ? 134 : 53, false, full ? 2 : 0)
-  let b = rim + 0.026
-  for (let [i, [u, h, v, a, L, W, tilt]] of [
-    [-0.048, 0.001, 0.026, 0.826, 0.071, 0.036, 0.171],
-    [0.006, 0.002, 0.05, -0.13, 0.071, 0.035, -0.173],
-    [0.046, 0.003, 0.026, -0.899, 0.062, 0.036, -0.093],
-    [0.038, 0.008, -0.014, -1.29, 0.067, 0.041, 0.185],
-    [-0.036, 0.014, -0.003, 0.23, 0.078, 0.035, -0.19],
-    [0.007, 0.011, -0.034, -0.168, 0.059, 0.039, 0.096],
-  ].entries())
-    pork(q, u, b + h, v, a, L, W, tilt, i)
+  nest(q, 0, rim - 0.012, 0, 0.093, 0.091, 0.037, full ? 161 : 53, false, full ? 2 : 0)
+  let b = rim + 0.0294
+  let slices = []
+  for (let [i, [u, h, v, a, L, W, tilt]] of slicesAt.entries())
+    slices.push(pork(q, u, b + h, v, a, L, W, tilt, i))
   if (full) {
-    for (let i = 0; i < 38; i++) {
-      let z0 = (i + 1) / 39,
-        theta = i * 2.399
-      let dx = cos(theta) * 0.076 * sqrt(z0),
-        dz = sin(theta) * 0.062 * sqrt(z0)
-      let h = b + 0.019 - 0.022 * z0 + 0.0024 * sin(i)
-      if (i % 3 === 2)
-        ell(q(dx, h, dz), 0.0026, 0.0015, 0.0021, pick([0xa65312, 0x873f0f, 0xcb873c]), braise, q.a + i)
-      else
+    for (let i = 0; i < 63; i++) {
+      const [dx, h, dz] = slices[i % slices.length]((i * 0.61803) % 1, range(0.126, 0.918))
+      const c = i % 5
+      if (c <= 1) {
+        let g = Fwd(q, dx, dz, i * 1.31)
+        const col = pick([0x90431a, 0x632909, 0xb66722, 0x99531c, 0xc98b4d, 0x7b4314])
+        const r = range(0.00063, 0.00204)
+        ell(g(0, h, 0), r, 0.00117, r * 1.431, col, braise, g.a)
+        if (c === 1) ell(g(0.0005, h + 0.00072, 0.0002), r * 0.46, 0.00071, r * 0.67, 0xc3893a, braise, g.a)
+      } else {
         scallion(
           q,
           dx,
-          h,
+          h + 0.00053,
           dz,
           i * 0.7,
-          pick([0x24711d, 0x6d9d2a, 0x68a031, 0x3d6323]),
-          range(0.0013, 0.0033),
-          range(0.0035, 0.006),
+          pick([0x388030, 0x7c9d3b, 0x659233, 0x376b21]),
+          range(0.0013, 0.00271),
+          range(0.0029, 0.0056),
         )
+      }
     }
     for (let [u, v, a] of [
-      [0.011, 0.005, 2.9],
-      [0.024, -0.003, -0.214],
-      [0.019, 0.016, -1.303],
-      [-0.022, -0.023, -1.962],
+      [-0.006, -0.005, 2.9],
+      [-0.017, -0.003, -0.214],
+      [-0.021, 0.012, -1.303],
+      [-0.023, -0.023, -1.962],
     ])
-      coriander(q, u, b + 0.016, v, a, 0.026)
+      coriander(q, u, b + 0.0077 - 2.96 * (u * u + v * v), v, a, 0.0156)
   }
   vapour(q, 0, b + 0.021, 0, 0.07, 0.315, 0.579)
   contact(q(0, y + 0.001, 0), 0.186, 0.187, q.a, 0.546)
@@ -204,27 +282,25 @@ function boneBroth(f, x, y, z) {
   const q = Fwd(f, x, z)
   const R = 0.0983,
     t = riceBowl(q, 0, y, 0, R, 0xf2eddf, 0x2b516d, 47) - 0.0146
-  lathe(
-    q,
-    0,
-    t,
-    0,
-    [
-      [0, -0.022],
-      [0.071, -0.019],
-      [0.089, 0.00064],
-      [0.084, 0.00009],
-      [0.011, 0],
-      [0, 0],
-    ],
-    0xc6a777,
-    soup,
-    51,
-  )
+  // The broth itself is shaded in the light pass, between the meniscus
+  // and the geometry below it. The fish cake has a pepper-flecked cut face.
+  for (let i = 0; i < 5; i++) {
+    let a = i * 2.399,
+      dx = 0.042 * sin(a),
+      dz = 0.038 * cos(a),
+      ht = t - 0.024 + 0.007 * sin(i * 3)
+    const g = Fwd(q, dx, dz, a + 0.41)
+    ell(g(0, ht, 0), 0.029, 0.0068, 0.0143, 0xf3e8cc, leanPork, g.a)
+    for (let k = 0; k < 6; k++) {
+      let u = 0.021 * cos(k * 2.399),
+        v = 0.008 * sin(k * 2.399)
+      ell(g(u, ht + 0.00458, v), 0.00091, 0.00084, 0.00094, 0x614731, braise, g.a)
+    }
+  }
   for (let [i, [u, v]] of [
-    [-0.042, 0.033],
-    [0.045, -0.037],
-    [0.036, -0.007],
+    [-0.048, 0.023],
+    [0.007, -0.041],
+    [-0.016, -0.019],
   ].entries()) {
     let a = Fwd(q, u, v, 0.41 * i)
     surface(
@@ -234,7 +310,7 @@ function boneBroth(f, x, y, z) {
         let u = s * tau,
           k = PI * w,
           b = 1 + 0.025 * sin(3 * u + 5 * k) + 0.043 * cos(4 * k - 7 * u) + 0.017 * sin(12 * u + 9 * k)
-        return a(0.0175 * b * sin(k) * sin(u), t - 0.005 - 0.0164 * b * cos(k), 0.0172 * b * sin(k) * cos(u))
+        return a(0.0175 * b * sin(k) * sin(u), t - 0.009 - 0.0164 * b * cos(k), 0.0172 * b * sin(k) * cos(u))
       },
       leanPork,
       i === 1 ? 0xe8d6ab : 0xf3eace,
@@ -243,34 +319,34 @@ function boneBroth(f, x, y, z) {
   for (let [i, [u, v, a]] of [
     [-0.008, 0.031, 0.31],
     [-0.025, -0.029, -0.763],
-    [0.034, 0.029, 0.846],
+    [0.001, 0.006, 0.846],
   ].entries())
-    pork(q, u, t + 0.0023, v, a, 0.057, 0.025, 0.211 - i * 0.209, i + 7, true)
+    pork(q, u, t - 0.0042 - i * 0.0011, v, a, 0.057, 0.025, 0.211 - i * 0.209, i + 7, true)
   for (let i = 0; i < 55; i++) {
     let a = 2.399 * i,
       d = range(0.009, 0.082),
       x = sin(a) * d,
       z = cos(a) * d
-    if (i % 6 === 0) scallion(q, x, t + 0.002, z, a + 0.1, 0x678048, 0.0025)
+    if (i % 6 === 0) scallion(q, x, t + 0.0007, z, a + 0.1, 0x678048, 0.0025)
     else
       ell(
-        q(x, t + 0.00027, z),
-        range(0.0008, 0.0026),
-        0.00038,
-        range(0.00051, 0.0022),
-        0xd9ac54,
+        q(x, t + 0.00004, z),
+        range(0.00043, 0.00159),
+        0.00018,
+        range(0.00051, 0.00197),
+        0xf4d48a,
         oil,
         q.a + a,
       )
   }
-  spoon(q, 0.044, t - 0.003, 0.026, -0.41, 0.131)
+  spoon(q, 0.039, t - 0.012, 0.009, -1.028, 0.145)
   vapour(q, 0, t + 0.003, 0, 0.071, 0.429, 0.806)
   contact(q(0, y + 0.001, 0), 0.201, 0.201, q.a, 0.413)
 }
 export function supperForOne(f, [x, y, z, a]) {
   const q = Fwd(f, x, z, a)
   dryNoodles(q, -0.085, y, 0.044, true)
-  noodleLift(q, -0.063, y, 0.061)
+  noodleLift(q, -0.054, y, 0.078)
   boneBroth(q, 0.099, y, -0.085)
   chiliSaucer(q, 0.088, y, 0.102, 0.047, true)
   chopsticks(q, -0.216, y, 0.013, -0.108, 0.017, 0.257, 0.001)

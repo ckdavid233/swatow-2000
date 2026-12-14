@@ -96,18 +96,23 @@ function spider(f, y) {
       brothwear,
       10,
     )
-  nest(q, 0, h - 0.064, 0.002, 0.085, 0.081, 0.082, 96, false, 1)
+  nest(q, 0, h - 0.064, 0.002, 0.085, 0.081, 0.081, 133, false, 2)
   release()
-  for (let j = 0; j < 3; j++) {
-    let shut = mechanize(q(0, y + 0.063, 0), q(0, 0.973, 0.227).sub(q(0, 0, 0)), j + 0.138, 31)
-    for (let i = 0; i < 9; i++) {
+  for (let j = 0; j < 19; j++) {
+    let shut = mechanize(
+      q(0, y + 0.063, 0),
+      q(0, 0.973, 0.227).sub(q(0, 0, 0)),
+      (j * 0.6180339 + 0.129) % 1,
+      31,
+    )
+    for (let i = 0; i < 2; i++) {
       let angle = i * 2.39 + j * 1.334,
-        radius = range(0.022, 0.077)
+        radius = range(0.012, 0.077)
       ell(
-        q(sin(angle) * radius, y + 0.054, cos(angle) * radius),
-        0.0018,
-        range(0.0028, 0.011),
-        0.0022,
+        q(sin(angle) * radius, h - sqrt(0.101 ** 2 - radius * radius) + 0.002, cos(angle) * radius),
+        0.00141,
+        range(0.0021, 0.0052),
+        0.00132,
         0xf5e5b8,
         soup,
         angle,

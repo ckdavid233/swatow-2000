@@ -24,6 +24,7 @@ import { oldEnamel, wheelRing, porcelain } from '../props/utensils.js'
 import { bakelite, hansom, prism, apricot, satin, aggregate } from '../../materials/department.js'
 import { STORE, TOY } from '../../shared/department.js'
 import { hall } from './layout.js'
+import { pressedShell, hub } from './pressed-tin.js'
 
 // Original display piece, not a claim about the store's inventory. A tin
 // bus circles a hand-built, one-thirtieth-scale pavilion. Sections rotate
@@ -36,16 +37,19 @@ const ocean = 0x335552,
 const rubber = 0x292522,
   smoke = 0x474338
 
-export function tinBus(f, x, y, z, a = 0, col = cherry, detailed = true) {
+export function tinBus(f, x, y, z, a = 0, col = cherry, detailed = true, running = false) {
   const g = Fwd(f, x, z, a)
   const wheel = 0.0274
   // The narrow ledge under the roof and the pressed chassis give the
   // windows, belt line and mudguards a different outline seen edge-on.
-  bx(g, 0, y + 0.055, 0, 0.248, 0.045, 0.091, col, oldEnamel, true)
-  bx(g, 0, y + 0.033, 0, 0.238, 0.013, 0.086, 0x3a3831, metal)
-  bx(g, 0, y + 0.1, 0, 0.246, 0.059, 0.089, cream, oldEnamel, true)
-  bx(g, 0.001, y + 0.129, 0, 0.245, 0.014, 0.092, cream, oldEnamel, true)
-  bx(g, 0.007, y + 0.137, 0, 0.138, 0.009, 0.061, col, oldEnamel, true)
+  if (running) pressedShell(g, y, col)
+  else {
+    bx(g, 0, y + 0.055, 0, 0.248, 0.045, 0.091, col, oldEnamel, true)
+    bx(g, 0, y + 0.033, 0, 0.238, 0.013, 0.086, 0x3a3831, metal)
+    bx(g, 0, y + 0.1, 0, 0.246, 0.059, 0.089, cream, oldEnamel, true)
+    bx(g, 0.001, y + 0.129, 0, 0.245, 0.014, 0.092, cream, oldEnamel, true)
+    bx(g, 0.007, y + 0.137, 0, 0.138, 0.009, 0.061, col, oldEnamel, true)
+  }
   for (let s of [-1, 1]) {
     bx(g, 0, y + 0.073, s * 0.045, 0.239, 0.008, 0.003, cream, oldEnamel)
     bx(g, 0, y + 0.059, s * 0.046, 0.241, 0.002, 0.002, vintage, hansom)
@@ -59,9 +63,23 @@ export function tinBus(f, x, y, z, a = 0, col = cherry, detailed = true) {
     }
     for (let q of [-1, 1]) {
       const xx = q * 0.081
-      cap(g, xx, y + wheel, s * 0.037, xx, y + wheel, s * 0.049, wheel, wheel, rubber, rubberMat, 18)
+      cap(
+        g,
+        xx,
+        y + wheel,
+        s * 0.037,
+        xx,
+        y + wheel,
+        s * 0.049,
+        wheel,
+        wheel,
+        rubber,
+        rubberMat,
+        running ? 32 : 18,
+      )
       cap(g, xx, y + wheel, s * 0.049, xx, y + wheel, s * 0.05, 0.016, 0.015, 0x988c77, satin, 16)
       cap(g, xx, y + wheel, s * 0.05, xx, y + wheel, s * 0.051, 0.009, 0.009, cream, oldEnamel, 12)
+      if (running) hub(g, xx, y + wheel, s)
       if (detailed) {
         const path = Array.from({ length: 11 }, (_, k) =>
           g(xx + 0.029 * cos((k * PI) / 10), y + wheel + 0.029 * sin((k * PI) / 10), s * 0.047),
@@ -282,7 +300,7 @@ export function clockworkDisplay() {
   for (let k of [0, 1]) {
     const move = mechanize(f(0, H, 0), up, 1, 25)
     const g = Fwd(f, 0, 0, -0.519 + PI * k)
-    tinBus(g, 0, H + 0.006, R, 0, k ? ocean : cherry, true)
+    tinBus(g, 0, H + 0.006, R, 0, k ? ocean : cherry, true, true)
     move()
   }
   const m = Fwd(f, 0, 0, -0.592)

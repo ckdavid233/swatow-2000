@@ -1,0 +1,116 @@
+import { housePoint, passage } from '../shared/geography.js'
+import { fromHall } from '../shared/department.js'
+import { foodPoint } from '../shared/food-streets.js'
+
+// The itinerary contains only measured or composed stops, never intermediate
+// geography. Navigation cuts explicitly when a street segment is missing.
+const chapterNames = ['亭脚等雨', '外马路寄信', '檐下那几间铺', '新关街粽香', '到飘香坐坐', '十五，转厝']
+const itinerary = [
+  { ch: 0, to: [0.286, -8.115], look: [0, 5.224, -3.11], say: '小时候，约人总说在亭脚等。', sec: 2.08 },
+  { ch: 0, to: [0.013, -2.339], look: [1.341, 6.784, -0.042], sec: 1.36 },
+  {
+    ch: 0,
+    to: [0.011, 0.697],
+    look: [-19, 9.88, 22.8],
+    say: '站在亭子里，一抬头就见到百货大楼。',
+    sec: 3.06,
+  },
+  { ch: 0, to: [-0.27, 8.156], look: [-18.88, 11.58, 22.75], sec: 1.29 },
+  { ch: 0, to: [-6.13, 12.355], look: [-18.901, 10.94, 22.189], sec: 2.14 },
+  {
+    ch: 1,
+    cut: 307,
+    to: [15.384, 276.348],
+    look: [16.184, 5.753, 261.214],
+    say: '出门后，第一封信寄给阿妈。',
+    sec: 2.43,
+  },
+  { ch: 1, to: [16.99, 265.039], look: [16.235, 2.818, 255.881], sec: 1.11 },
+  { ch: 1, to: [16.237, 257.588], look: [16.121, 2.917, 253.429], sec: 1.56 },
+  {
+    ch: 1,
+    to: [15.914, 255.19],
+    look: [15.982, 1.503, 254.337],
+    say: '阿妈，十五我转厝。',
+    action: 'post',
+    sec: 3.31,
+  },
+  {
+    ch: 2,
+    cut: 242,
+    to: [-37.066, -20.111],
+    look: [-37.375, 2.137, -20.931],
+    say: '一下雨，阿妈就拉我进骑楼。',
+    sec: 1.69,
+  },
+  { ch: 2, to: [-39.517, -25.241], look: [-39.365, 1.651, -28.794], say: '头发要剪短一点。', sec: 2.43 },
+  { ch: 2, to: [-39.464, -22.43], look: [-34.052, 1.767, -22.412], sec: 0.52 },
+  {
+    ch: 2,
+    to: [-33.918, -25.612],
+    look: [-35.753, 1.12, -26.91],
+    say: '衣服长了，袖口缝起来。',
+    action: 'sew',
+    sec: 2.31,
+  },
+  { ch: 2, to: [-33.945, -22.017], look: [-28.813, 1.631, -22.321], sec: 0.47 },
+  {
+    ch: 2,
+    to: [-28.318, -25.54],
+    look: [-29.936, 1.074, -28.016],
+    say: '鞋子买大一码，她说，明年还能穿。',
+    sec: 3.62,
+  },
+  {
+    ch: 3,
+    cut: 303,
+    to: passage('xinguan', -0.183, 2.377),
+    look: [135.658, 2.921, 35.853],
+    say: '转到新关街，买两个粽球。',
+    sec: 2.07,
+  },
+  {
+    ch: 3,
+    to: passage('xinguan', -0.43, -2.691),
+    look: [132.51, 1.523, 34.615],
+    action: 'steam',
+    sec: 3.229,
+  },
+  { ch: 3, to: passage('xinguan', 0.11, -2.604), look: [133.78, 1.196, 33.75], sec: 1.81 },
+  {
+    ch: 4,
+    cut: 285,
+    to: passage('guoping', 0.16, 2.364),
+    look: [3.123, 2.985, -79.404],
+    say: '国平路，还是那块飘香的招牌。',
+    sec: 1.778,
+  },
+  { ch: 4, to: passage('guoping', 0.146, -2.934), look: [11.662, 2.05, -79.238], sec: 1.928 },
+  {
+    ch: 4,
+    to: passage('guoping', 0.029, -3.447),
+    look: [7.415, 1.259, -78.408],
+    say: '还没坐下，就听到锅里响。',
+    action: 'tea',
+    sec: 2.171,
+  },
+  { ch: 4, to: passage('guoping', -0.047, -5.462), look: [9.176, 0.96, -80.715], sec: 1.817 },
+  {
+    ch: 5,
+    cut: 397,
+    room: true,
+    to: passage('home', 0.357, -2.101),
+    look: housePoint(0.028, 5.452, -1.51),
+    say: '碗箸，多摆一副。',
+    sec: 3.349,
+  },
+  {
+    ch: 5,
+    room: true,
+    to: passage('home', 0.198, -2.214),
+    look: [0, 6.431, 0],
+    say: '阿妈的回信，就摆在桌上。',
+    sec: 5.32,
+  },
+]
+export { itinerary, chapterNames }

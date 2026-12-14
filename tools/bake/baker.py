@@ -203,6 +203,10 @@ sector = {
             "porcelain",
             "tram-glass",
             "carLamp",
+            "canopy",
+            "middle",
+            "upper",
+            "pavilion-lamps",
         ]
     )
 }

@@ -26,18 +26,29 @@ import { cake, basket } from './wumiguo.js'
 import { cookingCounter } from './boiler.js'
 
 function blade(g, y) {
-  surface(
-    8,
-    6,
-    (u, v) =>
-      g(
-        (u - 0.5) * (0.095 - 0.041 * v),
-        y + 0.002 + 0.0026 * (2 * u - 1) ** 2 + 0.022 * v * v,
-        0.064 - 0.155 * v,
-      ),
-    brothwear,
-    0x91846c,
-  )
+  function metalLip(u, v, t = 0) {
+    let edge = 2 * u - 1
+    return g(
+      (u - 0.5) * (0.096 - 0.023 * v - 0.019 * v ** 5),
+      y + 0.00233 + 0.00343 * edge * edge + 0.022 * v * v + 0.001411 * t,
+      0.065 - 0.155 * v - 0.00791 * edge ** 4 * (1 - v) ** 4 + 0.0081 * edge ** 2 * v ** 4,
+    )
+  }
+  surface(23, 15, (u, v) => metalLip(u, v), brothwear, 0x837867)
+  surface(23, 15, (u, v) => metalLip(u, v, -1), brothwear, 0x746b5d)
+  for (let j of [0, 1]) {
+    surface(22, 2, (u, v) => metalLip(u, j, -v), brothwear, 0xb2a58c)
+    surface(15, 2, (u, v) => metalLip(j, u, -v), brothwear, 0xab9e81)
+  }
+  // Old scraping marks, a folded lip and a short socket on the blade.
+  for (let j = 0; j < 13; j++) {
+    const x = 0.061 + 0.071 * j
+    const path = Array.from({ length: 11 }, (_, k) =>
+      metalLip(x + 0.0027 * k, 0.041 * k + 0.014 * (j % 4), 0.079),
+    )
+    splineTube(path, 0.000104, j % 3 ? 0x77674f : 0xb8b29b, brothwear, 13, 4)
+  }
+  cap(g, 0, y + 0.014, -0.047, 0, y + 0.036, -0.094, 0.0096, 0.0113, 0x564436, brothwear, 13)
   bar(g, 0, y + 0.019, -0.058, 0, y + 0.186, -0.392, 0.0088, 0x83664a, brothwear, 11)
   cap(g, 0, y + 0.143, -0.305, 0, y + 0.266, -0.555, 0.0147, 0.02, 0x784023, wood, 13)
   cap(g, 0, y + 0.137, -0.297, 0, y + 0.155, -0.334, 0.0161, 0.0167, 0xb4a88b, brothwear, 13)
@@ -146,15 +157,28 @@ function flatTop(f, [x, y, z], hero) {
       positions.push([u, v, diam])
     }
     turnAt(q, 0.052, T, 0.089)
+    // The rim of hot oil spits as the blade breaks contact, and again
+    // when the parcel settles. Each bead has its own parabolic flight.
+    for (let i = 0; i < 33; i++) {
+      const a = 2.399 * i,
+        ux = sin(a),
+        uz = cos(a)
+      const g = Fwd(q, 0.052 + 0.039 * ux, 0.089 + 0.037 * uz)
+      const phase = (i % 2) * 0.5 + 0.5 * ((i * 0.61803 + 0.101) % 1)
+      const release = mechanize(g(0, T, 0), q(ux, 0, uz).sub(q(0, 0, 0)), phase, 41)
+      let rw = 0.00074 + 0.00037 * (1 + cos(i * 3.411))
+      ell(g(0, T + 0.0012, 0), rw, rw * 1.25, rw, 0xf2c667, oil, a)
+      release()
+    }
     positions.push([0.052, 0.089, 1.21])
     for (let k = 0; k < 3; k++) {
       let done = mechanize(q(0, T, 0), up, k + 0.066, 34)
       for (let [u, v, diam] of positions)
-        for (let j = 0; j < 3; j++) {
-          let theta = ((j * 3 + k) * tau) / 9 + range(-0.245, 0.136)
-          let R = range(0.027, 0.046) * diam,
-            s = range(0.0012, 0.0054)
-          ell(q(u + sin(theta) * R, T + 0.00068, v + cos(theta) * R), s, 0.71 * s, s, 0xe5c472, oil, theta)
+        for (let j = 0; j < 10; j++) {
+          let theta = ((j * 3 + k) * tau) / 30 + range(-0.245, 0.136)
+          let R = range(0.029, 0.041) * diam,
+            s = range(0.00071, 0.00303)
+          ell(q(u + sin(theta) * R, T + 0.00068, v + cos(theta) * R), s, 0.71 * s, s, 0xf2dcb1, oil, theta)
         }
       done()
     }
@@ -171,7 +195,7 @@ function flatTop(f, [x, y, z], hero) {
         a,
       )
     }
-    vapour(q, 0.061, T + 0.053, 0.083, 0.164, 0.637, 0.792)
+    vapour(q, 0.061, T + 0.053, 0.083, 0.147, 0.589, 0.536)
     vapour(q, -0.198, T + 0.046, 0.036, 0.121, 0.583, 0.619)
   } else {
     let q0 = Fwd(q, -0.052, -0.003, 0.516)

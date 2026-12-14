@@ -554,14 +554,18 @@ function pedicab(x, z, a, spread = false) {
   }
   if (spread) {
     let cover = (u, t) => {
-      let q = hood(u, 0, -0.05)
+      const q = hood(u, 0, -0.05)
+      // The hoop returns world coordinates. Interpolate only in chassis space.
+      const [hx, hz] = f.local(q.x, q.z)
       return f(
-        q.x - 0.017 * sin(11 * u) - 0.038 * sin(t * PI),
+        hx - 0.017 * sin(11 * u) - 0.038 * sin(t * PI),
         mix(1.135, q.y, t),
-        mix(0.927 * (u - 0.5), q.z, t),
+        mix(0.927 * (u - 0.5), hz, t),
       )
     }
     surface(42, 17, cover, taxiHood, green)
+    for (const u of [0, 1]) scratchLine(23, (t) => cover(u, t), 0.0048, 0xd2b782, cork)
+    scratchLine(39, (u) => cover(u, 0), 0.0051, 0x805e38, cork)
   } else
     for (let s of [-1, 1]) {
       // Bunched triangular side curtains with sewn hems, visibly sagging at the tie.

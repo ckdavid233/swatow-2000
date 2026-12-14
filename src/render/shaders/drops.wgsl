@@ -201,11 +201,17 @@ fn steamWorld(q:vec3f,s:vec4f,t:f32)->f32{
     deltaSteam.y+=.019*ss(.0,.332,k);
    }
    weight+=steamWorld(deltaSteam,size,time());
+   if(size.y>.68&&center.z>190.&&center.z<213.&&G.meal.z>.007){
+     // Steam issues from just inside the wire rim as the wet noodles rise.
+     let lifted=deltaSteam-vec3f(-.039,.253,-.045)*G.meal.z;
+     let slim=vec4f(.091,.391,size.z,.707);
+     weight+=G.meal.z*1.143*steamWorld(lifted,slim,time()+.294);
+   }
   }
   let burst=select(select(1.,.714,G.eye.z< -65.),.125+1.23*G.action.y+1.66*sin(G.action.y*pi),size.w>1.1);
   let hotSteam=select(1.,1.+1.13*G.meal.z,center.z>190.&&center.z<213.&&size.y>.51);
    let wok=select(1.,1.+1.93*G.meal.y,center.z>115.&&center.z<138.&&size.y>.49);
-   alpha=1.-exp(-weight*h*size.z*3.256*burst*hotSteam*wok*select(1.,2.283,size.y<.456&&center.z>110.));
+   alpha=1.-exp(-weight*h*size.z*3.256*burst*hotSteam*wok*select(1.,3.391,size.y<.456&&center.z>110.));
   let illum=localColor(origin+vec3f(0.,.382,0.))*G.climate.z;
   c=(vec3f(.438,.403,.369)+.105*illum+.147*G.sky.rgb)*mix(1.,.518,ss(4.,26.,mid));
   return vec4f(c*alpha,alpha);

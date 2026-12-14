@@ -1,13 +1,56 @@
+import assembly from './shaders/assembly.wgsl'
+import mechanismsTemplate from './shaders/mechanisms.wgsl'
+import { TOY, fromHall } from '../shared/department.js'
+import paving from './surfaces/paving.wgsl'
+import shopfronts from './surfaces/shopfronts.wgsl'
+import finishes from './surfaces/finishes.wgsl'
+import fixtures from './surfaces/fixtures.wgsl'
+import masonry from './surfaces/masonry.wgsl'
+import lighting from './surfaces/lighting.wgsl'
+import household from './surfaces/household.wgsl'
+import kitchens from './surfaces/kitchens.wgsl'
 import layout from './shaders/base.wgsl'
 import { siteShader } from './probe-sites.js'
-import cookshop from './surfaces/cookshop.wgsl'
+import cookshopTemplate from './surfaces/cookshop.wgsl'
 import department from './surfaces/department.wgsl'
 import worldTemplate from './shaders/world.wgsl'
-import light from './shaders/light.wgsl'
+import lightTemplate from './shaders/light.wgsl'
+import consomme from './shaders/consomme.wgsl'
+import { atTable, SHANG, AIXI, foodPoint } from '../shared/food-streets.js'
 import finish from './shaders/finish.wgsl'
 import drops from './shaders/drops.wgsl'
 import glass from './shaders/glass.wgsl'
 
+const turntable = fromHall(TOY.x, 5.54, TOY.z)
+const mechanisms = mechanismsTemplate
+  .replace('/* CLOCKWORK */', turntable.map((x) => x.toFixed(8)).join(','))
+  .replace('/* RATIO */', (TOY.radius / 0.0274).toFixed(8))
+const [px, py, pz] = SHANG.pan
+const panAngle = -0.09
+const panPoint = foodPoint(
+  'shangping',
+  px + 0.052 * Math.cos(panAngle) + 0.089 * Math.sin(panAngle),
+  py,
+  pz + 0.089 * Math.cos(panAngle) - 0.052 * Math.sin(panAngle),
+)
+const [sx,sy,sz]=AIXI.boiler
+const skimPoint=foodPoint('aixi',sx+.108*Math.cos(-.063)+.047*Math.sin(-.063),sy,sz+.047*Math.cos(-.063)-.108*Math.sin(-.063))
+const cookshop = cookshopTemplate.replace('/* SKIMMER_CENTRE */',[skimPoint[0],skimPoint[2]].map(x=>x.toFixed(7)).join(',')).replace(
+  '/* GRIDDLE_CENTRE */',
+  [panPoint[0], panPoint[2]].map((v) => v.toFixed(7)).join(','),
+)
+const broth = atTable('aixi', 0.099, 0.0983 * 0.735 - 0.0146, -0.085, 0, 0, 0).slice(0, 3)
+const light =
+  consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) + '\n' + lightTemplate
 const base = layout.replace('// PROBE_LAYOUT', () => siteShader())
-const world = worldTemplate.replace('// DETAIL_SURFACES', () => department + '\n' + cookshop)
+// The deferred pass is one material dispatch. Keep the ordering explicit:
+// a few generic texture predicates are fallbacks for older street meshes.
+const chain = [paving, shopfronts, finishes, fixtures, masonry, lighting, household, kitchens]
+  .map((code) => code.trim())
+  .join('else ')
+const world = worldTemplate
+  .replace('// ASSEMBLY', () => assembly)
+  .replace('// MECHANISMS', () => mechanisms)
+  .replace('// SURFACE_CHAIN', () => chain)
+  .replace('// DETAIL_SURFACES', () => department + '\n' + cookshop)
 export const shaders = { base, world, light, finish, drops, glass }

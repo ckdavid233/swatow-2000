@@ -173,7 +173,7 @@ export function spoon(f, x, y, z, a = 0.7, length = 0.145) {
     15,
     6,
     (u, v) => {
-      let w = 0.0144 * t * (0.608 + 0.221 * cos(u * tau) + 0.19 * u),
+      let w = 0.0207 * t * (0.627 + 0.169 * cos(u * tau) + 0.205 * u),
         v0 = v - 0.5
       return q(
         v0 * w,
@@ -183,6 +183,37 @@ export function spoon(f, x, y, z, a = 0.7, length = 0.145) {
     },
     glazed,
     0xe7e0d5,
+  )
+  // Rounded bone china walls on the spoon and a rolled handle section
+  // remain thick enough to catch the window light in the close-up.
+  surface(
+    25,
+    12,
+    (u, v) => {
+      const w = 0.0207 * t * (0.627 + 0.169 * cos(u * tau) + 0.205 * u)
+      const g = cos(tau * v) * 0.5
+      return q(
+        g * w,
+        y + 0.0066 + 0.0271 * u + 0.0221 * u * u + 0.0098 * g * g + 0.00179 * sin(tau * v),
+        -0.022 * t - u * 0.113 * t + 0.015 * g * g,
+      )
+    },
+    glazed,
+    0xf4eee1,
+  )
+  surface(
+    35,
+    9,
+    (u, v) => {
+      const a = u * tau
+      return q(
+        0.019 * t * v * sin(a) * (1 + 0.25 * cos(a)),
+        y - 0.0024 + 0.0128 * v * v + 0.0009 * sin(a * 3) * v,
+        0.029 * t * v * cos(a),
+      )
+    },
+    glazed,
+    0xf1ecdd,
   )
   splineTube(
     Array.from({ length: 18 }, (_, i) => {
