@@ -6,6 +6,88 @@ if(p.x>101. && p.z>196. && p.z<209. && p.y>.823 && p.y<1.52 && dist<2.9){
  let v=vec3f(-u.z,0.,u.x);
  let d=p-center;
  let b=vec2f(dot(d,u),dot(d,v));
+ let bowl=b-vec2f(-.085,.044);
+ let bowlRadius=length(bowl);
+ let soupRadius=distance(b,vec2f(.099,-.085));
+ let chili=b-vec2f(.088,.102);
+ let sauceRadius=length(chili);
+ if(bowlRadius<.101 && d.y>.046 && d.y<.144 && (kind==133||kind==134)){
+   // A slice has short, torn muscle bundles. Break the direction of the
+   // striations with the tint of each slice and a broader 7 mm undulation.
+   // Evaluate in local millimetres to avoid banding this far from the origin.
+   let mm=1000.*vec2f(bowl.x+.215*d.y,bowl.y-.341*d.y);
+   let wav=value2(mm*.139+vec2f(0.,-3.1));
+   let angle=5.98*(i.tint.x-.54)-1.411*i.tint.y+.0047*wav;
+   let direction=vec2f(cos(angle),sin(angle));
+   let grainUV=vec2f(dot(mm,direction),dot(mm,vec2f(-direction.y,direction.x)));
+   let finegrain=value2(grainUV*vec2f(.913,1.771)+1.137*wav);
+   let veil=value2(grainUV*vec2f(.144,.491)+vec2f(.391,.693)*wav);
+   let streak=grainUV.y+.257*veil+.367*wav+.138*finegrain;
+   let torn=value2(vec2f(grainUV.x*.357,streak*2.241));
+   let relief=value2(vec2f(grainUV.x*.713,streak*3.228));
+   let width=max(length(dpdx(b)),length(dpdy(b)));
+   let clarity=invs(.00026,.00097,width);
+   let fresh=ss(.176,.777,.267*relief+.137*veil+.756*torn);
+   let holes=ss(.642,.818,relief*.596+.513*veil)*clarity;
+   let vein=invs(.006,.082,abs(veil-.534))*ss(.36,.691,wav);
+   let broken=ss(.618,.889,finegrain*.419+.733*torn);
+   let oily=ss(.363,.774,wav*.334+.19*torn+veil*.501);
+   let pale=ss(.395,.619,i.tint.z);
+   if(kind==133){
+     let cold=vec3f(.533,.247,.122)*(.627+.583*wav+.221*veil);
+     let bone=vec3f(.797,.546,.317);
+     a=mix(a,mix(cold,bone,.98*pale),.298);
+     a*=mix(1.,.694+.433*fresh+.182*relief-.347*holes,clarity);
+     a=mix(a,vec3f(.967,.662,.413),clarity*(.124*vein+.147*broken));
+     a*=vec3f(.927,.874,.852);
+     n=normalU(n+clarity*(u*(relief-.5)*.176+v*(torn-.5)*.242));
+   }else{
+     // A narrow, translucent soaked edge instead of a black silhouette.
+     a=mix(a,vec3f(.463,.182,.068),.236);
+     emit+=vec3f(.047,.016,.005)*(.51+.82*wav);
+   }
+   let iridescence=reflect(-normalU(eye),n);
+   let wetSpot=pow(sat(dot(iridescence,normalU(vec3f(.424,.847,.348)))),83.)
+        +.542*pow(sat(dot(iridescence,normalU(vec3f(-.65,.648,-.469)))),47.);
+   emit+=vec3f(.624,.486,.304)*wetSpot*(.163+1.13*oily)*(.826+.539*finegrain);
+   roughness=mix(roughness,.189,.632*oily);
+ }
+ if(kind==132 && d.y>.032 && d.y<.334 && bowlRadius<.144){
+   // The toasted ground sesame darkens low strands. A fine layer of oil on
+   // the ridges catches a narrow reflection from the shop's overhead tube.
+   let rest=i.rest-center;
+   let bits=crumb(rest*vec3f(944.,817.,1125.));
+   let sauce=crumb(rest*vec3f(228.,194.,181.));
+   let soaked=invs(.059,.108,d.y);
+   let sesameWet=ss(.279,.824,sauce*.694+.388*bits);
+   a*=mix(vec3f(.735,.617,.547),vec3f(1.054,1.021,.985),sesameWet);
+   a*=mix(vec3f(1.),vec3f(.928,.828,.762),soaked);
+   let lamp=reflect(-normalU(eye),n);
+   let filament=pow(sat(dot(lamp,normalU(vec3f(.713,.679,-.244)))),113.);
+   emit+=vec3f(.537,.386,.244)*filament*(.317+.942*bits);
+   roughness*=.958+.087*sesameWet;
+   if(part>=100 && abs(mechanisms[(part-100)*2+1].w-35.)<.1){
+     // The lifted strands face the vertical light opening across the aisle.
+     // As each curve turns towards it the image sweeps up that curve.
+     let hanging=ss(.091,.122,d.y);
+     let towards=-.708*u+.692*v;
+     let highlights=dot(normalU(vec3f(lamp.x,.0,lamp.z)),towards);
+     let reflected=pow(sat(highlights*1.0099),38.)*invs(.34,.87,abs(lamp.y));
+     let silk=ss(.171,.793,bits*.436+.632*sauce);
+     let bounced=ss(-.367,.91,dot(n,towards));
+     let relief=crumb(rest*vec3f(1363.,2124.,1214.));
+     a*=mix(1.,.726+.641*bounced+.283*relief,hanging);
+     let deposit=ss(.613,.801,.642*bits+.438*sauce+.182*relief);
+     let mince=ss(.658,.811,.715*sauce+.334*bits);
+     let sesamePaste=vec3f(.586,.304,.076)*(.573+.658*relief);
+     a=mix(a,sesamePaste,deposit*hanging*.487)*(.86+.248*relief);
+     let flash=reflected*(.185+.903*silk)*(.298+1.079*relief)*(1.-.582*deposit);
+     emit+=vec3f(.434,.328,.217)*hanging*flash;
+     emit+=vec3f(.059,.033,.013)*hanging*bounced;
+     a*=1.-.269*mince;
+     roughness=mix(roughness,.141+.093*bits,hanging);
+   }
+ }
  if(abs(d.y+.0005)<.00038 && abs(b.x)<.483 && abs(b.y)<.361 && n.y>.79){
    let arclight=ss(.008,.043,abs(b.y+.177));
    let swell=value2(b*vec2f(4.86,9.416)+4.711);
@@ -47,7 +129,26 @@ if(p.x>101. && p.z>196. && p.z<209. && p.y>.823 && p.y<1.52 && dist<2.9){
      let penumbra=invs(.002,.013,abs(b.y-(.141+.0039*sign0-.256*T)));
      shade+=.391*invs(.001,.0094,abs(b.x-xx-.0013))*penumbra;
    }
-   a*=1.-min(.613,shade);
+   // The porcelain feet are only 1 mm off the tabletop. Preserve a dark,
+   // short contact and a long, softer penumbra from the broad window.
+   let foot=max(invs(.034,.058,bowlRadius),invs(.032,.056,soupRadius));
+   let limb=max(invs(.045,.136,length(bowl-vec2f(.018,.011))),
+                invs(.039,.123,distance(b,vec2f(.116,-.077))));
+   let plate=invs(.021,.049,sauceRadius);
+   let offset=invs(.025,.054,length(chili-vec2f(.005,.002)));
+   shade+=.329*foot+.512*limb+.314*offset+.435*plate;
+   a*=1.-min(.758,shade);
+   // A few separate drops close to the saucer, displaced onto the wood.
+   if(sauceRadius>.045 && sauceRadius<.092){
+     let q=chili-vec2f(-.024,.058);
+     let stainA=length(q*vec2f(.872,1.13))/.00214;
+     let stainB=length(q+vec2f(.0047,-.0018))/.00084;
+     let stainC=length(q-vec2f(.0029,.0058))/.00062;
+     let sd=min(min(stainA,stainB),stainC);
+     let edge=invs(.762,1.19,sd);
+     a=mix(a,vec3f(.331,.034,.003)*(.471+.771*cut),edge*.856);
+     emit+=vec3f(.371,.216,.104)*invs(.00023,.00066,length(q+vec2f(.00097,.00067)));
+   }
    roughness=.319+.163*grain+.098*longgrain+.163*worn;
    n=normalU(n+v*((grain-.5)*.032+(finegrain-.5)*.016));
  }
