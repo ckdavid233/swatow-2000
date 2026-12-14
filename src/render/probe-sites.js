@@ -1,6 +1,8 @@
+import { fromHall } from '../shared/department.js'
+import { foodPoint } from '../shared/food-streets.js'
+
 // Single source of truth for both the render origins and the box projection.
 // A close shop should not reflect a car or a tree from another block.
-import { fromHall } from '../shared/department.js'
 const mobile = (pos, radius, size = [6.7, 12.72, 8.81]) => ({
   pos,
   radius,
@@ -25,6 +27,16 @@ export const sites = [
   room(fromHall(7.656, 1.731, -12.933), 6.184, [6.94, 4.16, 7.71], 0.192, 4.327),
   room(fromHall(-2.591, 1.748, -13.212), 3.573, [4.318, 4.17, 4.811], 0.193, 4.329),
 ]
+for (const [name, x, z, range] of [
+  ['aixi', -1.743, -0.307, 2.307],
+  ['aixi', 1.761, -1.157, 3.45],
+  ['aixi', 1.231, -5.812, 4.62],
+  ['shangping', 0.481, 0.361, 2.081],
+  ['shangping', -1.056, 1.69, 2.432],
+  ['shangping', 0.148, -4.587, 4.64],
+]) {
+  sites.push(room(foodPoint(name, x, 1.591, z), range, [4.32, 3.546, 3.391], 0.12, 3.963))
+}
 const num = (x) => Number(x).toFixed(6)
 const array = (values) =>
   'array<vec4f,' +

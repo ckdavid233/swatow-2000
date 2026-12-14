@@ -4,6 +4,7 @@ import { eye } from '../camera/views.js'
 import { groundLevel, player } from '../gameplay/navigation.js'
 import { getWeather } from '../render/pipeline.js'
 import { clockworkNotes, tuneRadio } from './shop-cues.js'
+import { stoveSound } from './cookshop.js'
 
 // The four stems are local. No stream, microphone, or network service is used.
 const listening = {
@@ -207,8 +208,30 @@ function playNotes(parts, pan = 0) {
   }
 }
 function streetSound(kind) {
+  if (kind === 'skimmer' || kind === 'griddle') stoveSound(listening, kind)
   let notes = []
-  if (kind === 'clockwork') notes = clockworkNotes()
+  if (kind === 'atTable') {
+    for (let t of [0.311, 0.793, 1.388, 1.443, 3.614])
+      for (let [f, d] of [
+        [952, 0.215],
+        [1755, 0.096],
+        [2121, 0.125],
+      ]) {
+        notes.push([t, f * (t < 1 ? 0.773 : 1), t === 1.388 ? 0.017 : 0.008, 0.0018, d])
+      }
+  } else if (kind === 'skimmer')
+    notes = [
+      [0.072, 782, 0.018, 0.0008, 0.114],
+      [0.154, 1343, 0.011, 0.001, 0.153],
+      [2.403, 863, 0.015, 0.001, 0.266],
+    ]
+  else if (kind === 'griddle')
+    notes = [
+      [0.086, 787, 0.019, 0.001, 0.114],
+      [0.106, 1748, 0.014, 0.001, 0.243],
+      [0.816, 561, 0.014, 0.001, 0.182],
+    ]
+  else if (kind === 'clockwork') notes = clockworkNotes()
   else if (kind === 'dial') {
     tuneRadio(listening)
     for (const [j, key] of [67, 71, 74, 76, 74, 71].entries())

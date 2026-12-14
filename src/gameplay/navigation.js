@@ -20,6 +20,7 @@ import { footfall } from '../sound/mixer.js'
 import { backBuffer, invVP, vp } from '../render/pipeline.js'
 import { floorForPose, departmentHeight, changeStairSide, carriage, abandonRide } from './department.js'
 import { inHall } from '../shared/department.js'
+import { EATERIES } from '../shared/food-streets.js'
 
 // Foot navigation uses metric positions shared with the renderer. One can change direction
 // under the arcade, go up the pavilion steps, enter the two restaurants and look back.
@@ -137,7 +138,11 @@ function confine(x, z, r) {
     near(...passage(site, clip(a, u0 + margin, u1 - margin), clip(b, v0 + margin, v1 - margin)))
   }
   const campus = localFace(x, z)
-  if (campus === 'home') {
+  if (EATERIES[campus]) {
+    const b = EATERIES[campus]
+    road(campus, ...b.range, 0.012, b.streetWidth - 0.09)
+    road(campus, -b.width * 0.5 + 0.123, b.width * 0.5 - 0.123, -b.depth + 0.2, b.arcade + 0.651)
+  } else if (campus === 'home') {
     road('home', -2.398, 2.398, -8.561, -0.058)
   } else if (campus === 'centre') {
     let d = Math.hypot(x, z)

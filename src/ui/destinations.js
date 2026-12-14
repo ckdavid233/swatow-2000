@@ -1,3 +1,4 @@
+import { EATERIES, eateryZone } from '../shared/food-streets.js'
 import { bearings, innerKitchen, localPlace, passage } from '../shared/geography.js'
 import { haltJourney, player, sendWalker, trail } from '../gameplay/navigation.js'
 import { doorways, eye } from '../camera/views.js'
@@ -83,8 +84,46 @@ const places = [
     426,
     '过道',
   ],
+  [
+    '爱西饺面店',
+    440,
+    ...passage('aixi', -1.69, -1.258),
+    'aixi',
+    '国平路 · 左边灶台前按 E 提面捞',
+    441,
+    '灶台',
+  ],
+  [
+    '爱西干面',
+    442,
+    ...passage('aixi', 2.293, -1.329),
+    'aixi',
+    '右边第一桌 · 对着碗按 E 坐下吃干面',
+    447,
+    '店堂',
+  ],
+  [
+    '商平无米粿',
+    450,
+    ...passage('shangping', 0.514, -0.591),
+    'shangping',
+    '商平路 · 到黑铁锅前按 E 翻一只粿',
+    451,
+    '铁锅',
+  ],
+  [
+    '檐下的圆桌',
+    452,
+    ...passage('shangping', -1.364, 1.163),
+    'shangping',
+    '商平路 · 按 E 坐下，蘸一点辣酱',
+    457,
+    '店里',
+  ],
 ]
 const placeZones = {
+  aixi: [...passage('aixi', 0, 0), 22.9, '国平路 · 爱西'],
+  shangping: [...passage('shangping', 0, 0), 19.8, '商平路 · 无米粿'],
   hall: [...passage('hall', 0, -9.45), 39.1, '百货大楼 · 营业厅'],
   centre: [-3.813, -1.573, 116, '街心与骑楼'],
   guoping: [1.815, -79.421, 47, '国平路'],
@@ -92,7 +131,16 @@ const placeZones = {
   post: [16.557, 265.25, 63, '外马路'],
   home: [27.394, -1.623, 15.53, '骑楼二楼'],
 }
-const miniWidth = { hall: 29.8, centre: 61, guoping: 42, xinguan: 37, post: 47, home: 13.6 }
+const miniWidth = {
+  aixi: 16.2,
+  shangping: 15.2,
+  hall: 29.8,
+  centre: 61,
+  guoping: 42,
+  xinguan: 37,
+  post: 47,
+  home: 13.6,
+}
 let nextPlace = 0,
   otherView = false,
   area = '',
@@ -108,6 +156,8 @@ const skyPicks = [
   ['月夜', '#111d2b,#263451 64%,#ac834a'],
 ]
 function zoneHere() {
+  const food = eateryZone(eye.x, eye.z)
+  if (food) return food
   if (inHall(eye.x, eye.z, player.deck ? 4.16 : 0.224)) return 'hall'
   return player.room
     ? 'home'
@@ -120,6 +170,13 @@ function zoneHere() {
           : 'centre'
 }
 function districtName(x, z) {
+  const food = eateryZone(x, z)
+  if (food) {
+    const b = EATERIES[food],
+      [u, v] = localPlace(food, x, z)
+    if (Math.abs(u) < b.width * 0.5 && v < b.arcade + 1.13) return b.name
+    return b.street
+  }
   const radial = Math.hypot(x, z)
   if (player.room) return '中秋家宴'
   if (inHall(x, z, player.deck ? 4.16 : 0.224)) {
@@ -214,6 +271,7 @@ function paperPins(zone, w, h, x0, z0, s) {
       [dx, dy] = { 12: [7, 6], 13: [-5, 7], 14: [-6, -7], 15: [5, 1], 16: [-7, -3], 17: [-3, 10] }[j] || [
         0, 0,
       ]
+    if (EATERIES[zone]) [dx, dy] = { 18: [6, -3], 19: [6, 4], 20: [-7, -6], 21: [7, 7] }[j]
     if (zone === 'post') [dx, dy] = j === 10 ? [6, -1] : [-7, 2]
     if (zone === 'home') {
       dx = -6
@@ -294,7 +352,41 @@ function drawPlan(c, zone, x0, z0, s, mini) {
     }
     c.restore()
   }
-  if (zone === 'hall') {
+  if (EATERIES[zone]) {
+    const shop = EATERIES[zone],
+      pt = (u, v) => passage(zone, u, v)
+    const W = shop.width * 0.5,
+      angle = shop.angle
+    const fill = mini ? '#d9c49f28' : '#dacaa8',
+      solid = mini ? '#ebd9985d' : '#ae9472'
+    for (let s of [-1, 1]) area(...pt(s * (W + 4), -3.9), 4, 3.9, angle, lit, dark, 0.076)
+    path([pt(-W, 0), pt(-W, -shop.depth), pt(W, -shop.depth), pt(W, 0)], dark, 0.123, fill)
+    path([pt(-14, shop.arcade), pt(14, shop.arcade)], dark, 0.077)
+    path([pt(-14, shop.streetWidth - 1.46), pt(14, shop.streetWidth - 1.46)], dark, 0.091)
+    if (zone === 'aixi') {
+      area(...pt(-1.881, -1.316), 1.542, 0.536, angle, solid, dark, 0.062)
+      area(...pt(0, 0), 0.294, 0.329, angle, solid, dark, 0.071)
+      for (let [x, z] of [
+        [2.29, -1.33],
+        [2.45, -3.73],
+        [0.742, -5.652],
+        [2.588, -6.476],
+        [0.192, -3.427],
+      ])
+        area(...pt(x, z), 0.487, 0.361, angle, solid, dark, 0.059)
+    } else {
+      area(...pt(1.057, -0.611), 1.092, 0.539, angle, solid, dark, 0.064)
+      area(...pt(-1.118, -0.952), 0.989, 0.49, angle, solid, dark, 0.061)
+      for (let [x, z] of [
+        [-1.36, 1.16],
+        [1.57, 1.596],
+        [1.213, -3.432],
+        [-1.289, -3.85],
+        [0.827, -5.81],
+      ])
+        circle(...pt(x, z), 0.39, solid, dark, 0.052)
+    }
+  } else if (zone === 'hall') {
     const pt = (u, v) => passage('hall', u, v)
     const angle = STORE.yaw
     const inside = mini ? '#f1dfbf21' : '#d5c4a3'

@@ -47,6 +47,8 @@ import {
 } from '../gameplay/mouse.js'
 import { fromHall, STAIR, LIFT, TOY } from '../shared/department.js'
 import { inCar } from '../gameplay/department.js'
+import { sitting as seat, leaveTable } from '../gameplay/dining.js'
+import { foodPoint, AIXI, SHANG } from '../shared/food-streets.js'
 
 let lastT = 0,
   hudAt = 0,
@@ -96,6 +98,42 @@ function actionObjects() {
     objects.push({ name, code, x, y, z, w, caption, room, face })
   let home = (name, code, x, y, z, w, caption = '', face = 0.852) =>
     p(name, code, ...housePoint(x, y, z), w, caption, true, face)
+  p(
+    '提起面捞',
+    'skimmer',
+    ...foodPoint('aixi', -1.561, 1.243, -1.221),
+    3.07,
+    '“干面一碗，汤另上。”',
+    false,
+    0.728,
+  )
+  p(
+    '坐下，挑一箸干面',
+    'tasteNoodles',
+    ...foodPoint('aixi', ...AIXI.table),
+    2.023,
+    '阿妈把碗里的肉片，一片一片夹给我。',
+    false,
+    0.807,
+  )
+  p(
+    '给无米粿翻面',
+    'griddle',
+    ...foodPoint('shangping', 0.572, 1.138, -0.521),
+    3.147,
+    '“再煎一下，边仔脆脆的。”',
+    false,
+    0.746,
+  )
+  p(
+    '坐下，夹一只粿蘸辣酱',
+    'tasteCake',
+    ...foodPoint('shangping', ...SHANG.table),
+    1.997,
+    '刚起锅，趁热食。',
+    false,
+    0.813,
+  )
   for (let n of [0, 1]) {
     p(
       '按下电梯钮',
@@ -196,6 +234,7 @@ function proximal() {
       item = a
     }
   }
+  if (seat.code) item = objects.find((a) => a.code === seat.code)
   if (inCar(player)) item = cabPrompt
   if (item?.code === 'lift' && item !== cabPrompt && Math.abs(item.y - eye.y) > 2.5) item = null
   if (pointerState.hovering !== item) {
@@ -430,6 +469,7 @@ function initializeHands() {
       return
     }
     if (code === 'Escape') {
+      if (seat.code) leaveTable(playClock.simTime)
       if (mouseHeld()) {
         unlockSight(false)
         return

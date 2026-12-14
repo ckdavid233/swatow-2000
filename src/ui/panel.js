@@ -109,6 +109,7 @@ function iris(name = 'dip') {
   el.classList.add(name)
 }
 function warp(pose, dip = true) {
+  if (innerWidth / innerHeight < 0.803 && (pose === 440 || pose === 450)) pose = pose === 440 ? 460 : 461
   let p = Array.isArray(pose) ? pose : doorways[pose]
   if (!p) return
   haltJourney(true)

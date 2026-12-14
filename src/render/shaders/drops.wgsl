@@ -161,14 +161,16 @@ fn steamWorld(q:vec3f,s:vec4f,t:f32)->f32{
  let y=q.y/s.y;
  if(y<.0||y>1.12){return 0.;}
  let f=t*(.496+.61*s.w);
- let radius=s.x*(.552+.497*y);
- let pos=q.xz+vec2f(.126*sin(f*1.11+s.w*9.1-y*5.206)+.171,.075*cos(.606*t-y*6.418))*y;
+ let kitchen=invs(.473,.717,s.y);
+ let radius=s.x*(.452+.373*y)*(.883+.183*cos(t*3.336-s.w*12.7+y*1.43));
+ let pos=q.xz+vec2f(.111*sin(f*1.11+s.w*9.1-y*5.206)+.093,.075*cos(.606*t-y*6.418))*y*(1.-kitchen*.534);
  let coarse=textureSampleLevel(air,repeat,(vec3f(q.x,q.y-.284*f,q.z)*4.56+vec3f(f*.146,28.*s.w,f*.062))/48.,0.);
  let waft=textureSampleLevel(air,repeat,(vec3f(q.x,q.y-.268*f,q.z)*10.13+coarse.xyz*1.738)/48.,0.);
  let d=length(pos+(coarse.zy-.5)*(.069+.264*y)+(waft.yx-.5)*.056);
  let wave=textureSampleLevel(air,repeat,(vec3f(q.x,q.y-.226*f,q.z)*24.96+waft.rgb*2.481)/48.,0.);
- let reach=exp(-sq(d/radius)*1.553)*invs(.4,1.118,y)*ss(.003,.081,y);
- let body=ss(.193,.786,.248*wave.g+.36*waft.r+.392*coarse.x);
+ let filament=length(pos+vec2f(waft.g-.57,coarse.b-.51)*(.117+.211*y)+.052*(wave.xz-.5));
+ let reach=(exp(-sq(d/radius)*1.641)+.683*exp(-sq(filament/radius)*3.717))*invs(.337,1.01,y)*ss(.009,.119,y);
+ let body=ss(.223,.814,.396*wave.g+.345*waft.r+.259*coarse.x);
  return reach*body*body;
 }
 @fragment fn atmosphere(i:Sheet)->@location(0) vec4f{
@@ -201,7 +203,9 @@ fn steamWorld(q:vec3f,s:vec4f,t:f32)->f32{
    weight+=steamWorld(deltaSteam,size,time());
   }
   let burst=select(select(1.,.714,G.eye.z< -65.),.125+1.23*G.action.y+1.66*sin(G.action.y*pi),size.w>1.1);
-  alpha=1.-exp(-weight*h*size.z*3.256*burst);
+  let hotSteam=select(1.,1.+1.13*G.meal.z,center.z>190.&&center.z<213.&&size.y>.51);
+   let wok=select(1.,1.+1.93*G.meal.y,center.z>115.&&center.z<138.&&size.y>.49);
+   alpha=1.-exp(-weight*h*size.z*3.256*burst*hotSteam*wok*select(1.,2.283,size.y<.456&&center.z>110.));
   let illum=localColor(origin+vec3f(0.,.382,0.))*G.climate.z;
   c=(vec3f(.438,.403,.369)+.105*illum+.147*G.sky.rgb)*mix(1.,.518,ss(4.,26.,mid));
   return vec4f(c*alpha,alpha);

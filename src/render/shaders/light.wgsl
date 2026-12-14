@@ -230,7 +230,10 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  let foyer=ss(239.45,241.57,p.z)*invs(258.31,260.51,p.z)*invs(5.661,6.518,abs(p.x-15.685))*invs(4.667,5.493,p.y);
  let dd=p.xz-vec2f(-14.75313,31.53904);
  let sales=ss(3.51,5.2,-dot(dd,vec2f(.963315,-.268372)))*invs(13.44,14.4,abs(dot(dd,vec2f(-.268372,-.963315))))*invs(8.49,8.67,p.y);
- let interior=max(sales,max(foyer,max(xg,max(dining,shops))*invs(3.49,4.17,p.y)));
+ let guopingSouth=ss(104.32,106.812,p.x)*invs(116.331,117.19,p.x)*invs(3.794,4.671,abs(p.z-199.827));
+ let shangping=ss(-79.11,-77.65,p.x)*invs(-67.495,-65.803,p.x)*invs(2.67,3.575,abs(p.z-128.32));
+ let kitchen=max(guopingSouth,shangping);
+ let interior=max(sales,max(foyer,max(kitchen,max(xg,max(dining,shops)))*invs(3.49,4.17,p.y)));
  let streetLight=G.climate.z+interior*(.967*invs(.196,1.19,G.climate.z)+.137)*ss(.0,.107,G.climate.z);
  if(streetLight>.001&&p.y<16.8){
   let loc=vec2u(clamp(floor(p.xz/2.25+vec2f(48.,60.)),vec2f(0.),vec2f(143.,214.)));

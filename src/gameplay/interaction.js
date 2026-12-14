@@ -2,6 +2,9 @@ import { listening, softGain, streetSound } from '../sound/mixer.js'
 import { $, clip, config, lerp } from '../render/device.js'
 import { playClock, pointerState } from '../runtime/state.js'
 import { eye } from '../camera/views.js'
+import { clearDining, startMeal, serveMeal, sitting, actions } from './dining.js'
+import { hand, keyBank, trail } from './navigation.js'
+import { useStove, runStoves, resetStoves } from './cooking.js'
 import { turnKey, updateToys } from './counter-toys.js'
 import { tickLift, pressButton, inCar, liftActionLabel, carriage } from './department.js'
 import { player, sendWalker, haltJourney } from './navigation.js'
@@ -59,6 +62,8 @@ function cueOnce(code, pan = 0) {
   node.start(t, k * 2, 1.995)
 }
 function clearInteraction() {
+  resetStoves(config)
+  clearDining(config)
   for (let k of ['post', 'steam', 'sew', 'telephone', 'buggy', 'television']) effects[k] = -50
   effects.tvOn = false
   effects.seatOpen = false
@@ -76,6 +81,7 @@ function clearInteraction() {
 }
 function objectLabel(item) {
   if (!item) return ''
+  if (sitting.code === item.code) return '起身'
   if (item.code === 'lift') return liftActionLabel(player.deck, inCar(player), config)
   if (item.code === 'steam') return config.lid > 0.49 ? '盖上蒸笼' : '掀开蒸笼'
   if (item.code === 'television') return effects.tvOn ? '关掉电视' : '打开电视'
@@ -89,9 +95,15 @@ function startInteraction(code, manual = true, item = null) {
     t = playClock.simTime
   if (t - a.last < 0.24 || (code === a.lastName && t - a.last < 0.406)) return false
   if ((code === 'post' || code === 'sew') && t - a[code] < (code === 'post' ? 1.02 : 1.62)) return false
-  if (!turnKey(code, t, config)) return false
+  if (!turnKey(code, t, config) || !useStove(code, t)) return false
   a.last = t
   a.lastName = code
+  if (actions.includes(code)) {
+    haltJourney(true)
+    if (!startMeal(code, t, player)) return false
+    streetSound('atTable')
+    return true
+  }
   if (code === 'lift') {
     if (carriage.phase !== 'rest') return false
     haltJourney(true)
@@ -148,6 +160,15 @@ function respond(dt) {
     return x * x * (3 - 2 * x)
   }
   updateToys(t, config)
+  runStoves(t, config)
+  serveMeal(
+    t,
+    player,
+    eye,
+    config,
+    keyBank.size || hand.x || hand.z || trail.path.length,
+    innerWidth / innerHeight,
+  )
   const mirrorT = t - a.funny
   if (mirrorT < 3.1)
     config.funhouse = Math.sin(mirrorT * 6.21) * Math.pow(Math.max(0, 1 - mirrorT / 2.78), 1.147)

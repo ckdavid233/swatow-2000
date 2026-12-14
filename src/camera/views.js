@@ -1,6 +1,7 @@
 import { drawState } from '../runtime/state.js'
 import { poseHere } from '../shared/geography.js'
 import { hallPose } from '../shared/department.js'
+import { foodViews } from './eateries.js'
 
 const eye = { x: 4.76, y: 1.59, z: -20.3, yaw: 0, pitch: 0, fov: 53 }
 function place(v) {
@@ -493,4 +494,5 @@ doorways[430] = hallPose(-7.598, 1.549, -15.628, -7.732, 1.234, -16.54, 53)
 doorways[431] = hallPose(-1.219, 1.583, -6.102, -0.217, 2.57, -13.528, 67)
 doorways[432] = hallPose(5.926, 6.01, -3.665, -1.46, 6.697, -1.562, 59)
 doorways[433] = hallPose(4.699, 3.993, -14.113, 4.614, 3.918, -16.411, 72)
+foodViews(doorways)
 export { chooseOrientation, doorways, eye, place }

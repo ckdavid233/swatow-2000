@@ -64,6 +64,56 @@ fn drive(p:vec3f,id:i32,norm:bool)->vec3f{
     let slide=select(select(door,0.,operation==22),max(G.transit.y,G.transit.z),operation==23);
     return p+vec3f(0.,translate,0.)+axis*o.w*slide;
  }
+ if(operation>=35&&operation<=38){
+   let side=axis;let fore=vec3f(-side.z,0.,side.x);
+   let reach=G.bite.y;let noodles=G.bite.x;
+   let pinch=G.bite.z;let dunk=G.bite.w;
+   let intoSauce=side*(.1615*dunk)+fore*(.1127*dunk)+vec3f(0.,.128*pinch-.025*dunk,0.);
+   let lift=side*(.028*noodles)+fore*(.027*noodles)+vec3f(0.,.125*noodles,0.);
+   if(operation==35){
+     if(norm){return p;}
+     let v=p-o.xyz;let h=sat(v.y/o.w);let flutter=.0085*sin(h*4.71-time()*8.626)*h*(1.-h);
+     let q=o.xyz+vec3f(v.x,v.y*(.072+.928*noodles)-.031*(1.-noodles),v.z);
+     return q+(side*(.028*h+flutter)+fore*(.027*h-.48*flutter))*noodles;
+   }
+   if(operation==37){
+     let q=select(p-o.xyz,p,norm);
+     let a=.569*pinch+.54*dunk;
+     let v=q*cos(a)+cross(side,q)*sin(a)+side*dot(side,q)*(1.-cos(a));
+     return select(v+o.xyz+intoSauce,v,norm);
+   }
+   if(norm){return p;}
+   let away=1.-reach;
+   let fold=sat(dot(p-o.xyz,side)/.194);
+   let opening=fore*o.w*(.025*away*(1.-fold));
+   let slide=side*.512+fore*.23+vec3f(0.,.209,0.);
+   // Park the eating pair completely outside the visible room when not in use.
+   if(reach<.0003){return p-vec3f(0.,8.,0.);}
+   return p+away*slide+opening+select(intoSauce,lift,operation==36);
+ }
+ if(operation==30){return p+axis*select(o.w*G.meal.z,0.,norm);}
+ if(operation==31){
+  if(norm){return p;}
+  let s=fract(time()*3.54+o.w*.307+(p.x-o.x)*5.198+(p.z-o.z)*7.71);
+  let d=G.meal.z;
+  let wet=G.meal.w;
+  return p+axis*(.266*d)+vec3f(0.,-.267*d*s*s-.49*(1.-wet),0.);
+ }
+ if(operation==32){
+  let z=sat(G.meal.x);let arc=4.*z*(1.-z);let angle=pi*z;
+  let q=select(p-o.xyz,p,norm);
+  let v=q*cos(angle)+cross(axis,q)*sin(angle)+axis*dot(axis,q)*(1.-cos(angle));
+  return select(v+o.xyz+vec3f(.012*arc,.181*arc,.013*arc),v,norm);
+ }
+ if(operation==33){
+  let a=sat(G.meal.x);
+  theta=-(.28*sin(pi*sat(a*1.9))-.027*sin(pi*sat(a*2.-1.)));
+ }
+ if(operation==34){
+  if(norm){return p;}
+  let h=sin(time()*12.273+o.w*1.77+(p.x-o.x)*48.+(p.z-o.z)*44.);
+  return p+vec3f(0.,.0039*h-.0017,0.);
+ }
  if(operation==25){theta=G.table.w;}
  if(operation==26){theta=-G.table.w*o.w;}
  if(operation==24){return p+axis*select(G.table.z*o.w,0.,norm);}

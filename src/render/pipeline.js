@@ -32,6 +32,7 @@ import { actuators, detail, floorMarks, terrain, words } from './resources.js'
 import { envBank, glassLayer, lightSet, prepareProbes, shootProbes } from './mirrors.js'
 import { prepareRain, rebuildRain, renderRain } from '../ui/settings.js'
 import { STORE, STAIR, toHall, fromHall } from '../shared/department.js'
+import { EATERIES, eateryZone } from '../shared/food-streets.js'
 
 const fmt = ['rgba8unorm-srgb', 'rgba8unorm', 'rgba8unorm', 'rgba8unorm'],
   hdr = 'rgba16float'
@@ -206,6 +207,11 @@ function lightVP(dir) {
     r = 59
   let sx = eye.z > 163 ? 17 : eye.x > 98 ? 148 : -6,
     sz = eye.z > 163 ? 262 : eye.x > 98 ? 37 : eye.z < -43 ? -73 : eye.z > 24 ? 18 : -3
+  const station = EATERIES[eateryZone(eye.x, eye.z)]
+  if (station) {
+    sx = station.x
+    sz = station.z
+  }
   if (shadowAnchor[0] !== sx || shadowAnchor[1] !== sz) {
     shadowAnchor = [sx, sz]
     drawState.shadowDirty = true
@@ -322,7 +328,9 @@ function param(mirrored = false) {
   u[135] = config.staticBurst || 0
   u.set([config.liftHeight || 0, config.liftBottom || 0, config.liftTop || 0, config.liftLit || 0], 136)
   u.set([config.funhouse || 0, config.liftCall || 0, config.tray || 0, config.toy || 0], 148)
-  u.set([config.pan || 0, config.cook || 0, config.noodles || 0, config.shopSign || 0], 144)
+  u.set([config.condiment || 0, config.drip || 0, 0, 0], 156)
+  u.set([config.pickup || 0, config.reach || 0, config.pinch || 0, config.dunk || 0], 152)
+  u.set([config.pan || 0, config.cook || 0, config.noodles || 0, config.drain || 0], 144)
   return u
 }
 const baseShader = () => 'diagnostic(off, derivative_uniformity);\n' + shaders.base + '\n'

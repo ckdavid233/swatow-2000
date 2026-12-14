@@ -8,7 +8,7 @@ struct Params{
  vp:mat4x4f, inv:mat4x4f, sunVP:mat4x4f, oldVP:mat4x4f,
  eye:vec4f, size:vec4f, sun:vec4f, key:vec4f, sky:vec4f, haze:vec4f,
  climate:vec4f, screen:vec4f, speed:vec4f, refine:vec4f, lens:vec4f,
- gaze:vec4f,anchor:vec4f, misc:vec4f, action:vec4f,tales:vec4f,photo:vec4f, shutter:vec4f,transit:vec4f,mirrorClip:vec4f,meal:vec4f,table:vec4f
+ gaze:vec4f,anchor:vec4f, misc:vec4f, action:vec4f,tales:vec4f,photo:vec4f, shutter:vec4f,transit:vec4f,mirrorClip:vec4f,meal:vec4f,table:vec4f,bite:vec4f,taste:vec4f
 }
 @group(0) @binding(0) var<uniform> G:Params;
 const pi=3.14159265;

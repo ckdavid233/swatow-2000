@@ -14,6 +14,7 @@ import { eye, place } from '../camera/views.js'
 import { drawState } from '../runtime/state.js'
 import { storeClearance as insideClearance } from './department.js'
 import { inHall } from '../shared/department.js'
+import { eateryZone } from '../shared/food-streets.js'
 
 // Clearance atlas built directly against the finished scene by footprint.py.
 // The floor, knee-height obstructions and overhead obstructions are independent.
@@ -51,6 +52,8 @@ async function loadClearance() {
   storeClearance(index, new Uint8Array(await new Response(stream).arrayBuffer()))
 }
 function terrainOf(x, z) {
+  const food = eateryZone(x, z)
+  if (food) return footprints[food]
   if (player.room) return footprints.up
   if (player.deck) return footprints.department
   return z > 163
@@ -123,7 +126,9 @@ function districtSpawn(p, room = false, safe = true) {
     player.y = eye.y = groundLevel(player.x, player.z) + 1.615
     player.yaw = eye.yaw = Math.atan2(save[0] - eye.x, eye.z - save[2])
     player.pitch = eye.pitch = Math.atan2(save[1] - eye.y, Math.hypot(eye.x - save[0], eye.z - save[2]))
-    player.fov = eye.fov = room ? 62 : Math.max(54, Math.min(73, p[6] || 61))
+    player.fov = eye.fov = room
+      ? 62
+      : Math.max(54, Math.min(eateryZone(eye.x, eye.z) && innerWidth < innerHeight ? 82 : 73, p[6] || 61))
   }
   drawState.dirty = drawState.shadowDirty = true
 }

@@ -1,0 +1,26 @@
+import { getMaterial } from '../scene/core/geometry.js'
+
+// Surface codes are defined in surfaces.json. These materials can also be
+// applied to smaller props in the other kitchens without duplicating maps.
+export const eggThread = getMaterial('egg-noodles', { roughness: 0.26 })
+export const leanPork = getMaterial('soy-pork', { roughness: 0.37 })
+export const braise = getMaterial('braised-edge', { roughness: 0.287 })
+export const herb = getMaterial('spring-onion', { roughness: 0.42 })
+export const sesame = getMaterial('sesame-dressing', { roughness: 0.248 })
+export const soup = getMaterial('clear-stock', { roughness: 0.135 })
+export const dumpling = getMaterial('cassava-chive', { roughness: 0.295 })
+export const fried = getMaterial('golden-crisp', { roughness: 0.236 })
+export const chives = getMaterial('chive-filling', { roughness: 0.4 })
+export const ironPan = getMaterial('black-frying-pan', { metalness: 0.54, roughness: 0.478 })
+export const oil = getMaterial('shallow-fry', { roughness: 0.121 })
+export const brothwear = getMaterial('stockpot', { metalness: 0.703, roughness: 0.277 })
+export const terrazzo = getMaterial('worn-granite', { roughness: 0.32 })
+export const speckle = getMaterial('tea-table', { roughness: 0.36 })
+export const scald = getMaterial('scalded-tile', { roughness: 0.46 })
+export const glazed = getMaterial('hand-glazed', { roughness: 0.177 })
+export const relish = getMaterial('bright-chilli', { roughness: 0.233 })
+export const noodleRaw = getMaterial('raw-noodles', { roughness: 0.613 })
+export const lattice = getMaterial('reed-basket', { roughness: 0.816 })
+export const seared = getMaterial('scalded-iron', { roughness: 0.72 })
+export const menuEnamel = getMaterial('handbill', { roughness: 0.66 })
+export const paperOil = getMaterial('glassfilm', { roughness: 0.278 })

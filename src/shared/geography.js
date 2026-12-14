@@ -1,7 +1,9 @@
 // Local east-positive / south-positive metres. The origin is the middle of the
 // Zhongshan pavilion (OSM 532956287). Building entrances take precedence over pin centroids.
 import { STORE } from './department.js'
+import { EATERIES, eateryZone } from './food-streets.js'
 const bearings = {
+  ...EATERIES,
   hall: { name: '百货大楼营业厅', street: '安平路', x: STORE.x, z: STORE.z, angle: STORE.yaw },
   anping: { name: '百货大楼', street: '安平路 10 号', x: -19.2, z: 22.8, angle: 2.27 },
   guoping: { name: '飘香小食店', street: '国平路 39 号', x: 3.12, z: -79.25, angle: -Math.PI * 0.5 },
@@ -32,6 +34,8 @@ function housePoint(u, y, v) {
   return [x, y, z]
 }
 function visitPlace(x, z) {
+  const food = eateryZone(x, z)
+  if (food) return food
   return z > 163
     ? 'post'
     : x > 98
@@ -43,6 +47,8 @@ function visitPlace(x, z) {
           : 'centre'
 }
 function campusAt(x, z) {
+  const food = eateryZone(x, z)
+  if (food) return food
   return z > 163 ? 'post' : x > 98 ? 'xinguan' : 'centre'
 }
 function kitchenSite(x, z) {
@@ -55,6 +61,8 @@ function districtDistance(x, z) {
     Math.hypot(x, z),
     Math.hypot(2.4 * (x + 3.6), z + 75) + 21,
     Math.hypot(x - 140, z - 36) + 21,
+    Math.hypot(x - EATERIES.aixi.x, z - EATERIES.aixi.z) + 14,
+    Math.hypot(x - EATERIES.shangping.x, z - EATERIES.shangping.z) + 14,
     Math.hypot(x - 16, z - 261) + 22,
   )
 }
