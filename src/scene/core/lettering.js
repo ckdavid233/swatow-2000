@@ -1,3 +1,4 @@
+import { castLetters } from './outlines.js'
 import {
   T,
   V,
@@ -47,13 +48,7 @@ function solidType(
   if (!letterForms.has(token)) {
     const outlines = strokesTable[face][ch]
     if (!outlines) throw Error('Missing letter ' + face + ch)
-    let path = new T.ShapePath()
-    for (let c of outlines) {
-      path.moveTo(...c[0])
-      for (let j = 1; j < c.length; j++) path.lineTo(...c[j])
-      path.currentPath.closePath()
-    }
-    let shapes = path.toShapes(false)
+    const shapes = castLetters(outlines)
     let geom = new T.ExtrudeGeometry(shapes, {
       depth: 1,
       curveSegments: 4,
