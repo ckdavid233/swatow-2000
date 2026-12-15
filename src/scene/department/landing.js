@@ -1,7 +1,6 @@
 import { asUnit } from '../core/units.js'
 import { fishLantern } from '../props/goldfish.js'
-import { geometrySeed } from '../core/geometry.js'
-import { Fwd, bar, bx, cap, ell, metal, surface } from '../core/geometry.js'
+import { geometrySeed, Fwd, bar, bx, cap, ell, metal, surface } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
 import { oldLime } from '../architecture/relief.js'
 import { whiteTile } from '../core/signs.js'

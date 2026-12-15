@@ -5,7 +5,7 @@
   "type": "module",
   "description": "汕头小公园 · 三维街景漫游与实机取景",
   "engines": {
-    "node": ">=20.19"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "scripts": {
     "build": "node tools/build.mjs release",
@@ -17,14 +17,18 @@
     "pack": "node tools/build.mjs pack",
     "dev": "node tools/serve.mjs",
     "test": "node --test tests/*.test.mjs",
-    "format": "prettier --write src tools tests --ignore-unknown"
+    "format": "prettier --write src tools tests --ignore-unknown",
+    "lint": "eslint src tools tests",
+    "check": "npm run lint && npm test"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",
     "three": "0.170.0"
   },
   "devDependencies": {
-    "esbuild": "0.24.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
     "prettier": "3.5.3"
   }
 }

@@ -14,9 +14,9 @@ import {
   steam,
   surface,
   contact,
+  face,
 } from '../core/geometry.js'
 import { lathe, wheelRing } from '../props/utensils.js'
-import { face } from '../core/geometry.js'
 import { textSign } from '../core/signs.js'
 import { wood } from '../../materials/arcade.js'
 import { splineTube } from '../core/lettering.js'
