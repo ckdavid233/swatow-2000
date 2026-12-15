@@ -26,7 +26,7 @@ class Street(cinema.Edition):
     def stock(self):
         if self.directory:
             return self.directory
-        return ROOT / "build/tests" / ("return-phone" if self.h > self.w else "return-wide")
+        return ROOT / "build/tests" / ("feature-phone" if self.h > self.w else "feature-wide")
 
     @property
     def shots(self):

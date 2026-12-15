@@ -114,3 +114,23 @@ test('seeking visits the film cuts and respects both film gates', () => {
       }
   }
 })
+
+// Function.name is minified in the portable edition. Stage identifiers must survive that build.
+test('the minified offline cut can enter every construction phase', async () => {
+  const bundle = await build({
+    entryPoints: ['src/cinema/sequence.js'],
+    write: false,
+    bundle: true,
+    minify: true,
+    format: 'esm',
+  })
+  const movie = await import(
+    'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64')
+  )
+  for (const { start } of scenes) {
+    const original = project(start + 0.63)
+    const compact = movie.project(start + 0.63)
+    assert.deepEqual(compact.values, original.values)
+    assert.deepEqual(compact.pose, original.pose)
+  }
+})
