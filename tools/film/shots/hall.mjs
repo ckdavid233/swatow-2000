@@ -54,7 +54,7 @@ export function mirror(t) {
       s,
     ),
   )
-  return picture(pose, { ...shop, funhouse: 1.46 * s - 0.721 }, 0.011)
+  return picture(pose, shop, 0.011)
 }
 export function clockwork(t) {
   const s = glide(t),

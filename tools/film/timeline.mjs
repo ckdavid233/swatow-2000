@@ -32,10 +32,12 @@ export const edits = [
   name: shot.name,
 }))
 
-const defaults = {
+export const defaults = {
   weather: 0,
   wind: 0.74,
   shade: 1,
+  mist: 1,
+  flightTime: 0,
   glow: 0.49,
   exposure: 1.13,
   stage: 0,
@@ -58,7 +60,8 @@ const defaults = {
   liftTop: 0,
   liftLit: 0,
   liftCall: 0,
-  funhouse: 0,
+  cityPrint: 0,
+  vignette: 1,
   tray: 0,
   toy: 0,
   pan: 0,
