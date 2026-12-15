@@ -3,10 +3,10 @@ import argparse
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
 from PIL import Image
-from cinema import ROOT, EDITIONS, verify
+from cinema import EDITIONS, verify
 
 
-def bundle(with_phone=False, minute=False):
+def bundle(with_phone=False, minute=False, copy=None):
     release = EDITIONS["minute" if minute else "release"]
     out = release.file.parent
     stem = EDITIONS["release"].stem
@@ -21,9 +21,8 @@ def bundle(with_phone=False, minute=False):
         with Image.open(src) as im:
             im.verify()
         files.append((src, name))
-    copy = "鱼灯亮时-一分钟文案.txt" if minute else "鱼灯亮时-发布文案.txt"
-    if (ROOT / "docs" / copy).is_file():
-        files.append((ROOT / "docs" / copy, stem + "-发布文案.txt"))
+    if copy is not None:
+        files.append((copy, stem + "-发布文案.txt"))
     dest = out / ("鱼灯亮时·一分钟发布包.zip" if minute else "鱼灯亮时·抖音发布包.zip")
     partial = dest.with_suffix(".partial.zip")
     with ZipFile(partial, "w", compression=ZIP_STORED) as archive:
@@ -40,5 +39,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--with-phone", action="store_true")
     parser.add_argument("--minute", action="store_true")
+    parser.add_argument("--copy", type=Path, help="Optional local UTF-8 text for the post")
     args = parser.parse_args()
-    bundle(args.with_phone, args.minute)
+    bundle(args.with_phone, args.minute, args.copy)
