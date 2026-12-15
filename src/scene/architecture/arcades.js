@@ -1,32 +1,26 @@
+import { arcadePlan, WALK_DEPTH } from '../../shared/arcade-plan.js'
 import { terraces } from './roofs.js'
 import { agedWall, fittedShop, pier, selectShop, stoneMix } from '../shops/assignments.js'
 import {
   Fwd,
   PI,
   T,
-  atan2,
   bankID,
   bar,
   block,
   bx,
   cap,
   contact,
-  cos,
   exclude,
   facades,
   face,
   facings,
-  floor,
   frame,
   grain,
-  hypot,
-  max,
   mesh,
   metal,
-  mix,
   pick,
   plinth,
-  sin,
   stone,
   surface,
   tau,
@@ -259,55 +253,6 @@ function shop(f, w, floors, i, k) {
     if ([18, 26, 28, 41, 47, 51, 54, 76, 100].includes(i)) streetBlade(f, w, i)
   }
 }
-function row(x, z, X, Z, n, ht = 3) {
-  let a = atan2(x - X, z - Z),
-    len = hypot(X - x, Z - z)
-  let normal = atan2(-(Z - z), X - x)
-  let f = frame((x + X) / 2, (z + Z) / 2, normal)
-  if (
-    x === -21.24
-      ? true
-      : x === -37.5
-        ? false
-        : x === -11.26
-          ? true
-          : x === 28 && z === 10
-            ? false
-            : x === 70 && z === 58
-              ? false
-              : x === 77 && z === -9.8
-                ? false
-                : x * sin(normal) + z * cos(normal) > 0
-  )
-    f = frame((x + X) / 2, (z + Z) / 2, normal + PI)
-  let w = len / n,
-    t = f.a
-  for (let i = 0; i < n; i++) {
-    let k = shopNo++
-    shop(
-      Fwd(f, -len / 2 + w * (i + 0.5), -3),
-      w,
-      i % 5 === 2 ? max(2, ht - 1) : ht,
-      k,
-      (k * 3 + floor(k / 5)) % 4,
-    )
-  }
-}
-let shopNo = 0
-// Arcade front lines around the five street mouths
-
-// The old commercial block north of the department store was still standing around 2000.
-function additionalRow(a, b, n, start, k0 = 0, floors = 3) {
-  let len = hypot(b[0] - a[0], b[1] - a[1]),
-    w = len / n,
-    ang = atan2(a[1] - b[1], b[0] - a[0])
-  if (start <= 115) ang += PI
-  for (let j = 0; j < n; j++) {
-    let mid = frame(mix(a[0], b[0], (j + 0.5) / n), mix(a[1], b[1], (j + 0.5) / n), ang)
-    shop(Fwd(mid, 0, -3), w, floors, start + j, (j + k0) % 4)
-  }
-}
-
 export function buildArcades() {
   bankID(101, 'surface')
   roadGeometry()
@@ -326,31 +271,10 @@ export function buildArcades() {
     let f = turn((j * PI) / 4 + PI / 8)
     bx(f, 0, 0.141, 9.482, 0.144, 0.005, 6.817, 0x7d7466, stone, false, false)
   }
-  row(-37.5, -3.9, -83, -4, 8, 3)
-  row(-21.24, 56.76, -55.38, 84.35, 8, 3)
-  row(-87, -21, -20, -21, 12, 3)
-  row(-20, -21, -10.6, -27.3, 2, 3)
-  row(-10.6, -27.3, -10.6, -87, 11, 3)
-  row(3.12, -82, 3.12, -27, 10, 3)
-  row(3.12, -27, 14, -23.9, 2, 3)
-  row(14, -23.9, 36, -26, 4, 3)
-  row(36, -26, 84, -26, 9, 3)
-  row(77, -9.8, 28, -9.8, 9, 3)
-  row(28, -9.8, 24, -5, 1, 3)
-  row(24, -5, 22, 6, 2, 3)
-  row(22, 6, 28, 10, 1, 3)
-  row(28, 10, 77, 30, 10, 3)
-  row(70, 58, 20, 22, 11, 3)
-  row(20, 22, 14, 21, 1, 3)
-  row(14, 21, 6, 24, 2, 3)
-  row(6, 24, 0, 30, 1, 3)
-  row(0, 30, -14, 72, 8, 3)
-  additionalRow([-37.5, -3.9], [-29.11, -2.8], 2, 110, 0)
-  additionalRow([-29.11, -2.8], [-25.57, 6.932], 2, 112, 0)
-  additionalRow([-25.57, 6.932], [-23.3, 13.19], 1, 114, 1)
-  additionalRow([-23.3, 13.19], [-31.08, 18.92], 2, 115, 3)
-  additionalRow([-10.6, -87], [-10.6, -112], 5, 121, 2, 2)
-  additionalRow([3.12, -112], [3.12, -82], 6, 126, 2, 2)
+  for (const bay of arcadePlan) {
+    const { x, z, angle, width, floors, id, style } = bay
+    shop(Fwd(frame(x, z, angle), 0, -WALK_DEPTH), width, floors, id, style)
+  }
 }
 
 export { arcH, arcade, arcs, banister, floorMesh, groundMat, pales, plazaMat, shop, tileOld, tints }
