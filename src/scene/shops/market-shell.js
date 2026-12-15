@@ -1,3 +1,4 @@
+import { tileReturns } from './tile-return.js'
 import { agedWall, wood, pier } from '../../materials/arcade.js'
 import { roomAt } from '../../shared/shop-joints.js'
 import { Fwd, bx, exclude, metal, stone, source, contact } from '../core/geometry.js'
@@ -13,6 +14,7 @@ export function shopShell(f, profile, kind, layout) {
   const { bay } = profile
   const food = kind === 5
   endLining(f, profile)
+  if (food) tileReturns(f, profile)
   const back = roomAt(profile, -2.711)
   bx(f, back.x, 1.973, -2.777, back.width + 0.037, 3.778, 0.206, 0xdfd1b4, agedWall)
   exclude(f, back.width + 0.037, 0.21, back.x, -2.777)
@@ -24,7 +26,7 @@ export function shopShell(f, profile, kind, layout) {
   }
   // Plaster above a glazed dado, broken joints and a dark skirting.
   const kerb = roomAt(profile, -2.686, 0.079)
-  bx(f, kerb.x, 1.028, -2.661, kerb.width, 1.757, 0.047, 0x857e6d, pier)
+  bx(f, kerb.x, 1.028, -2.649, kerb.width, 1.757, 0.051, 0xb2aa90, pier)
   const n = Math.ceil(kerb.width / 0.179)
   for (let j = 0; j < 9; j++)
     for (let i = 0; i < n; i++) {
@@ -34,10 +36,10 @@ export function shopShell(f, profile, kind, layout) {
         f,
         u,
         0.299 + 0.177 * j,
-        -2.631,
+        -2.622,
         kerb.width / n - 0.004,
         0.173,
-        0.023,
+        0.007,
         tint[(i * 19 + j * 31 + i * j + bay.id) % tint.length],
         whiteTile,
       )
@@ -57,7 +59,18 @@ export function shopShell(f, profile, kind, layout) {
     '#244437',
     '#f2d6a0',
   )
-  board(f, 0, 4.044, 3.501, bay.width - 0.214, 0.822, shopNames[kind], ...shopColors[kind], 'Swatow Kai', 'shop')
+  board(
+    f,
+    0,
+    4.044,
+    3.501,
+    bay.width - 0.214,
+    0.822,
+    shopNames[kind],
+    ...shopColors[kind],
+    'Swatow Kai',
+    'shop',
+  )
   shopLamp(Fwd(f, doorway.x, 0), doorway.width, kind)
   source(
     f(doorway.x, 2.831, -0.386),
@@ -69,7 +82,7 @@ export function shopShell(f, profile, kind, layout) {
       .sub(f(0, 0, 0))
       .normalize(),
   )
-  bulb(f, rear.x, 2.879, -1.931, 0.697, 0xffc073, 2.809, 3.835, 0.82)
+  bulb(f, rear.x + 0.11, 2.872, -1.701, 0.694, 0xffc987, 1.792, 3.76, 0.82)
   for (const side of [-1, 1]) {
     const u = kerb.x + side * kerb.width * 0.412
     bx(f, u, 3.121, -2.621, 0.029, 0.933, 0.033, 0x493522, metal)
@@ -97,7 +110,7 @@ export function casework(f, { x, z, w, d, top }, food) {
           d / 2 - 0.024,
           pitch - 0.004,
           0.135,
-          0.023,
+          0.007,
           tone[(i * 11 + 17 * j + i * j) % tone.length],
           whiteTile,
         )

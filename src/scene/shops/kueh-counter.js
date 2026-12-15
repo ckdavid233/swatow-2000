@@ -67,8 +67,8 @@ function serviceBench(f, rear, slot) {
       Math.min(1.234, span * 0.444),
       0.613,
       '粿条汤　牛肉丸汤\n蚝　烙　鲜虾笋粿',
-      '#d6c397',
-      '#832d1e',
+      '#304139',
+      '#f5d99f',
       'Swatow Kai',
       'menu',
     )

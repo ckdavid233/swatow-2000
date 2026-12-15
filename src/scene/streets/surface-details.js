@@ -29,7 +29,7 @@ import {
   tau,
   turn,
 } from '../core/geometry.js'
-import { printPlate } from '../post/counter.js'
+import { printPlate } from '../core/printing.js'
 import { office } from '../post/hall.js'
 import { xing } from './xinguan.js'
 import { wheelRing } from '../props/utensils.js'

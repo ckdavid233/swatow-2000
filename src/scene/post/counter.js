@@ -1,3 +1,4 @@
+import {printPlate} from '../core/printing.js'
 import {
   Fwd,
   PI,
@@ -7,13 +8,11 @@ import {
   bankID,
   bar,
   bx,
-  canvasTex,
   cap,
   cos,
   ell,
   exclude,
   face,
-  geometrySeed,
   getMaterial,
   max,
   mechanize,
@@ -47,48 +46,6 @@ import { limeSoffit } from '../architecture/steps.js'
 const postalPaper = getMaterial('uncoated-paper')
 const deepInk = 0x17251f,
   mailGreen = 0x256850
-function printPlate(W, H, render, mode = 'stationery') {
-  let key = geometrySeed.seed
-  const map = canvasTex(W, H, (c, w, h) => {
-    c.textAlign = 'center'
-    c.textBaseline = 'middle'
-    c.lineJoin = 'round'
-    c.lineCap = 'round'
-    const rect = (x, y, w, h, color) => {
-      c.fillStyle = color
-      c.fillRect(x, y, w, h)
-    }
-    const line = (points, C, t) => {
-      c.beginPath()
-      c.strokeStyle = C
-      c.lineWidth = t
-      for (let [i, p] of points.entries()) i ? c.lineTo(...p) : c.moveTo(...p)
-      c.stroke()
-    }
-    const circle = (x, y, r, color, t = 0) => {
-      c.beginPath()
-      c.arc(x, y, r, 0, tau)
-      if (t) {
-        c.lineWidth = t
-        c.strokeStyle = color
-        c.stroke()
-      } else {
-        c.fillStyle = color
-        c.fill()
-      }
-    }
-    const text = (b, x, y, size, color, font = 'Swatow Kai', weight = '', space = 0) => {
-      c.font = weight + ' ' + size + 'px "' + font + '","Swatow Kai","Swatow Song",serif'
-      c.fillStyle = color
-      if (space > 0)
-        for (let [k, ch] of [...b].entries()) c.fillText(ch, x + space * (k - (b.length - 1) / 2), y)
-      else c.fillText(b, x, y)
-    }
-    render(c, w, h, rect, line, circle, text)
-  })
-  geometrySeed.seed = key
-  return getMaterial(mode, { map, roughness: 0.739 })
-}
 function homeCard() {
   return printPlate(1600, 1000, (c, W, H, rect, line, circle, text) => {
     const red = '#aa3930',
@@ -903,4 +860,4 @@ export function furnishPostOffice() {
   postHall()
 }
 
-export { fileOnTable, homeCard, mailDate, postLamp, postalPaper, printPlate }
+export { fileOnTable, homeCard, mailDate, postLamp, postalPaper }

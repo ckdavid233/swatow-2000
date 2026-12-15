@@ -1,3 +1,4 @@
+import {printPlate} from '../core/printing.js'
 import { moonPastry, crumbs } from '../food/moon-pastry.js'
 import { fishLantern, newLinen } from '../props/goldfish.js'
 import {
@@ -36,7 +37,7 @@ import { bowl, clothing, lathe, oldEnamel, porcelain, wheelRing } from '../props
 import { agedWall, wood } from '../../materials/arcade.js'
 import { beanpaste, kernel, ricePlate } from '../food/zongzi.js'
 import { veg } from '../food/fruit-cart.js'
-import { fileOnTable, homeCard, mailDate, postalPaper, printPlate } from '../post/counter.js'
+import { fileOnTable, homeCard, mailDate, postalPaper } from '../post/counter.js'
 import { pottedFern, veranda } from '../architecture/verandahs.js'
 import { oldLime } from '../architecture/relief.js'
 import { teaGranite } from '../shops/piaoxiang.js'
