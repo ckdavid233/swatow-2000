@@ -32,7 +32,9 @@ export const STAIR = Object.freeze({
   high: 2.373,
   rise: 2.18,
   mirrorZ: -16.404,
-  mirrorY: 3.751,
+  mirrorY: 3.538,
+  mirrorWidth: 1.286,
+  mirrorHeight: 1.978,
 })
 const c = Math.cos(STORE.yaw),
   s = Math.sin(STORE.yaw)

@@ -1,3 +1,5 @@
+import { moonPastry, crumbs } from '../food/moon-pastry.js'
+import { fishLantern, newLinen } from '../props/goldfish.js'
 import {
   Fwd,
   PI,
@@ -19,7 +21,6 @@ import {
   pick,
   pow,
   range,
-  rod,
   section,
   sin,
   source,
@@ -46,126 +47,13 @@ import { floorMesh, tileOld } from '../architecture/arcades.js'
 
 // A particular upper-floor home for the ending of the film. The private
 // interior is fictional. Its opening and the distant pavilion really face one another.
-const redPaper = getMaterial('lit-tissue'),
-  citronSkin = getMaterial('citrus-peel'),
+const citronSkin = getMaterial('citrus-peel'),
   taroSkin = getMaterial('taro-skin'),
-  cakeCoat = getMaterial('flaky-crust'),
-  steamTea = getMaterial('tea-wash'),
-  newLinen = getMaterial('linen-net')
+  steamTea = getMaterial('tea-wash')
 const homeFrame = frame(23.5, -2.25, -1.750649826587375)
 const tabletop = 5.442
 const teaBoard = getMaterial('old-tea-board')
-function fishLantern(f, x, y, z, s = 1, a = 0) {
-  let g = Fwd(f, x, z, a),
-    save = [phase, section]
-  const hinge = g(0, y + 0.483 * s, 0),
-    warm = 0xed5522,
-    red = 0xbe2418,
-    amber = 0xffb039
-  let stop = mechanize(hinge, g(0, 0, 1).sub(g(0, 0, 0)), 0.069, 7)
-  const pt = (X, H, D) => g(X * s, y + H * s, D * s)
-  // The body is stretched tissue over wire hoops. A green-gold crescent
-  // lights each scale. Both eyes and all six fins carry their own returns.
-  const shell = (t, v, d = 0) => {
-    let A = v * tau,
-      U = (t - 0.5) * PI,
-      rad = cos(U) * (0.995 - 0.128 * sin(U)),
-      C = 1 + 0.006 * sin(t * 135 + 3 * v) + 0.004 * sin(61 * v + 9 * t)
-    return pt(
-      0.236 * sin(U),
-      0.156 * rad * cos(A) * C + d * cos(A) + 0.018 * sin(U),
-      0.127 * rad * sin(A) * C + d * sin(A),
-    )
-  }
-  surface(39, 53, (u, v) => shell(u, v), redPaper, warm)
-  for (let j = 1; j < 12; j++) {
-    let t = j / 12
-    scratchLine(37, (u) => shell(t, u, 0.0018), 0.0021 * s, j === 3 ? 0xffbf42 : 0xd67225, newLinen, 5, true)
-  }
-  for (let k = 0; k < 7; k++)
-    scratchLine(25, (u) => shell(u, k / 7, 0.0018), 0.00153 * s, 0xce4422, newLinen, 4)
-  for (let sg of [-1, 1]) {
-    for (let i = 0; i < 5; i++)
-      for (let j = 0; j < 4; j++) {
-        let v = 0.081 + i * 0.078 + 0.029 * (j % 2)
-        scratchLine(
-          18,
-          (t) => shell(0.404 + j * 0.112 + 0.056 * sin(PI * t), sg * (v + 0.039 * cos(PI * t)), 0.0039),
-          0.0029 * s,
-          (i + j) % 4 ? 0xffcd5a : 0x61a16e,
-          newLinen,
-          5,
-        )
-      }
-    let E = pt(-0.145, 0.033, 0.096 * sg)
-    for (let [D, R, C, M] of [
-      [0.0, 0.056, 0x9e2812, newLinen],
-      [0.009, 0.048, 0xffd862, redPaper],
-      [0.014, 0.027, 0x30221e, roadRail],
-    ]) {
-      ell(E.clone().addScaledVector(g(0, 0, sg).sub(g(0, 0, 0)), D * s), R * s, R * s, 0.017 * s, C, M, g.a)
-    }
-    ell(pt(-0.153, 0.044, 0.125 * sg), 0.008 * s, 0.009 * s, 0.006 * s, 0xffefa9, pearlMix)
-    // Diverging tail, built up in alternating panels.
-    let T = (u, v) =>
-      pt(
-        0.173 + 0.195 * u + 0.024 * sin(v * 9) * u,
-        0.022 + sg * (0.012 + 0.134 * u + 0.125 * (v - 0.5) * (0.63 + u)) + 0.021 * u * sin(PI * u),
-        0.022 * sin(PI * u) * v + 0.014 * sin(v * 17) * u,
-      )
-    surface(17, 21, T, redPaper, sg > 0 ? 0xf57019 : 0xcc3d0c)
-    for (let j = 0; j <= 6; j++) scratchLine(13, (u) => T(u, j / 6), 0.0024 * s, 0xb44413, newLinen, 4)
-    scratchLine(26, (u) => T(1, u), 0.0051 * s, 0xebb744, newLinen, 5)
-    let wing = (u, v) =>
-      pt(
-        -0.063 + 0.128 * u,
-        -0.023 - 0.062 * u + 0.067 * v * u,
-        sg * (0.117 + 0.061 * u + 0.016 * sin(v * 6)),
-      )
-    surface(9, 9, wing, redPaper, 0xf18529)
-    for (let j = 0; j < 3; j++) scratchLine(8, (t) => wing(t, j * 0.5), 0.00248 * s, 0xeaab21, newLinen, 3)
-  }
-  let dorsal = (u, v) =>
-    pt(
-      -0.112 + 0.299 * u,
-      0.121 + 0.038 * sin(PI * u) + 0.068 * sin(PI * u) * v + 0.011 * cos(29 * u) * v,
-      0.009 * sin(17 * u),
-    )
-  surface(26, 12, dorsal, redPaper, 0xee4422)
-  for (let i = 1; i <= 9; i++) scratchLine(5, (u) => dorsal(i * 0.1, u), 0.0027 * s, 0xdf942f, newLinen, 3)
-  for (let k of [-1, 1]) {
-    rod(pt(0.113 * k, 0.132, 0.012), hinge, 0.0021 * s, 0xdbb279, cork, 1, 5)
-    splineTube(
-      [pt(-0.222, -0.009, k * 0.023), pt(-0.238, -0.015, 0), pt(-0.218, -0.043, -0.015 * k)],
-      0.0081 * s,
-      0xff8a28,
-      newLinen,
-      10,
-      5,
-    )
-  }
-  for (let i = 0; i < 2; i++) {
-    let Y = -0.164 - i * 0.027
-    ell(pt(-0.009, Y, 0), 0.018 * s, 0.021 * s, 0.018 * s, i ? amber : red, oldEnamel)
-  }
-  for (let i = 0; i < 26; i++) {
-    let d = i * 2.398,
-      b = 0.014 * sqrt((i + 0.1) / 26)
-    let h = 0.119 + range(0.015, 0.041)
-    scratchLine(
-      8,
-      (t) => pt(-0.009 + b * cos(d) + 0.018 * t * t, -0.199 - h * t, b * sin(d) + 0.004 * sin(4 * t + d)),
-      0.0018 * s,
-      i % 3 ? 0xc62716 : 0xf29e30,
-      curtain,
-      4,
-    )
-  }
-  stop()
-  bar(g, 0, y + 0.481 * s, 0, 0, y + 0.977 * s, 0, 0.003, 0x965e36, cork, 6)
-  source(g(0, y - 0.148 * s, 0.017), 0xff873c, 1.316 * s, 2.076 * s, 'shop')
-  bankID(...save)
-}
+
 function moonFruit(b, x, y, z, R, king = false) {
   const g = Fwd(b, x, z, range(-1, 1)),
     H = king ? R * 2.253 : 1.717 * R,
@@ -175,7 +63,16 @@ function moonFruit(b, x, y, z, R, king = false) {
       v = PI * u,
       T = cos(v),
       k = sin(v),
-      D = R * (k * (1 - s * 0.197 * T + 0.019 * cos(a * 8) + 0.014 * cos(5 * a + T))) + d
+      D =
+        R *
+          k *
+          (1 -
+            s * 0.241 * T +
+            0.011 * cos(a * 8) +
+            0.019 * cos(5 * a + T) +
+            0.0045 * cos(17 * a + 2.36 * T) +
+            0.0031 * sin(32 * a + 11 * v)) +
+        d
     return g(
       D * cos(a),
       y + (0.5 + 0.494 * T) * H + 0.03 * R * k * cos(6 * a) - 0.076 * R * pow(T, 12),
@@ -183,11 +80,11 @@ function moonFruit(b, x, y, z, R, king = false) {
     )
   }
   surface(
-    king ? 48 : 30,
-    king ? 34 : 21,
+    king ? 93 : 34,
+    king ? 61 : 29,
     p,
     citronSkin,
-    king ? 0xb8b44b : pick([0xda721c, 0xe47a21, 0xe7941b]),
+    king ? 0xadad4e : pick([0xda721c, 0xe47a21, 0xe7941b]),
   )
   let h = y + H - 0.069 * R
   bar(g, 0, h - 0.009, 0, -0.004, h + 0.017, 0.005, 0.006, 0x63501f, wood, 6)
@@ -246,61 +143,6 @@ function littleTaro(b, x, y, z, a, size = 1) {
       0xbe915c,
       cork,
       3,
-    )
-  }
-}
-function moonPastry(g, x, y, z, R, a, split = false) {
-  let b = Fwd(g, x, z, a),
-    s = R / 0.061
-  let shell = [
-    [0.002, 0.0001],
-    [0.044, 0.001],
-    [0.055, 0.0033],
-    [0.058, 0.006],
-    [0.061, 0.014],
-    [0.06, 0.023],
-    [0.056, 0.0312],
-    [0.051, 0.034],
-    [0.04, 0.035],
-    [0.008, 0.036],
-    [0.001, 0.035],
-  ]
-  const p = (u, v) => {
-    let a = u * tau,
-      [r, h] = shell[Math.round(v * (shell.length - 1))]
-    r *= 1 + 0.021 * sin(11 * a) + 0.016 * sin(4 * a + 0.671) + 0.017 * cos(a * 27)
-    return b(r * s * cos(a), y + h * s + 0.00074 * sin(9 * a) - 0.00071 * cos(21 * a + 3 * v), r * s * sin(a))
-  }
-  surface(61, 10, p, cakeCoat, 0xdb8840)
-  for (let j = 0; j < 8; j++) {
-    let z = 0.011 + j * 0.0026
-    scratchLine(
-      29,
-      (u) => {
-        let t = u * tau,
-          d = (0.059 + 0.0013 * sin(13 * t + j) + 0.0012 * sin(3 * t + j * 7)) * s
-        return b(d * cos(t), y + s * z + 0.00171 * cos(5 * t + j * 6), d * sin(t))
-      },
-      0.00069 * s,
-      j % 4 ? 0xe3a256 : 0xab5623,
-      cakeCoat,
-      5,
-      true,
-    )
-  }
-  let h = y + 0.035 * s
-  for (let j = 0; j < 21; j++) {
-    let a = j * 2.399,
-      r = 0.041 * sqrt((j + 0.44) / 21)
-    kernel(
-      b(r * s * cos(a), h + 0.00039, r * s * sin(a)),
-      0.00198 * s,
-      0.00066 * s,
-      0.00093 * s,
-      0xf0c88e,
-      beanpaste,
-      b.a + a,
-      0.047,
     )
   }
 }
@@ -633,10 +475,11 @@ function furnishReunion() {
   littleTaro(A, 0.012, plateTop + 0.073, -0.022, -0.611, 1.024)
   littleTaro(A, -0.027, plateTop + 0.086, 0.034, -0.616, 0.959)
   let e = Fwd(b, 0.172, 0.041, 0.227)
-  h = ricePlate(e, 0, Y + 0.001, 0, 0.158)
-  moonPastry(e, -0.054, h, 0.021, 0.063, 0.252)
-  moonPastry(e, 0.047, h, -0.039, 0.055, 0.205)
-  moonPastry(e, 0.023, h + 0.031, 0.047, 0.059, -0.348)
+  h = ricePlate(e, 0, Y + 0.001, 0, 0.159, true)
+  moonPastry(e, -0.058, h, -0.032, 0.055, -0.151)
+  moonPastry(e, 0.058, h, -0.039, 0.057, 0.269)
+  moonPastry(e, -0.012, h, 0.089, 0.061, -0.228, true)
+  crumbs(e, h)
   pagesOfCake(b, -0.313, Y + 0.003, 0.332, 0.119)
   servingTea(b, 0.366, Y + 0.001, -0.336, -0.316)
   // The same message has arrived at the table. Its print and stamp move with the paper.
@@ -676,13 +519,8 @@ function furnishReunion() {
     )
   }
   let k = Fwd(f, 1.456, -0.131, -0.156)
-  fishLantern(k, -0.519, 6.325, -0.209, 1.015, 0.302)
-  fishLantern(f, -0.698, 6.569, -0.303, 0.714, -0.51)
-  for (let n of [
-    [0.941, 6.325, 1.015],
-    [-0.698, 6.569, 0.714],
-  ])
-    bar(f, n[0], n[1] + 0.641 * n[2], -0.302, n[0], 7.657, -0.302, 0.0037, 0xa99155, cork, 6)
+  fishLantern(k, -0.519, 6.325, -0.209, 1.015, 0.302, 7.657)
+  fishLantern(f, -0.698, 6.569, -0.303, 0.714, -0.51, 7.657)
   bulb(f, 0.329, 6.861, -1.71, 1.333, 0xffcb91, 2.81, 4.173, 1.179)
   source(f(-0.329, 6.004, -0.591), 0xffba79, 0.862, 2.668, 'shop', V(0.063, -1, -0.582))
   source(f(0.814, 5.921, -1.915), 0xffdbb7, 0.859, 2.646, 'shop', V(-0.28, -0.75, 0.446))

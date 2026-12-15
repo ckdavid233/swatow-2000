@@ -19,6 +19,8 @@ import { fitUtilities } from './streets/utilities.js'
 import { furnishFlat } from './house/living-room.js'
 import { furnishDepartment } from './department/index.js'
 import { buildEateries } from './eateries/index.js'
+import { swifts } from './streets/swifts.js'
+import { blocksBehindArcades } from './architecture/backstreets.js'
 import { serializeWorld } from './core/serialize.js'
 
 // Preserve the order of deterministic geometry and its seeded variations.
@@ -43,4 +45,6 @@ fitUtilities()
 furnishFlat()
 furnishDepartment()
 buildEateries()
+blocksBehindArcades()
+swifts()
 serializeWorld()

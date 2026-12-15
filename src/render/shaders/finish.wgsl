@@ -178,7 +178,7 @@ fn opticalDisk(s:vec2f,base:vec3f)->vec4f{
  let sharpen=clamp((base-detail)*G.lens.y,vec3f(-.043),vec3f(.061));
  if(!isPlate&&mode!=1102){c+=sharpen*(1.-optic.w);}
  let q=(p-.5)*vec2f(.916,1.088);
- let fall=mix(1.,.624,ss(.06,.55,dot(q,q)));
+ let fall=mix(1.,.624,G.taste.w*ss(.06,.55,dot(q,q)));
  let expVal=select(G.speed.y*fall,1.,isPlate||mode==1104||mode==601);
  var outC=grade(c*expVal);
  if(G.photo.z>.009){

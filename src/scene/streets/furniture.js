@@ -1,3 +1,4 @@
+import { recedingBlock, horizon } from '../architecture/skyline.js'
 import {
   G,
   PI,
@@ -14,8 +15,6 @@ import {
   cos,
   emit,
   exclude,
-  facades,
-  face,
   floor,
   frame,
   getMaterial,
@@ -213,10 +212,9 @@ export function furnishStreets() {
       d = range(91, 102),
       h = range(13.78, 28)
     if (cos(a) < -0.951 || sin(a) > 0.837) continue
-    let f = frame(sin(a) * d, cos(a) * d, a + PI)
-    bx(f, 0, h / 2, -3.02, 13.1, h, 6, pick(pales), grain)
-    face(f, 0, h / 2, 0, 12.9, h, facades[0], pick(tints), 0, 0.52, 0, 1.51)
+    recedingBlock(j, a, d, h, pick(pales), pick(tints))
   }
+  horizon()
   bankID(302, 'ivy')
   for (let i = 0; i < 110; i++) {
     let [f, w] = pick(arcs)

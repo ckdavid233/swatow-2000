@@ -1,3 +1,6 @@
+import { peachPlate } from '../../shared/piaoxiang.js'
+import { bambooPocket, bananaLeaf } from '../food/plating.js'
+import { redKueh } from '../food/peach.js'
 import {
   Fwd,
   PI,
@@ -105,61 +108,6 @@ function springOnions(g, x, y, z, n, R, wash = false) {
       let ring = wheelRing(p, 0, h, 0, 0.0038, 0.0014, col, steamedSkin, 9, 3)
       ring.rotation.x = 0.276 * sin(k)
     } else kernel(p(0, h, 0), 0.0037 + 0.003 * r(), 0.00138, 0.00187, col, steamedSkin, p.a, 0.422 * sin(a))
-  }
-}
-function redKueh(f, x, y, z, a, size = 1, white = false, hero = false) {
-  let g = Fwd(f, x, z, a),
-    clr = white ? 0xf6e0bc : 0xd6786c,
-    lit = white ? 0xefe4c9 : 0xf08d7b
-  // Rounded peach shape with a pressed double rim and spiral impressions.
-  function p(t, R, H = 0) {
-    let u = sin(t) * (0.051 - 0.013 * cos(t)),
-      v = 0.0641 * cos(t) - 0.0078 * pow(max(0, -cos(t)), 9) * cos(4 * t)
-    let Y = 0.004 + 0.029 * sqrt(max(0, 1 - pow(R, 6))) + 0.002 * sin(5 * t) * R
-    return g(u * R * size, y + (Y + H) * size, v * R * size)
-  }
-  surface(hero ? 40 : 23, 10, (u, v) => p(u * tau, v), steamedSkin, clr)
-  for (let r of [0.727, 0.841])
-    scratchLine(31, (u) => p(u * tau, r, 0.00013), 0.00154 * size, lit, steamedSkin, 4, true)
-  for (let j = 0; j < (hero ? 7 : 4); j++) {
-    let t = (j * tau) / (hero ? 7 : 4)
-    scratchLine(
-      23,
-      (u) => p(t + 0.271 * u * cos(1.68 * tau * u), 0.531 + 0.142 * u * sin(1.68 * tau * u), 0.00036),
-      0.00147 * size,
-      lit,
-      steamedSkin,
-      4,
-    )
-  }
-  for (let j of [-1, 1]) {
-    for (let k of [-1, 1])
-      bar(
-        g,
-        k * 0.011 * size,
-        y + 0.034 * size,
-        j * 0.009 * size,
-        k * 0.005 * size,
-        y + 0.034 * size,
-        j * 0.016 * size,
-        0.0017 * size,
-        lit,
-        steamedSkin,
-        4,
-      )
-    bar(
-      g,
-      j * 0.014 * size,
-      y + 0.034 * size,
-      -0.006 * size,
-      j * 0.014 * size,
-      y + 0.034 * size,
-      0.006 * size,
-      0.0018 * size,
-      lit,
-      steamedSkin,
-      4,
-    )
   }
 }
 function dumpling(g, x, y, z, a, type = 0, size = 1) {
@@ -405,18 +353,29 @@ function sauceDish(f, x, y, z, hot = 0) {
     )
   }
 }
-function mixedKueh(f, x, y, z, a) {
-  let g = Fwd(f, x, z, a)
-  let h = ricePlate(g, 0, y, 0, 0.159)
-  redKueh(g, -0.058, h + 0.004, -0.039, 0.19, 1.091, false, true)
-  redKueh(g, 0.048, h + 0.009, -0.053, 0.517, 0.907, true, true)
-  for (let i = 0; i < 3; i++)
-    dumpling(g, (i - 1) * 0.067, h + 0.007, 0.049 + cos(i * 3) * 0.023, 1.24 + 0.317 * i, i % 2, 0.976)
+function mixedKueh(f, x, y, z, a, close = false) {
+  const g = Fwd(f, x, z, a)
+  const h = ricePlate(g, 0, y, 0, 0.159, close)
+  if (close) bananaLeaf(g, h)
+  redKueh(g, -0.0556, h + (close ? 0.00061 : 0.00012), -0.03, 0.217, 0.956, false, true, { close, seed: 82 })
+  redKueh(g, 0.0545, h + 0.00007, -0.039, -0.502, 0.921, false, true, { fried: true, close, seed: 215 })
+  if (close) {
+    redKueh(g, -0.024, h + 0.00007, 0.1018, -0.211, 0.956, false, true, {
+      fried: true,
+      half: true,
+      close,
+      seed: 461,
+    })
+    bambooPocket(g, h)
+  } else {
+    for (let i = 0; i < 3; i++)
+      dumpling(g, (i - 1) * 0.066, h + 0.005, 0.063 + cos(i * 3) * 0.014, 1.24 + 0.28 * i, i % 2, 0.842)
+  }
 }
 function supperDetails(f, x, z, banquet) {
   const y = 0.948
   if (!banquet) {
-    mixedKueh(f, -0.094, y, 0.084, -0.631)
+    mixedKueh(f, peachPlate.x, y, peachPlate.z, peachPlate.yaw, true)
     sauceDish(f, 0.156, y, 0.172, 1)
     sweetSoup(f, 0.204, y, -0.036, 0.092)
     for (let j of [0, 0.014])

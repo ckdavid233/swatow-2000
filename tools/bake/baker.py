@@ -207,6 +207,7 @@ sector = {
             "middle",
             "upper",
             "pavilion-lamps",
+            "swifts",
         ]
     )
 }
@@ -217,7 +218,7 @@ def traceAO(POS, NORM, codes, T, colors):
     from embreex.mesh_construction import TriangleMesh
 
     ids = codes >> 21
-    use = ~np.isin(ids[T[:, 0]], [4, 6, 29, 30, 31, 33])
+    use = ~np.isin(ids[T[:, 0]], [4, 6, 29, 30, 31, 33, 39])
     # Use stratified porous coverage for indirect sky at the tree base.
     leafID = np.nonzero(ids[T[:, 0]] == 4)[0]
     use[leafID[::11]] = True
@@ -349,6 +350,9 @@ def spatial(POS, codes, T):
     leaf = ((codes[T[:, 0]] >> 21) == 4).astype("i4")
     glass = np.isin(codes[T[:, 0]] >> 21, [29, 30, 31, 33]).astype("i4")
     group = cell[:, 0] + cell[:, 1] * 128 + (4 * glass + tiny.astype("i4") + 2 * leaf) * 128 * 128
+    # Animated wings remain visible throughout the complete flight circle.
+    flight = (codes[T[:, 0]] >> 21) == sector["swifts"]
+    group[flight] = 0
     idx = np.argsort(group, kind="stable")
     ordg = group[idx]
     cut = np.r_[0, np.where(np.diff(ordg) != 0)[0] + 1, len(T)]
@@ -359,6 +363,8 @@ def spatial(POS, codes, T):
     for i, j in zip(cut[:-1], cut[1:]):
         low = a[i:j].min(0)
         high = b[i:j].max(0)
+        if ordg[i] == 0:
+            low, high = np.array([-22.0, 12.0, -22.0]), np.array([22.0, 27.0, 22.0])
         kind = ordg[i] // 16384
         chunks.append(
             [

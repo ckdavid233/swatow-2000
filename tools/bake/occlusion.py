@@ -15,7 +15,7 @@ emissions = [
 flags = codes[tri[:, 0]]
 use = (~np.isin(flags >> 21, [4, 6, 29, 30, 31, 33])) & (~np.isin(flags & 1023, emissions))
 moving_ids = [100 + i for i, record in enumerate(meta["mechanisms"]) if 20 <= record[-1] <= 23]
-use &= ~np.isin(flags >> 21, moving_ids)
+use &= ~np.isin(flags >> 21, moving_ids + [39])
 scene = rt.EmbreeScene()
 body = TriangleMesh(scene, pos.copy(), tri[use].astype("i4"))
 log("Source visibility", len(meta["bulbs"]), W)

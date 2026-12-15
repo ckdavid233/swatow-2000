@@ -84,35 +84,38 @@ function silkSauce(g, x, y, z, r, t, c = 0x9e5926, seed = 1) {
   }
   surface(55, 6, (u, v) => p(u * tau, v), liquid, c)
 }
-function ricePlate(g, x, y, z, r = 0.145) {
+function ricePlate(g, x, y, z, r = 0.145, close = false) {
   let R = r
-  lathe(
-    g,
-    x,
-    y,
-    z,
-    [
-      [0.003, 0],
-      [R * 0.411, 0],
-      [R * 0.438, 0.002],
-      [R * 0.449, 0.008],
-      [R * 0.557, 0.01],
-      [R * 0.731, 0.014],
-      [R * 0.89, 0.024],
-      [R * 0.978, 0.033],
-      [R, 0.035],
-      [R * 0.998, 0.037],
-      [R * 0.958, 0.037],
-      [R * 0.842, 0.029],
-      [R * 0.697, 0.022],
-      [R * 0.547, 0.018],
-      [R * 0.428, 0.016],
-      [0, 0.015],
-    ],
-    0xf4eddc,
-    porcelain,
-    68,
-  )
+  const section = [
+    [0.003, 0],
+    [R * 0.411, 0],
+    [R * 0.438, 0.002],
+    [R * 0.449, 0.008],
+    [R * 0.557, 0.01],
+    [R * 0.731, 0.014],
+    [R * 0.89, 0.024],
+    [R * 0.978, 0.033],
+    [R, 0.035],
+    [R * 0.998, 0.037],
+    [R * 0.958, 0.037],
+    [R * 0.842, 0.029],
+    [R * 0.697, 0.022],
+    [R * 0.547, 0.018],
+    [R * 0.428, 0.016],
+    [0, 0.015],
+  ]
+  // Extra rings sample the narrow contact shadows beneath the cut cake.
+  const profile = []
+  let last = null
+  for (const point of section) {
+    if (last && close && point[1] >= 0.015) {
+      const n = Math.ceil(Math.abs(last[0] - point[0]) / 0.0024)
+      for (let i = 1; i < n; i++) profile.push([mix(last[0], point[0], i / n), mix(last[1], point[1], i / n)])
+    }
+    profile.push(point)
+    last = point
+  }
+  lathe(g, x, y, z, profile, close ? 0xd4d3be : 0xf4eddc, porcelain, close ? 153 : 68)
   for (let k of [0, 1])
     wheelRing(
       g,

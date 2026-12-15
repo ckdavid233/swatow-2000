@@ -169,9 +169,6 @@ function respond(dt) {
     keyBank.size || hand.x || hand.z || trail.path.length,
     innerWidth / innerHeight,
   )
-  const mirrorT = t - a.funny
-  if (mirrorT < 3.1)
-    config.funhouse = Math.sin(mirrorT * 6.21) * Math.pow(Math.max(0, 1 - mirrorT / 2.78), 1.147)
   if (t - a.post < 1.37) {
     let d = t - a.post
     config.stamp = smooth((d - 0.091) / 0.275) * (1 - smooth((d - 0.503) / 0.312))

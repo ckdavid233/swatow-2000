@@ -44,6 +44,23 @@ if(kind==112){
     let glint=pow(sat(dot(reflect(-normalU(eye),n),normalU(vec3f(.195,.751,.468)))),35.);
     emit=vec3f(1.,.724,.377)*(.094*edge+.058*edge*ripple+1.12*glint);
     roughness=.149+edge*.164;metal=.047;
+  }else if(kind==158){
+    // Hand-tinted tissue. One warm bulb shines between rather than
+    // through the hoops. Grazing edges retain the carmine dye.
+    let soft=sat(abs(dot(n,normalU(eye))));
+    let ribs=ss(.452,.5,abs(fract(12.*uv.x)-.5));
+    let fold=sin(uv.x*747.32+.73*sin(uv.y*39.127)+sin(uv.x*36.));
+    let thread=tile(uv*vec2f(1.87,2.82),4).g;
+    let grain=tile(uv*vec2f(4.827,7.212),3).g;
+    let thin=.453+.496*thread+.427*grain+.057*fold;
+    let axial=sat(sin(3.14159265*uv.x));
+    let hot=(.098+.982*soft*soft)*(.269+.756*axial);
+    a=i.tint*(.366+.183*thread+.091*grain-.127*ribs);
+    let lightHue=mix(i.tint*vec3f(.792,.533,.478),vec3f(1.,.316,.037),hot*.739);
+    let shade=.904-.298*ribs+.006*sin(4.122*time());
+    emit=lightHue*shade*thin*(.106+1.124*hot)*max(.103,G.climate.z);
+    n=perturb(n,p,uv,vec3f(.038*fold,.028*grain,1.),.952);
+    roughness=.781;
   }else if(kind==106){
     let layer=tile(site*3.516,4);
     let grain=tile(site*8.7,3).g;
@@ -57,12 +74,17 @@ if(kind==112){
     let spot=tile(site*9.048,4).r;
     let bloom=tile(site*3.425,3).g;
     let grove=tile(site*16.476,5);
+    let pore=value2(vec2f(p.x+p.y*.272,p.z-p.y*.531)*547.6);
+    let variation=value2(vec2f(p.x+p.y*.49,p.z-p.y*.49)*32.1);
     let speckle=ss(.281,.568,grove.g+.326*spot);
     let mature=ss(.184,.554,bloom+.533*spot);
     a=i.tint*mix(vec3f(1.17,1.,.737),vec3f(.689,.756,.717),mature);
     a*=vec3f(1.11,.969,.832)*(.982+.251*bloom-.179*speckle);
     n=perturb(n,p,site*10.41,scratches(site*11.212,3),.544);
-    roughness=.374+.255*spot;metal=.018;
+    a*=.882+.154*variation+.126*pore;
+    a=mix(a,a*vec3f(.657,.592,.442),.446*ss(.824,.946,pore));
+    n=perturb(n,p,site,vec3f(pore-.446,variation-.692,1.),.137);
+    roughness=.317+.209*spot+.09*pore;metal=.008;
     emit=a*.074;
   }else if(kind==108){
     let skin=tile(site*7.761,6).rgb;
@@ -75,8 +97,8 @@ if(kind==112){
     let crust=tile(site*5.413,4).r;
     let thin=tile(site*8.867,3).r;
     let shards=tile(site*19.21,5).r;
-    let flaky=ss(.25,.594,crust*.611+.837*shards+.341*thin);
-    a=i.tint*mix(vec3f(1.414,1.632,1.694),vec3f(.667,.459,.291),flaky)*(.834+.769*thin);
+    let flaky=ss(.343,.739,crust*.595+.66*shards+.24*thin);
+    a=i.tint*mix(vec3f(1.167,1.361,1.416),vec3f(.816,.641,.526),flaky)*(.898+.542*thin);
     roughness=.351+.097*flaky;metal=.008;
     n=perturb(n,p,site*11.16,scratches(site*11.16,4),.466);
     emit=.064*a;

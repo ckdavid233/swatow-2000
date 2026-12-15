@@ -1,0 +1,74 @@
+// The two components of the mesh carry the graver's impression and the
+// pressure against the pan. The same high spots brown first on every view.
+if(kind==160||kind==161) {
+ let cooked=kind==161;
+ let relief=sat(uv.x);
+ let pressure=sat(uv.y);
+ let plane=vec2f(p.x+.38*p.y,p.z-.73*p.y);
+ let width=max(length(dpdx(plane)),length(dpdy(plane)));
+ let visible=invs(.00023,.00128,width);
+ let flesh=value2(plane*112.74);
+ let cells=value2(plane*396.7+vec2f(.6,.27)*flesh);
+ let fine=mix(.5,value2(plane*1247.3+vec2f(-.37,.7)*cells),visible);
+ let sand=mix(.5,value2(plane*2513.33),visible);
+ let damp=ss(.307,.749,.522*cells+.271*flesh+.272*fine);
+ let rind=ss(.581,.949,.44*cells+.73*fine);
+ let blur=ss(.129,.786,relief);
+ let mottle=value2(plane*56.11+vec2f(.39,-.17)*flesh);
+ let browning=.146*pressure+.192*blur+.312*mottle+.281*flesh+.197*cells+.142*fine+.082*sand-.047;
+ let touch=ss(.04,.511,pressure);
+ let brown=select(.0,ss(.473,.678,browning)*touch,cooked);
+ let toast=select(.0,ss(.624,.862,browning)*touch,cooked);
+ let warm=vec3f(.797,.274,.052)*(.67+.31*fine+.43*cells);
+ let dark=vec3f(.244,.052,.011)*(.61+.31*fine);
+ let veins=.622*value2(plane*64.1)+.308*cells;
+ let white=ss(.624,.801,i.tint.g);
+ let scar=.067*visible*ss(.73,.881,sand);
+ a=i.tint*(.73+.126*flesh+.127*cells+.098*fine+.112*blur)+vec3f(.057,.037,.029)*veins;
+ a=mix(a,a*vec3f(.845,.709,.777),.62*ss(.482,.787,veins)*(1.-white));
+ a=mix(mix(a,warm,brown),dark,toast);
+ a+=vec3f(.177,.152,.102)*(scar+.097*rind+.168*relief);
+ let view=normalU(eye);
+ let energy=select(.082,.177,cooked);
+ let crumbs=vec3f(fine-.489,rind-.376,1.);
+ n=perturb(n,p,plane,crumbs,energy);
+ let reflected=reflect(-view,n);
+ let sheet=pow(sat(dot(reflected,normalize(vec3f(-.736,.668,.106)))),17.);
+ let stripe=pow(sat(1.-abs(reflected.z+.073+.37*reflected.y)),19.)*ss(.136,.907,-reflected.x);
+ let glint=pow(sat(dot(reflected,normalize(vec3f(-.64,.717,-.213)))),97.);
+ let edge=pow(1.-sat(dot(view,n)),2.34);
+ let oil=pow(sat(dot(reflected,normalize(vec3f(.522,.682,-.512)))),83.);
+ roughness=clamp(.342-.205*damp+.083*brown+.044*fine,.129,.59);
+ metal=.006;
+ emit+=a*(.049+.079*edge+.023*blur);
+ emit+=vec3f(.59,.474,.367)*(.158*sheet+.277*oil+.251*glint+.114*stripe)*(.23+.96*damp);
+ emit+=vec3f(.115,.025,.016)*edge*(1.-white);
+}else if(kind==162){
+ let plane=vec2f(p.x+.35*p.y,p.z-.71*p.y);
+ let ridge=ss(.56,.94,uv.y);
+ let thin=ss(.0,.43,uv.x)*invs(.57,1.,uv.x);
+ let grain=value2(plane*874.6);
+ let tip=value2(plane*172.27);
+ let broad=value2(plane*68.69+vec2f(.34*tip));
+ let core=ss(.33,.697,tip*.271+.456*broad+.244*grain)*thin*(1.-ridge);
+ let through=mix(vec3f(.454,.193,.063),vec3f(.174,.207,.034),ss(.231,.575,broad));
+ a=mix(i.tint*vec3f(.87,.826,.814),through,core*.627)*(.76+.145*tip+.177*grain+.119*ridge);
+ let view=normalU(eye);
+ n=perturb(n,p,plane,vec3f(tip-.42,grain-.5,1.),.111);
+ let frost=pow(1.-sat(dot(view,n)),1.778);
+ emit+=vec3f(.126,.093,.067)*(.45+.59*frost);
+ let oil=pow(sat(dot(reflect(-view,n),normalize(vec3f(-.639,.717,-.213)))),76.);
+ emit+=vec3f(.367,.281,.19)*oil*(1.-.54*ridge);
+ roughness=.207+.151*tip;
+ metal=.008;
+}else if(kind==163){
+ let plane=vec2f(p.x+.439*p.z,p.z-.14*p.x);
+ let mottle=value2(plane*85.26);
+ let fleck=value2(plane*596.74);
+ let lines=sin(uv.y*244.9+.41*mottle);
+ a=i.tint*(.563+.326*mottle+.3*fleck+lines*.105);
+ a=mix(a,vec3f(.216,.159,.053),ss(.573,.781,mottle*.806+.191*fleck)*.583);
+ n=perturb(n,p,plane,vec3f(fleck-.5,lines*.723,1.),.081);
+ roughness=.261+.19*fleck;
+ metal=.011;
+}

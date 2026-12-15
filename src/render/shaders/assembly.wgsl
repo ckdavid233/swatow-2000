@@ -47,6 +47,14 @@ fn assemblyClipped(p:vec3f,id:u32)->bool{
  if(layer>=301 || layer==106){return step<.586;}
  if(step>.833){return false;}
  let arc=length(p.xz);
+ if(G.table.x>.5){
+  // The streets already read as cutaway blocks on the first frame.
+  // A building's true section is unveiled along the axes of the radial plan.
+  let course=.096*sin(p.x*.083+p.z*.109)+.067*ss(24.,81.,arc);
+  let stories=4.32+27.81*ss(-.037+course,.469+course,step);
+  let services=select(0.,.065,layer==105);
+  return p.y>stories-services;
+ }
  let front=.338+ss(13.,66.,arc)*.114+.053*sin(.102*p.x+.041*p.z);
  let delay=select(.0,.036,layer==105);
  let cutoff=-1.87+39.*ss(front+delay,front+delay+.329,step);

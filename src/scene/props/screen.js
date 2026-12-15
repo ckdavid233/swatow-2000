@@ -1,3 +1,4 @@
+import { sideTable } from '../../shared/piaoxiang.js'
 import {
   Fwd,
   PI,
@@ -619,7 +620,7 @@ function piaoxiangHall(f, w, back, depth) {
   diningTable(f, -1.342, -5.026, -0.17, 0.534, true)
   dinerChair(f, -1.661, -4.384, PI - 0.174, 0xc9c5ad)
   dinerChair(f, -0.711, -5.101, -PI * 0.56)
-  diningTable(f, -1.437, -3.066, 0.34, 0.481, false)
+  diningTable(f, sideTable.x, sideTable.z, sideTable.yaw, sideTable.radius, false)
   dinerChair(f, -0.941, -2.608, -PI * 0.66)
   dinerChair(f, -1.669, -3.681, 0.12, 0x5892b7)
   supper(f, 1.23, -3.269, -0.063, 0.834)

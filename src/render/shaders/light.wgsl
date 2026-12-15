@@ -165,6 +165,8 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  let points=abs(length(vec2f(radius*sin(s),oct-4.081))-.21);
  let blue=vec3f(.093,.178,.19);
  if(p.y<.43){
+  // Do not print the occlusion of props before those props have risen.
+  if(G.table.x>.5){tone=mix(tone,cotton,.831*invs(.397,.619,step));}
   let graph=engraved(q,2.5,pixel)*.135+engraved(q,10.,pixel)*.135;
   let guides=1.-.173*engraved(q*vec2f(.94,1.14),.625,pixel)*invs(.056,.152,pixel);
   let dash=ss(.37,.49,fract(oct*1.588));
@@ -200,6 +202,7 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  tone=mix(tone,shade,outline*(.62*fine+.138));
  return tone;
 }
+// SILVERING
 @fragment fn illuminate(i:Coord)->@location(0) vec4f{
  let pix=vec2i(i.pos.xy);let st=i.uv;let z=textureLoad(metric,pix,0);
  let p=uvToPos(st,z);let view=G.eye.xyz-p;let d=length(view);
@@ -295,8 +298,20 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  shine+=env*fres*max(.046,1.-rough*.92)*(.32+.68*ao);
  let ray=-v;
  let density=G.haze.w*(.46+.54*invs(2.,25.,p.y));
- let fog=1.-exp(-(density*d)*(.028+.00882*d));
- var scattering=G.haze.rgb*fog;
+ // Keep the near facade crisp. The distant roofs share the horizon's
+ // humidity; a top-down view does not add a street of horizontal haze.
+ let span=length(G.eye.xz-p.xz)+.257*abs(G.eye.y-p.y);
+ let seaAir=ss(63.,196.,span);
+ let fog=1.-exp(-(density*d)*(.028+.00882*d)-3.522*seaAir*seaAir);
+ var veil=G.haze.rgb;
+ if(span>32.){
+   // At dusk distant masonry converges to the twilight horizon. Using
+   // the daytime haze colour here made the sky cut out in white blocks.
+   let horizon=environment(normalU(vec3f(ray.x,max(.001,ray.y),ray.z)),.271);
+   let tint=mix(veil,veil*vec3f(.542,.677,.853),invs(.064,.293,G.sun.w));
+   veil=mix(veil,mix(tint,horizon,ss(48.,132.,span)),ss(32.,64.,span));
+ }
+ var scattering=veil*fog;
  if(!ricochet&&G.sun.w>.01&&G.refine.w>.0&&G.speed.z>=1.){scattering+=mist(ray,d,hash);}
  let leafScatter=select(vec3f(0.),albedo*vec3f(.24,.29,.087)*G.key.xyz*pow(sat(-dot(v,sun)),3.)*sunny,foliage);
  // Direct illumination through the moving aperture of the bamboo steamer.
@@ -326,32 +341,35 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
    sum+=vec3f(1.,.803,.601)*power*(albedo*(1.-.488*metal)+.028);
  }
  if(rough<.015&&metal>.898&&!ricochet&&G.screen.w<.5){
-  var mirrorUV=st;
   if(p.z>14.&&p.x< -23.){
-   let arc=vec3f(-.268373,0.,-.963315);
-   let m=p-vec3f(-31.797914,3.751,31.481283);
-   let ux=dot(m,arc)/1.307;
-   let ht=m.y/1.0615;
-   let focus=1.-.071*abs(ux);
-   let bend=sin(3.1416*ux)*cos(2.23*ht+G.table.x*1.91);
-   let dance=G.table.x;
-   let q=p+arc*(.281*bend+.181*ux*ht*ht+.06*dance)
-      +vec3f(0.,(-.296*sin(3.588*ht+.27*dance)+.143*sin(4.14*ux+.57*dance))*focus,0.);
-   let warped=posToUV(G.vp*vec4f(q,1.));
-   let fade=sat(min(min(st.x,st.y),min(1.-st.x,1.-st.y))*7.);
-   mirrorUV=mix(st,warped,fade);
+   let uv=landingRay(p,G.eye.xyz);
+   let reflected=textureSampleLevel(dressing,clamped,uv,0.).rgb;
+   let edge=ss(0.,.023,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
+   let viewed=reflected*albedo*vec3f(.964,.981,.996)+.024*ambient+vec3f(.004,.005,.004);
+   sum=mix(.109*ambient,viewed,edge);
+  }else{
+   let reflection=textureSampleLevel(dressing,clamped,st,0.).rgb;
+   sum=reflection*albedo*vec3f(.964,.899,.972)+vec3f(.009,.012,.011)+.018*ambient;
   }
-  let reflection=textureSampleLevel(dressing,clamped,mirrorUV,0.).rgb;
-  sum=reflection*albedo*vec3f(.964,.899,.972)+vec3f(.009,.012,.011)+.018*ambient;
  }
  if(lv==601||debugStep(101,104)){
   sum=vec3f(.821,.802,.753)*(.159+.622*shadowed*nl+.303*max(.0,n.y)+select(.04,.139*ir.y,lv==601))*select(ao,ambientOcclusion,lv==601);
   if(lv<=104&&p.y<.084){sum*=.481;}
  }
  if(G.misc.w>0.){
-  let mask=ss(-.019,.052,G.misc.w-.683*(1.-st.y)-.195*st.x);
+  var mask=ss(-.019,.052,G.misc.w-.683*(1.-st.y)-.195*st.x);
+  if(G.table.x>.5){
+    // A physical wavefront travels from the foundation to the street mouths.
+    // World coordinates prevent a contour from slipping along the roofs.
+    let reveal=G.misc.z-.488-.00346*min(length(p.xz),77.)-.00284*min(p.y,28.);
+    mask=invs(-.025,.04,reveal);
+  }
   let porcelain=vec3f(.678,.701,.695)*(.153+shadowed*nl*.431+.258*max(.0,n.y)+.309*ir.y)*ambientOcclusion;
   sum=mix(sum,traceModel(p,d,st,z,porcelain),mask)+vec3f(.121,.072,.019)*mask*(1.-mask);
+  if(G.table.x>.5){
+    let ink=ss(.09,.47,mask)*(1.-ss(.71,.992,mask));
+    sum+=vec3f(.059,.034,.012)*ink;
+  }
  }
  if(lv==1001){sum=solar;}
  if(lv==1002){sum=ambient;}

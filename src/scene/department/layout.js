@@ -3,6 +3,7 @@ import { whiteTile, roadRail } from '../core/signs.js'
 import { oldLime } from '../architecture/relief.js'
 import { wood } from '../shops/assignments.js'
 import { STORE, STAIR, LIFT, facadeLimit } from '../../shared/department.js'
+import { plasterwork } from './ornament.js'
 import { floral, aggregate, hansom } from '../../materials/department.js'
 
 export const hall = frame(STORE.x, STORE.z, STORE.yaw)
@@ -132,6 +133,7 @@ function post(x, z, level) {
 }
 function beam(x, z, w, a, y) {
   const f = Fwd(hall, x, z, a)
+  plasterwork(f, w, y)
   bx(f, 0, y - 0.127, 0, w, 0.264, 0.254, 0xd4c8ae, oldLime)
   for (let [h, d] of [
     [0.243, 0.317],

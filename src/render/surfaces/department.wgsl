@@ -1,5 +1,17 @@
 // Surface responses for the Nansheng department store.
-if(kind==117){
+if(kind==159){
+ let tc=tile(uv,layer).rgb;
+ let grain=tile(site*1.97,1).g;
+ let wash=tile(site*.653,4).g;
+ let chips=tile(site*3.73,5).g;
+ let edge=abs(fract(uv*2.)-.5);
+ let grout=ss(.484,.499,max(edge.x,edge.y)+.004*(grain-.46));
+ let nick=ss(.74,.92,chips+.33*grain+.07*wash)*(.34+.66*ss(.38,.49,max(edge.x,edge.y)));
+ a=mix(tc*i.tint*(.83+.149*grain+.27*wash),vec3f(.175,.163,.113),max(.82*grout,nick));
+ n=perturb(n,p,site,scratches(site*2.71,2),.071);
+ metal=.019;
+ roughness=.193+.118*grain+.161*wash+.19*nick+.3*grout;
+}else if(kind==117){
  let tc=tile(uv,layer).rgb;
  let chip=tile(site*.624,4).g;
  let grime=tile(site*1.238,5).g;
@@ -14,8 +26,13 @@ if(kind==117){
  n=perturb(n,p,site,vec3f(.18*scratches(site*1.92,2).xy+.027*scratches(site*9.8,1).xy,1.),.221);
  metal=.043;
 }else if(kind==118){
- let aged=ss(.805,.999,2.*max(abs(uv.x-.5),abs(uv.y-.5)));
- a=vec3f(.833,.898,.815)*(.925-.296*aged+.126*tile(site*2.28,5).g);
+ let rim=2.*max(abs(uv.x-.5),abs(uv.y-.5));
+ let oxidation=tile(site*1.736,5).g;
+ let fine=tile(site*6.395,1).g;
+ let flake=ss(.956,1.009,rim+.183*(oxidation-.43)+.087*(fine-.45));
+ let fogged=.37*ss(.898,.999,rim)*(.52+.79*oxidation);
+ let flare=tile(uv*vec2f(.714,1.11),4).g;
+ a=mix(vec3f(.834,.888,.843)*(.926+.142*flare-fogged),vec3f(.095,.077,.049),.848*flake);
  metal=.937;roughness=.008;
 }else if(kind==119){
  let patina=tile(site*2.14,4).g;

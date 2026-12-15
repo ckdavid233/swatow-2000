@@ -1,9 +1,9 @@
-import { Fwd, bankID, bar, bx, cap, cos, ell, face, PI, rod, sin, source, surface } from '../core/geometry.js'
+import { bankID, bar, bx, cap, ell, rod } from '../core/geometry.js'
 import { wood } from '../shops/assignments.js'
 import { oldLime } from '../architecture/relief.js'
-import { whiteTile, textSign, roadRail, lit } from '../core/signs.js'
-import { splineTube } from '../core/lettering.js'
-import { mercury, hansom, aggregate } from '../../materials/department.js'
+import { roadRail } from '../core/signs.js'
+import { landingMirror } from './landing.js'
+import { hansom, aggregate } from '../../materials/department.js'
 import { STORE, STAIR } from '../../shared/department.js'
 import { hall } from './layout.js'
 
@@ -16,7 +16,6 @@ const d = STAIR,
   brass = 0xa68550
 const t = d.tread,
   rise = d.rise / d.steps
-const brown = 0x674332
 function newel(f, x, y, z) {
   for (let [r, a, b] of [
     [0.108, 0, 0.094],
@@ -46,7 +45,6 @@ function flight(right) {
     for (let s of [-1, 1]) {
       let x = cx + s * (w / 2 - 0.044)
       bx(f, x, y + 0.024, z, 0.052, 0.056, t + 0.008, 0x74624f, aggregate)
-      let low = height(k) + 0.163
       for (let j = 0; j < 2; j++) {
         let Z = z + t * (0.246 - 0.482 * j)
         bar(f, x, y + 0.024, Z, x, height(k + 0.248 + j * 0.482) + 0.985, Z, 0.0145, 0x514b41, roadRail, 7)
@@ -84,73 +82,6 @@ function flight(right) {
     }
     newel(f, x, right ? STORE.level2 : STORE.level1, d.foot + 0.012)
     newel(f, x, d.high, d.landing)
-  }
-}
-function plasterCrown(f, z, y, w) {
-  bx(f, 0, y, z, w + 0.121, 0.09, 0.209, 0x7d4f31, wood)
-  bx(f, 0, y + 0.061, z, w + 0.174, 0.044, 0.199, 0xd6b57b, hansom)
-  bx(f, 0, y + 0.103, z, w + 0.261, 0.044, 0.229, 0x4e3023, wood)
-  for (let j = -9; j <= 9; j++) bx(f, (j * w) / 20, y - 0.053, z + 0.022, 0.056, 0.084, 0.107, 0x946443, wood)
-  for (let i of [-1, 1]) {
-    const path = [
-      [0.03, 0.124],
-      [0.241, 0.406],
-      [0.536, 0.329],
-      [0.772, 0.178],
-      [0.963, 0.197],
-      [1.074, 0.317],
-      [1.162, 0.232],
-      [1.092, 0.186],
-    ]
-    splineTube(
-      path.map(([x, h]) => f(i * x, y + h, z)),
-      0.029,
-      brass,
-      hansom,
-      24,
-      7,
-    )
-  }
-}
-function landingMirror() {
-  const g = Fwd(hall, d.x, d.mirrorZ),
-    w = 2.614,
-    h = 2.123,
-    y = d.mirrorY
-  bx(g, 0, 4.173, -0.174, 2 * d.half, 7.855, 0.19, 0xcbbea5, oldLime)
-  bx(g, 0, d.high + 0.241, -0.031, 4.16, 0.489, 0.083, 0x688675, whiteTile)
-  for (let s of [-1, 1]) {
-    bx(g, s * (w * 0.5 + 0.103), y, 0.007, 0.219, h + 0.227, 0.137, 0x563329, wood)
-    bx(g, s * (w * 0.5 + 0.058), y, 0.081, 0.057, h + 0.179, 0.059, brass, hansom)
-    bx(g, s * (w * 0.5 + 0.162), y, 0.084, 0.039, h + 0.149, 0.045, 0x92664a, wood)
-    bx(g, 0, y + s * (h * 0.5 + 0.081), 0.055, w + 0.136, 0.167, 0.139, 0x79462f, wood)
-    bx(g, 0, y + s * (h * 0.5 + 0.023), 0.105, w + 0.062, 0.046, 0.041, brass, hansom)
-    for (let i = 0; i < 8; i++) {
-      let ypos = y + (i / 7 - 0.5) * h
-      ell(g(s * (w * 0.5 + 0.106), ypos, 0.079), 0.013, 0.013, 0.008, 0xb99659, hansom, g.a)
-    }
-  }
-  // The physical surface bulges and recedes. Its reflected ray is displaced by
-  // the curvature of the silver backing in the low-roughness lighting pass.
-  surface(
-    40,
-    48,
-    (u, v) => g(w * (u - 0.5), y + (v - 0.5) * h, 0.013 + 0.039 * cos((u - 0.5) * 2 * PI) * sin(v * PI * 2)),
-    mercury,
-    0xffffff,
-  )
-  plasterCrown(g, 0.059, y + h * 0.5 + 0.134, w + 0.189)
-  bx(g, 0, y - h * 0.5 - 0.108, 0.056, w + 0.442, 0.086, 0.309, brown, wood, true)
-  let plate = textSign('哈 哈 镜', '#316152', '#f0d493', 'STKaiti', 'small')
-  bx(g, 0, y + h * 0.5 + 0.414, 0.069, 1.148, 0.312, 0.153, 0xb09355, hansom, true)
-  face(g, 0, y + h * 0.5 + 0.414, 0.15, 1.083, 0.263, plate)
-  for (let s of [-1, 1]) {
-    let x = s * 1.739
-    bx(g, x, y + 0.302, 0.011, 0.139, 0.38, 0.176, 0x653a26, wood)
-    for (let k = 0; k < 3; k++) bar(g, x, y + 0.239, 0.103, x, y + 0.41, 0.312, 0.023, brass, hansom, 9)
-    ell(g(x, y + 0.529, 0.319), 0.139, 0.215, 0.139, 0xffe8ba, lit, g.a)
-    cap(g, x, y + 0.289, 0.32, x, y + 0.427, 0.32, 0.067, 0.152, brass, hansom, 18)
-    source(g(x, y + 0.506, 0.529), 0xffce92, 1.327, 3.74, 'globe')
   }
 }
 export function buildStairs() {

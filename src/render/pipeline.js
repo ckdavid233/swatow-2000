@@ -1,3 +1,4 @@
+import { boundsForGlass, projectionForGlass } from '../shared/silvering.js'
 import {
   Frustum,
   GPUCache,
@@ -287,7 +288,7 @@ function param(mirrored = false) {
       ...sky,
       dirShift,
       ...haze,
-      S[6],
+      S[6] * (config.mist ?? 1),
       rain,
       wet,
       art,
@@ -327,8 +328,13 @@ function param(mirrored = false) {
   u[134] = config.tv || 0
   u[135] = config.staticBurst || 0
   u.set([config.liftHeight || 0, config.liftBottom || 0, config.liftTop || 0, config.liftLit || 0], 136)
-  u.set([config.funhouse || 0, config.liftCall || 0, config.tray || 0, config.toy || 0], 148)
-  u.set([config.condiment || 0, config.drip || 0, 0, 0], 156)
+  u.set([config.cityPrint || 0, config.liftCall || 0, config.tray || 0, config.toy || 0], 148)
+  if (!mirrored) {
+    const [uHall, vHall] = toHall(eye.x, eye.z)
+    if (vHall > STAIR.mirrorZ && vHall < -4.56 && Math.abs(uHall - STAIR.x) < 7.1)
+      u.set(boundsForGlass(uHall, eye.y, vHall), 140)
+  }
+  u.set([config.condiment || 0, config.drip || 0, config.flightTime || 0, config.vignette ?? 1], 156)
   u.set([config.pickup || 0, config.reach || 0, config.pinch || 0, config.dunk || 0], 152)
   u.set([config.pan || 0, config.cook || 0, config.noodles || 0, config.drain || 0], 144)
   return u
@@ -573,24 +579,6 @@ const [mirrorX, , mirrorZ] = fromHall(STAIR.x, 0, STAIR.mirrorZ)
 const mn = Math.sin(STORE.yaw),
   mz = Math.cos(STORE.yaw),
   mb = -mn * mirrorX - mz * mirrorZ
-const wallPlane = new M4().set(
-  1 - 2 * mn * mn,
-  0,
-  -2 * mn * mz,
-  -2 * mn * mb,
-  0,
-  1,
-  0,
-  0,
-  -2 * mn * mz,
-  0,
-  1 - 2 * mz * mz,
-  -2 * mz * mb,
-  0,
-  0,
-  0,
-  1,
-)
 let shopCamera, shopU, shopBind
 function renderMirrors(cmd, frame) {
   const dx = eye.x + 39.542,
@@ -602,7 +590,8 @@ function renderMirrors(cmd, frame) {
   const [nx, nz, b] = landing ? [mn, mz, mb] : [0, 1, -shopZ]
   const camera = shopCamera,
     u = frame.slice(0)
-  salonVP.multiplyMatrices(vp, landing ? wallPlane : shopPlane)
+  if (landing) salonVP.set(...projectionForGlass(eye, frame.subarray(140, 144)))
+  else salonVP.multiplyMatrices(vp, shopPlane)
   u.set(salonVP.elements, 0)
   u.set(salonVP.clone().invert().elements, 16)
   let offset = 2 * (eye.x * nx + eye.z * nz + b)
@@ -612,7 +601,7 @@ function renderMirrors(cmd, frame) {
   const dot = 2 * (u[108] * nx + u[110] * nz)
   u[108] -= dot * nx
   u[110] -= dot * nz
-  u.set([nx, 0, nz, b], 140)
+  u.set([nx, 0, nz, landing ? b - 0.109 : b], 140)
   u.set([camera.w, camera.h, 1 / camera.w, 1 / camera.h], 68)
   device.queue.writeBuffer(shopU, 0, u)
   const p = cmd.beginRenderPass({
@@ -653,6 +642,14 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   cameraVP(drawState.screenWidth, drawState.screenHeight, [offset[0], -offset[1]])
   let frame = param(false),
     mirror = param(true)
+  // The glass uses a fixed-axis off-centre atlas. Jitter that atlas too,
+  // independently of film aperture and lens shift, so the tassel and the
+  // far banister see distinct subpixels on successive temporal samples.
+  if (frame[142] > 0 && (sampleNo || !drawState.dirty)) {
+    const j = sampleNo || (drawState.stepCount % 16) + 1
+    frame[140] += (2 * halton(j, 5)) / (shopCamera.w * frame[142])
+    frame[141] += (2 * halton(j, 7)) / (shopCamera.h * frame[143])
+  }
   frame[132] = sampleNo
   frame[133] = sampleLimit
   frame[116] = offset[0] - previousOffset[0]

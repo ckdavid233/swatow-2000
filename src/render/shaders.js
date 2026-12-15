@@ -1,3 +1,7 @@
+import birds from './shaders/swifts.wgsl'
+import roofscape from './surfaces/roofscape.wgsl'
+import { glass as silverProfile } from '../shared/silvering.js'
+import silverSource from './shaders/silvering.wgsl'
 import assembly from './shaders/assembly.wgsl'
 import mechanismsTemplate from './shaders/mechanisms.wgsl'
 import { TOY, fromHall } from '../shared/department.js'
@@ -15,6 +19,8 @@ import tabletopTemplate from './surfaces/supper-table.wgsl'
 import snackTemplate from './surfaces/tin-plate.wgsl'
 import cookshopTemplate from './surfaces/cookshop.wgsl'
 import department from './surfaces/department.wgsl'
+import peach from './surfaces/peach.wgsl'
+import cake from './surfaces/moon-pastry.wgsl'
 import worldTemplate from './shaders/world.wgsl'
 import lightTemplate from './shaders/light.wgsl'
 import consomme from './shaders/consomme.wgsl'
@@ -58,17 +64,33 @@ const snack = snackTemplate
   .replace('/* SNACK_ANCHOR */', snackOrigin.map((v) => v.toFixed(8)).join(','))
   .replace('/* SNACK_SIDES */', snackAlong.map((v) => v.toFixed(8)).join(','))
 const broth = atTable('aixi', 0.099, 0.0983 * 0.735 - 0.0146, -0.085, 0, 0, 0).slice(0, 3)
+const silverConstants = ['wave', 'freq', 'phase', 'bow', 'waist', 'landing', 'flight', 'half']
+  .map((k) => 'const silver' + k[0].toUpperCase() + k.slice(1) + '=' + silverProfile[k].toFixed(10) + ';')
+  .join('\n')
+const silvering =
+  silverConstants +
+  '\n' +
+  ['center', 'across', 'front'].reduce(
+    (source, k) =>
+      source.replace(
+        '/* SILVER_' + k.toUpperCase() + ' */',
+        silverProfile[k].map((x) => x.toFixed(9)).join(','),
+      ),
+    silverSource,
+  )
 const light =
-  consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) + '\n' + lightTemplate
+  consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) +
+  '\n' +
+  lightTemplate.replace('// SILVERING', () => silvering)
 const base = layout.replace('// PROBE_LAYOUT', () => siteShader())
 // The deferred pass is one material dispatch. Keep the ordering explicit:
 // a few generic texture predicates are fallbacks for older street meshes.
-const chain = [paving, shopfronts, finishes, fixtures, masonry, lighting, household, kitchens]
+const chain = [paving, shopfronts, finishes, fixtures, masonry, roofscape, lighting, household, kitchens]
   .map((code) => code.trim())
   .join('else ')
 const world = worldTemplate
   .replace('// ASSEMBLY', () => assembly)
-  .replace('// MECHANISMS', () => mechanisms)
+  .replace('// MECHANISMS', () => mechanisms + '\n' + birds)
   .replace('// SURFACE_CHAIN', () => chain)
-  .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop, snack].join('\n'))
+  .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop, snack, peach, cake].join('\n'))
 export const shaders = { base, world, light, finish, drops, glass }

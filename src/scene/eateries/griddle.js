@@ -145,14 +145,38 @@ function flatTop(f, [x, y, z], hero) {
       oil,
       0x6e4b18,
     )
-    let positions = []
-    for (let j = 0; j < 22; j++) {
-      let t = j * 2.3993,
-        d = 0.073 + 0.239 * sqrt((j + 0.13) / 22)
-      let u = sin(t) * d,
-        v = cos(t) * d,
-        diam = range(0.923, 1.177)
-      if (Math.hypot(u - 0.052, v - 0.089) < 0.091) continue
+    // A growing batch, pushed to the sides to make room for the turner.
+    // In millimetres from the griddle centre. The two gaps are served portions.
+    const batch = [
+      null,
+      [94, -63],
+      [-98, 36],
+      null,
+      [-49, -163],
+      [-85, 140],
+      [189, -30],
+      [-172, -44],
+      [101, 202],
+      [86, -208],
+      [-238, 120],
+      [244, 62],
+      [-123, -232],
+      [-98, 238],
+      [202, -169],
+      [-302, 29],
+      [192, 156],
+      [6, -284],
+      [-202, 205],
+      [291, -57],
+      [-201, -169],
+      [3, 304],
+    ]
+    const positions = []
+    for (const [j, centre] of batch.entries()) {
+      const diam = range(0.915, 1.184)
+      if (!centre) continue
+      const [u, v] = centre.map((c) => c * 0.001)
+      const t = j * 2.3993 + 0.39 * sin(j * 1.12)
       cake(q, u, T, v, t, diam, j % 5 !== 3, j % 3 === 0 ? 2 : 1)
       positions.push([u, v, diam])
     }

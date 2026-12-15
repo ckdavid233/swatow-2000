@@ -1,3 +1,4 @@
+import { terraces } from './roofs.js'
 import { agedWall, fittedShop, pier, selectShop, stoneMix } from '../shops/assignments.js'
 import {
   Fwd,
@@ -240,6 +241,7 @@ function shop(f, w, floors, i, k) {
   }
   bankID(104, 'roofline')
   let h = y + H
+  terraces.push({ f, w, y: h })
   if (i % 3 === 0) banister(f, 0, h, 2.893, w, 13, c)
   else {
     bx(f, 0, h + 0.39, 2.869, w, 0.74, 0.298, c, grain)

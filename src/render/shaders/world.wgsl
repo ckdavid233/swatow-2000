@@ -53,6 +53,7 @@ fn sway(v:Vertex)->vec3f {
  var p=v.position;let section=i32(v.ids>>21u);
  let lv=inspect();
  if(section>=100){p=drive(p,section,false);}
+ if(section==39){p=wheeling(p,v.normal.xyz,false);}
  if(G.misc.z>0.){
   p=assemblyPosition(p,section,i32((v.ids>>10u)&2047u));
  }
@@ -72,6 +73,7 @@ fn sway(v:Vertex)->vec3f {
 }
 fn invisible(id:u32)->bool{
  let level=inspect();let a=i32((id>>10u)&2047u);
+ if((id>>21u)==39u&&(G.sun.w<.109||(G.misc.z>0.&&G.misc.z<.824))){return true;}
  if(G.misc.z>0.){
   let sec=i32(id>>21u);
   if(sec==1||sec==19){return G.misc.z<.128;}
@@ -80,7 +82,7 @@ fn invisible(id:u32)->bool{
     return G.misc.z<.276+.102*tier;
   }
   if(sec==2){return G.misc.z<.032;}
-  if(a>101 && !pavilionPart(sec) && G.misc.z<.278){return true;}
+  if(a>101 && !pavilionPart(sec) && G.misc.z<.278 && G.table.x<.5){return true;}
  }
  if(G.screen.w>.5&&((id>>21u)==8u||(id>>21u)==9u)){return true;}
  return level>0&&level<600&&a>level;
@@ -90,6 +92,7 @@ fn invisible(id:u32)->bool{
  var clip=G.vp*vec4f(p,1.);
  if(invisible(v.ids)){clip=vec4f(0.,0.,-1.,1.);}
  var N=v.normal.xyz;
+ if((v.ids>>21u)==39u){N=wheeling(v.position,N,true);}
  if((v.ids>>21u)>=100u){N=drive(N,i32(v.ids>>21u),true);}
  return Vary(clip,p,N,vec2f(v.uv.x,1.-v.uv.y),v.color.rgb*v.color.rgb*1.031,v.ids,v.radiance,vec2f(v.normal.w,v.color.w),v.position);
 }
