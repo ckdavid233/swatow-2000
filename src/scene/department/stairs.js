@@ -1,3 +1,4 @@
+import { asUnit } from '../core/units.js'
 import { bankID, bar, bx, cap, ell, rod } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
 import { oldLime } from '../architecture/relief.js'
@@ -130,5 +131,5 @@ export function buildStairs() {
   bx(hall, d.x + d.half * 0.5, 2.328, d.foot - 0.058, d.half - 0.084, 4.336, 0.137, 0xb6ac96, oldLime)
   flight(false)
   flight(true)
-  landingMirror()
+  asUnit('hall-frame', () => landingMirror())
 }

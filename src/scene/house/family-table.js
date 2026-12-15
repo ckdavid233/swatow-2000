@@ -1,4 +1,5 @@
-import {printPlate} from '../core/printing.js'
+import { asUnit } from '../core/units.js'
+import { printPlate } from '../core/printing.js'
 import { moonPastry, crumbs } from '../food/moon-pastry.js'
 import { fishLantern, newLinen } from '../props/goldfish.js'
 import {
@@ -448,10 +449,18 @@ function furnishReunion() {
     bar(b, -0.818, Y - 0.052, 0.622 * k, 0.818, Y - 0.052, 0.622 * k, 0.0084, 0x552c1b, wood, 7)
     bar(b, 0.818 * k, Y - 0.051, -0.619, 0.818 * k, Y - 0.051, 0.619, 0.0084, 0x482316, wood, 7)
   }
-  tablePlace(b, 0.067, Y + 0.001, 0.394, -0.083, true)
-  tablePlace(b, -0.591, Y + 0.001, -0.021, -1.485)
-  tablePlace(b, 0.563, Y + 0.001, -0.056, 1.384)
-  tablePlace(b, 0.019, Y + 0.001, -0.444, PI + 0.052)
+  asUnit('table-chopsticks-near', () => {
+    tablePlace(b, 0.067, Y + 0.001, 0.394, -0.083, true)
+  })
+  asUnit('table-chopsticks-left', () => {
+    tablePlace(b, -0.591, Y + 0.001, -0.021, -1.485)
+  })
+  asUnit('table-chopsticks-right', () => {
+    tablePlace(b, 0.563, Y + 0.001, -0.056, 1.384)
+  })
+  asUnit('table-chopsticks-far', () => {
+    tablePlace(b, 0.019, Y + 0.001, -0.444, PI + 0.052)
+  })
   for (let [u, v, k] of [
     [-0.302, -0.277, 0.432],
     [-0.187, 0.071, 0.34],
@@ -460,29 +469,39 @@ function furnishReunion() {
     [-0.313, 0.332, 0.192],
   ])
     contact(b(u, Y + 0.001, v), k, k, b.a, 0.519)
-  let h = ricePlate(b, -0.302, Y + 0.001, -0.277, 0.193)
-  moonFruit(b, -0.319, h - 0.003, -0.309, 0.103, true)
-  for (let j = 0; j < 4; j++) {
-    let a = 1.633 + j * 1.257
-    moonFruit(b, -0.316 + 0.141 * sin(a), h + 0.011, -0.301 + 0.139 * cos(a), 0.0386)
-  }
-  let A = Fwd(b, -0.187, 0.071, 0.043)
-  let plateTop = ricePlate(A, 0, Y + 0.001, 0, 0.145)
-  for (let k = 0; k < 6; k++) {
-    let a = (tau * k) / 6,
-      d = 0.081
-    littleTaro(A, sin(a) * d, plateTop + 0.036, cos(a) * d, a + 0.33, k % 2 ? 0.831 : 0.984)
-  }
-  littleTaro(A, 0.012, plateTop + 0.073, -0.022, -0.611, 1.024)
-  littleTaro(A, -0.027, plateTop + 0.086, 0.034, -0.616, 0.959)
-  let e = Fwd(b, 0.172, 0.041, 0.227)
-  h = ricePlate(e, 0, Y + 0.001, 0, 0.159, true)
-  moonPastry(e, -0.058, h, -0.032, 0.055, -0.151)
-  moonPastry(e, 0.058, h, -0.039, 0.057, 0.269)
-  moonPastry(e, -0.012, h, 0.089, 0.061, -0.228, true)
-  crumbs(e, h)
-  pagesOfCake(b, -0.313, Y + 0.003, 0.332, 0.119)
-  servingTea(b, 0.366, Y + 0.001, -0.336, -0.316)
+  asUnit('table-pomelo', () => {
+    let h = ricePlate(b, -0.302, Y + 0.001, -0.277, 0.193)
+    moonFruit(b, -0.319, h - 0.003, -0.309, 0.103, true)
+    for (let j = 0; j < 4; j++) {
+      let a = 1.633 + j * 1.257
+      moonFruit(b, -0.316 + 0.141 * sin(a), h + 0.011, -0.301 + 0.139 * cos(a), 0.0386)
+    }
+  })
+  asUnit('table-taro', () => {
+    let A = Fwd(b, -0.187, 0.071, 0.043)
+    let plateTop = ricePlate(A, 0, Y + 0.001, 0, 0.145)
+    for (let k = 0; k < 6; k++) {
+      let a = (tau * k) / 6,
+        d = 0.081
+      littleTaro(A, sin(a) * d, plateTop + 0.036, cos(a) * d, a + 0.33, k % 2 ? 0.831 : 0.984)
+    }
+    littleTaro(A, 0.012, plateTop + 0.073, -0.022, -0.611, 1.024)
+    littleTaro(A, -0.027, plateTop + 0.086, 0.034, -0.616, 0.959)
+  })
+  asUnit('table-mooncake', () => {
+    let e = Fwd(b, 0.172, 0.041, 0.227)
+    const h = ricePlate(e, 0, Y + 0.001, 0, 0.159, true)
+    moonPastry(e, -0.058, h, -0.032, 0.055, -0.151)
+    moonPastry(e, 0.058, h, -0.039, 0.057, 0.269)
+    moonPastry(e, -0.012, h, 0.089, 0.061, -0.228, true)
+    crumbs(e, h)
+  })
+  asUnit('table-teacake', () => {
+    pagesOfCake(b, -0.313, Y + 0.003, 0.332, 0.119)
+  })
+  asUnit('table-tea', () => {
+    servingTea(b, 0.366, Y + 0.001, -0.336, -0.316)
+  })
   // The same message has arrived at the table. Its print and stamp move with the paper.
   let card = Fwd(b, 0.412, 0.392, 0.101)
   let settle = mechanize(card(0.135, Y + 0.002, 0), card(0, 0, 1).sub(card(0, 0, 0)), 0.0077, 7)
@@ -520,8 +539,8 @@ function furnishReunion() {
     )
   }
   let k = Fwd(f, 1.456, -0.131, -0.156)
-  fishLantern(k, -0.519, 6.325, -0.209, 1.015, 0.302, 7.657)
-  fishLantern(f, -0.698, 6.569, -0.303, 0.714, -0.51, 7.657)
+  asUnit('fish-near', () => fishLantern(k, -0.519, 6.325, -0.209, 1.015, 0.302, 7.657))
+  asUnit('fish-far', () => fishLantern(f, -0.698, 6.569, -0.303, 0.714, -0.51, 7.657))
   bulb(f, 0.329, 6.861, -1.71, 1.333, 0xffcb91, 2.81, 4.173, 1.179)
   source(f(-0.329, 6.004, -0.591), 0xffba79, 0.862, 2.668, 'shop', V(0.063, -1, -0.582))
   source(f(0.814, 5.921, -1.915), 0xffdbb7, 0.859, 2.646, 'shop', V(-0.28, -0.75, 0.446))

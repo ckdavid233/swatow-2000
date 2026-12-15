@@ -28,6 +28,7 @@ const actions = new Set([
   'textures',
   'collision',
   'surface',
+  'staging',
 ])
 if (!actions.has(mode)) throw Error('Unknown action: ' + mode)
 for (const d of ['', 'authored', 'compiled', 'tests']) fs.mkdirSync(path.join(output, d), { recursive: true })
@@ -102,6 +103,9 @@ for (const name of fs.readdirSync(path.join(workspace, 'assets/audio'))) {
 }
 const start = performance.now()
 switch (mode) {
+  case 'staging':
+    tracer('staging')
+    break
   case 'scene':
     generateScene()
     break

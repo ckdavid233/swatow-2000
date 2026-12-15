@@ -1,3 +1,4 @@
+import { asUnit } from '../core/units.js'
 import {
   Fwd,
   PI,
@@ -278,10 +279,24 @@ function homePiaoxiang(f, w) {
     )
   }
   bankID(105, 'kitchen')
-  canteenSign(f, 0, 3.751, 3.073, w - 0.319, 0.899, '飘香小食店', 0x708477, 0xf2c676)
-  tarp(f, w - 0.312, 0.997, 3.336, 2.934, 3.121, 0x2c5853, 0x365c53, 17, 0.157)
+  asUnit('shop-sign', () =>
+    canteenSign(f, 0, 3.751, 3.073, w - 0.319, 0.899, '飘香小食店', 0x708477, 0xf2c676),
+  )
+  asUnit('shop-shade', () => tarp(f, w - 0.312, 0.997, 3.336, 2.934, 3.121, 0x2c5853, 0x365c53, 17, 0.157))
   board(f, 0, 3.047, 3.111, 1.316, 0.19, '国平路　三十九号', '#34271d', '#e4cc82', 'Swatow Kai', 'plain')
-  board(f, 1.724, 1.562, 3.099, 0.938, 0.591, '传统粿品\n堂吃　外带', '#ab633d', '#f8dc98', 'Swatow Hei', 'card')
+  board(
+    f,
+    1.724,
+    1.562,
+    3.099,
+    0.938,
+    0.591,
+    '传统粿品\n堂吃　外带',
+    '#ab633d',
+    '#f8dc98',
+    'Swatow Hei',
+    'card',
+  )
   for (let s of [-1, 1]) {
     bar(f, s * 2.463, 2.944, 4.066, s * 2.463, 2.131, 3.061, 0.015, 0x47433a, metal, 6)
     bar(f, s * 2.246, 3.057, 3.988, s * 2.246, 3.289, 3.194, 0.011, 0x87806c, metal, 5)

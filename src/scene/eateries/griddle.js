@@ -1,3 +1,4 @@
+import { asUnit } from '../core/units.js'
 import {
   Fwd,
   bar,
@@ -177,10 +178,10 @@ function flatTop(f, [x, y, z], hero) {
       if (!centre) continue
       const [u, v] = centre.map((c) => c * 0.001)
       const t = j * 2.3993 + 0.39 * sin(j * 1.12)
-      cake(q, u, T, v, t, diam, j % 5 !== 3, j % 3 === 0 ? 2 : 1)
+      asUnit(`cake-${j}`, () => cake(q, u, T, v, t, diam, j % 5 !== 3, j % 3 === 0 ? 2 : 1))
       positions.push([u, v, diam])
     }
-    turnAt(q, 0.052, T, 0.089)
+    asUnit('spatula', () => turnAt(q, 0.052, T, 0.089))
     // The rim of hot oil spits as the blade breaks contact, and again
     // when the parcel settles. Each bead has its own parabolic flight.
     for (let i = 0; i < 33; i++) {
@@ -261,8 +262,8 @@ function stand(f) {
 }
 export function griddleLine(f) {
   stand(f)
-  flatTop(f, SHANG.pan, true)
-  flatTop(f, SHANG.spare, false)
+  asUnit('pan', () => flatTop(f, SHANG.pan, true))
+  asUnit('pan-spare', () => flatTop(f, SHANG.spare, false))
   const [x, y, z] = SHANG.baskets
   cookingCounter(f, -1.052, y, -0.952, 1.76, 0.981, 0.179)
   basket(f, x, y, z, 0.267)

@@ -24,6 +24,7 @@ const buffers = [],
     materials: [],
     geometries: [],
     items: [],
+    units: {},
     files: [],
     trees,
     bulbs,
@@ -60,7 +61,8 @@ function getTex(t) {
   texLookup.set(t.uuid, k)
   return k
 }
-function piece(g, m, step, matrices, colors) {
+function piece(g, m, step, matrices, colors, labels) {
+  if (labels.some(Boolean)) meta.units[meta.items.length] = labels
   if (matrices.some((u) => !Number.isFinite(u))) throw Error('Invalid transform ' + step + ' ' + m.name)
   if (!meshLookup.has(g.uuid)) {
     let rec = {}
@@ -109,7 +111,14 @@ export function serializeWorld() {
       if (mat.color) v.multiply(mat.color)
       v.toArray(c, 3 * j)
     }
-    piece(g, mat, stage, x, c)
+    piece(
+      g,
+      mat,
+      stage,
+      x,
+      c,
+      a.map((v) => v[2]),
+    )
   }
   scene.updateMatrixWorld(true)
   for (let ob of scene.children)
@@ -121,6 +130,7 @@ export function serializeWorld() {
         ob.userData.stage || [106, 'extra'],
         new Float32Array(ob.matrixWorld.elements),
         new Float32Array(m.color.toArray()),
+        [ob.userData.assembly || ''],
       )
     }
   fs.writeFileSync('authored/geometry.dat', Buffer.concat(buffers))

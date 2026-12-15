@@ -1,3 +1,4 @@
+import { asUnit } from '../core/units.js'
 import { fishLantern } from '../props/goldfish.js'
 import { geometrySeed } from '../core/geometry.js'
 import { Fwd, bar, bx, cap, ell, metal, surface } from '../core/geometry.js'
@@ -169,7 +170,7 @@ export function landingMirror() {
     Z = d.landing + 0.299,
     H = 4.102,
     scale = 1.244
-  fishLantern(hall, X, H, Z, scale, 0.219)
+  asUnit('hall-fish', () => fishLantern(hall, X, H, Z, scale, 0.219))
   const thread = H + 0.974 * scale
   bar(hall, X, thread, Z, X, 8.432, Z, 0.0032, 0x583725, wood, 7)
   cap(hall, X, 8.427, Z, X, 8.477, Z, 0.031, 0.051, 0x8e7052, hansom, 13)

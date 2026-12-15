@@ -1,3 +1,4 @@
+import { asUnit } from '../core/units.js'
 import { peachPlate } from '../../shared/piaoxiang.js'
 import { bambooPocket, bananaLeaf } from '../food/plating.js'
 import { redKueh } from '../food/peach.js'
@@ -355,18 +356,27 @@ function sauceDish(f, x, y, z, hot = 0) {
 }
 function mixedKueh(f, x, y, z, a, close = false) {
   const g = Fwd(f, x, z, a)
-  const h = ricePlate(g, 0, y, 0, 0.159, close)
-  if (close) bananaLeaf(g, h)
-  redKueh(g, -0.0556, h + (close ? 0.00061 : 0.00012), -0.03, 0.217, 0.956, false, true, { close, seed: 82 })
-  redKueh(g, 0.0545, h + 0.00007, -0.039, -0.502, 0.921, false, true, { fried: true, close, seed: 215 })
-  if (close) {
-    redKueh(g, -0.024, h + 0.00007, 0.1018, -0.211, 0.956, false, true, {
-      fried: true,
-      half: true,
+  const h = asUnit(close ? 'plate' : '', () => ricePlate(g, 0, y, 0, 0.159, close))
+  if (close) asUnit('liner', () => bananaLeaf(g, h))
+  asUnit(close ? 'steamed' : '', () =>
+    redKueh(g, -0.0556, h + (close ? 0.00061 : 0.00012), -0.03, 0.217, 0.956, false, true, {
       close,
-      seed: 461,
-    })
-    bambooPocket(g, h)
+      seed: 82,
+    }),
+  )
+  asUnit(close ? 'fried' : '', () =>
+    redKueh(g, 0.0545, h + 0.00007, -0.039, -0.502, 0.921, false, true, { fried: true, close, seed: 215 }),
+  )
+  if (close) {
+    asUnit('slice', () =>
+      redKueh(g, -0.024, h + 0.00007, 0.1018, -0.211, 0.956, false, true, {
+        fried: true,
+        half: true,
+        close,
+        seed: 461,
+      }),
+    )
+    asUnit('pocket', () => bambooPocket(g, h))
   } else {
     for (let i = 0; i < 3; i++)
       dumpling(g, (i - 1) * 0.066, h + 0.005, 0.063 + cos(i * 3) * 0.014, 1.24 + 0.28 * i, i % 2, 0.842)
@@ -376,8 +386,8 @@ function supperDetails(f, x, z, banquet) {
   const y = 0.948
   if (!banquet) {
     mixedKueh(f, peachPlate.x, y, peachPlate.z, peachPlate.yaw, true)
-    sauceDish(f, 0.156, y, 0.172, 1)
-    sweetSoup(f, 0.204, y, -0.036, 0.092)
+    asUnit('chilli', () => sauceDish(f, 0.156, y, 0.172, 1))
+    asUnit('soup', () => sweetSoup(f, 0.204, y, -0.036, 0.092))
     for (let j of [0, 0.014])
       bar(f, -0.226, y + 0.007, 0.269 + j, 0.041, y + 0.007, 0.226 + j, 0.0043, 0x702e1e, wood, 7)
     holder(f, -0.216, y, -0.224, 16)

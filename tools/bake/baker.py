@@ -39,7 +39,7 @@ def unit(P):
     return P / np.maximum(np.linalg.norm(P, axis=1, keepdims=True), 1.0e-9)
 
 
-def mesh():
+def mesh(on_part=None):
     start = 0
     xyz = []
     norm = []
@@ -47,7 +47,7 @@ def mesh():
     uvs = []
     tri = []
     records = []
-    for stage, group, gi, mi, ma, co in meta["items"]:
+    for item, (stage, group, gi, mi, ma, co) in enumerate(meta["items"]):
         if group == "tip":
             stage = 302
         if group in ["wood", "roots"]:
@@ -141,6 +141,8 @@ def mesh():
             pos, N, coords, C, ix = carve(pos, N, coords, C, ix)
         if not len(ix):
             continue
+        if on_part is not None:
+            on_part(item, stage, group, material[0], pos, len(pt), len(mm))
         part = (100 + int(group.split("/")[1])) if group.startswith("rotor/") else sector.get(group, 0)
         codes = np.full(len(pos), mi + (stage << 10) + (part << 21), dtype="u4")
         if material[0] == "leaves":
@@ -413,8 +415,8 @@ def compileGeometry():
     meta["bounds"] = cells
     meta["elements"] = len(iz)
     meta["vertices"] = len(pos)
-    for k in ["geometries", "items"]:
-        del meta[k]
+    for k in ["geometries", "items", "units"]:
+        meta.pop(k, None)
     write_json("world.json", meta)
     log("OK. Draw ranges", len(cells), "with", len(meta["materials"]), "material slots.")
 

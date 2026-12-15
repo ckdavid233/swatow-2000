@@ -1,4 +1,5 @@
 import './typefaces.js'
+import { unitName } from './units.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import fs from 'node:fs'
@@ -15,6 +16,7 @@ const bankID = (a, b) => {
 }
 scene.addEventListener('childadded', (ev) => {
   ev.child.userData.stage = [phase, section]
+  ev.child.userData.assembly = unitName()
 })
 const bulbs = [],
   steam = [],
@@ -106,6 +108,7 @@ function emit(g, mat, c, pos, sz = V(1, 1, 1), rot = 0, cast = true) {
       sz,
     ),
     new T.Color(c),
+    unitName(),
   ])
 }
 function flush() {
@@ -210,7 +213,16 @@ function canvasTex(w, h, draw) {
   tx.anisotropy = 8
   return tx
 }
-function markText(label, p, w, h, rot, col = '#ffe49a', font = '"Swatow Kai","Swatow Song",serif', spacing = 0.05) {
+function markText(
+  label,
+  p,
+  w,
+  h,
+  rot,
+  col = '#ffe49a',
+  font = '"Swatow Kai","Swatow Song",serif',
+  spacing = 0.05,
+) {
   let st = canvasTex(1024, 256, (ctx, W, H) => {
     ctx.font = 'bold ' + Math.min(232, 1170 / label.length) + 'px ' + font
     ctx.fillStyle = col

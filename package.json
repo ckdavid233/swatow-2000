@@ -12,6 +12,7 @@
     "build:preview": "node tools/build.mjs preview",
     "build:scene": "node tools/build.mjs scene",
     "build:light": "node tools/build.mjs bake",
+    "build:staging": "node tools/build.mjs staging",
     "build:client": "node tools/build.mjs client",
     "pack": "node tools/build.mjs pack",
     "dev": "node tools/serve.mjs",

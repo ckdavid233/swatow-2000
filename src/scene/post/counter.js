@@ -1,4 +1,5 @@
-import {printPlate} from '../core/printing.js'
+import { asUnit } from '../core/units.js'
+import { printPlate } from '../core/printing.js'
 import {
   Fwd,
   PI,
@@ -356,11 +357,13 @@ function letterPress(g, x, y, z) {
     H = 0.169,
     Y = y + 0.0124,
     card = Fwd(f, -0.029, 0.015, -0.018)
-  bx(card, 0, Y - 0.00053, 0, w, 0.00119, H, 0xdecea5, postalPaper)
-  fileOnTable(card, 0, Y + 0.00035, 0, w, H, homeCard(), 36, 0.00069)
   let u = 0.075,
     v = -0.0439
-  fileOnTable(card, u, Y + 0.00127, v, 0.054, 0.054, mailDate(), 9, 0)
+  asUnit('post-card', () => {
+    bx(card, 0, Y - 0.00053, 0, w, 0.00119, H, 0xdecea5, postalPaper)
+    fileOnTable(card, 0, Y + 0.00035, 0, w, H, homeCard(), 36, 0.00069)
+    fileOnTable(card, u, Y + 0.00127, v, 0.054, 0.054, mailDate(), 9, 0)
+  })
   const b = Fwd(card, u, v)
   let metalDark = 0x3b3e33,
     M = metal
@@ -573,9 +576,9 @@ function counterBank(f, u, v) {
   exclude(g, W + 0.014, 0.874)
   counterGrille(g, W, u == 0 || abs(u) < 4)
   if (!u) {
-    letterPress(g, 0.018, top, 0.164)
-    postDeskLamp(g, -0.423, top, 0.018, 0.331)
-    packMails(g, 0.604, top, 0.22, 0.046, 19, true)
+    asUnit('post-press', () => letterPress(g, 0.018, top, 0.164))
+    asUnit('post-lamp', () => postDeskLamp(g, -0.423, top, 0.018, 0.331))
+    asUnit('post-mail', () => packMails(g, 0.604, top, 0.22, 0.046, 19, true))
     penHolder(g, 0.884, top, 0.048)
     packMails(g, -0.788, top, 0.237, -0.154, 14, true)
     packMails(g, -0.852, top + 0.03, 0.25, 0.055, 7)
