@@ -21,6 +21,8 @@ SOURCES = json.loads(Path(__file__).with_name("sources.json").read_text(encoding
 
 def required():
     all_text = [chr(i) for i in range(32, 127)]
+    # Retain lettering used in earlier prints, even if their captions leave the edit.
+    all_text.append("不偏同咱拨材比漆谁资｜")
     all_text += ["　·×〇—…　《》「」（）。，、！：？％『』①②③④⑤⑥⑦⑧⑨⑩"]
     for sub in ["src/scene", "src/shared", "tools/film", "tools/type"]:
         for file in sorted((ROOT / sub).rglob("*")):
