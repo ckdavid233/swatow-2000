@@ -436,4 +436,4 @@ function boxNapkins(f, x, y, z, a) {
   )
 }
 
-export { ceramicSpoon, crock, dumpling, panFried, redKueh, supperDetails }
+export { ceramicSpoon, crock, dumpling, mixedKueh, panFried, redKueh, supperDetails }

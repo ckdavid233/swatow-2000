@@ -1,3 +1,5 @@
+import { jointPlans, roomAt } from '../../shared/shop-joints.js'
+import { fitCorner } from '../shops/corners.js'
 import { arcadePlan, WALK_DEPTH } from '../../shared/arcade-plan.js'
 import { terraces } from './roofs.js'
 import { agedWall, pier, stoneMix } from '../../materials/arcade.js'
@@ -116,7 +118,7 @@ function col(f, x, y, z, H, w, c) {
   contact(f(x, y + 0.014, z), w * 3, w * 2.56)
 }
 const arcH = 4.52
-function arcade(f, w, idx, big, extra = 0) {
+function arcade(f, w, idx, big, extra = 0, profile = null) {
   bankID(101, 'walk')
   facings.push([f(0, 0, 3).toArray(), f.a, w, idx, big])
   const H = arcH,
@@ -128,13 +130,11 @@ function arcade(f, w, idx, big, extra = 0) {
   bx(f, 0, 0.062, 1.07, w + 0.026, 0.156, 4.04, 0xcfc5b4, stone)
   floorMesh(f, 0, 1.01, w + 0.034, 4.05, base, tileOld, 0xebebdf, 1.81)
   bankID(105, 'shops')
-  if (!big && display < 0) {
-    let cut = idx === 29 && !big
-    bx(f, 0, (H + 0.05) / 2, cut ? -1.572 : -5.1, w + 0.096, H - 0.05, cut ? 0.39 : 7.48, 0x7f765f, grain)
-  } else if (!big) fittedShop(f, w, display, idx, big)
-  if (!big && !customBay(f)) {
-    if (idx === 29 && !big) exclude(f, w + 0.07, 0.526, 0, -1.294)
-    else exclude(f, w + 0.14, 8, 0, -5.09)
+  if (profile) fitCorner(f, profile, display)
+  else if (!big) {
+    if (display < 0) bx(f, 0, (H + 0.05) / 2, -5.1, w + 0.096, H - 0.05, 7.48, 0x7f765f, grain)
+    else fittedShop(f, w, display, idx, big)
+    if (!customBay(f)) exclude(f, w + 0.14, 8, 0, -5.09)
   }
   bankID(102, 'colonnade')
   bx(f, 0, H - 0.392, 0.9, w + 0.16, 0.847, 4.52, c, grain)
@@ -144,16 +144,25 @@ function arcade(f, w, idx, big, extra = 0) {
     col(f, x, base, 2.55, H - 0.6, big ? 0.575 : 0.454, c)
     let p = f(x, 0, 2.55)
     block(p.x, p.z, 0.555)
+    if (i < 0 ? profile?.left : profile?.right) continue
     bx(f, x, 2.04, -1.03, 0.326, 3.92, 0.789, 0xc5bca9, grain)
+    exclude(f, 0.326, 0.789, x, -1.03)
     bx(f, x, 3.93, 0.72, 0.38, 0.86, 3.94, c, grain)
   }
   bankID(105, 'shopfronts')
-  let k = big ? [3, 1, 1, 3, 3, 1, 1, 3, 1][idx] : idx % 4
-  let pad = 0.006
-  if (!big && display < 0) closedFront(f, w, k, idx, big)
-  if (!big && !customBay(f)) bx(f, 0, 0.17, -1.11, w, 0.147, 0.46, 0x706b60, stone)
-  if (!big && display < 0 && [0, 2, 20, 23, 31, 35, 40, 42, 47, 70, 79, 95, 115, 121, 186, 191].includes(idx))
-    weatheredSteps(f, w, idx, [2, 23, 40, 47, 115, 191].includes(idx) ? 2 : 1)
+  if (!big && !profile) {
+    if (display < 0) closedFront(f, w, idx % 4, idx, big)
+    if (!customBay(f)) bx(f, 0, 0.17, -1.11, w, 0.147, 0.46, 0x706b60, stone)
+  }
+  if (
+    !big &&
+    display < 0 &&
+    [0, 2, 20, 23, 31, 35, 40, 42, 47, 70, 79, 95, 115, 121, 186, 191].includes(idx)
+  ) {
+    const step = profile ? roomAt(profile, -1.11) : { x: 0, width: w }
+    if (step.width > 2.08)
+      weatheredSteps(Fwd(f, step.x, 0), step.width, idx, [2, 23, 40, 47, 115, 191].includes(idx) ? 2 : 1)
+  }
   let style = pick([
     ['#79432c', '#f9d895'],
     ['#d9cfaf', '#812d22'],
@@ -190,7 +199,7 @@ function arcade(f, w, idx, big, extra = 0) {
   }
   contact(f(0, base + 0.006, -0.788), w * 1.42, 2.8)
 }
-function shop(f, w, floors, i, k) {
+function shop(f, w, floors, i, k, profile = null) {
   if (i === 41) {
     homePiaoxiang(f, w)
     return
@@ -199,7 +208,7 @@ function shop(f, w, floors, i, k) {
     H = 3.67 * floors,
     c = pick(pales),
     near = districtDistance(f(0, 0, 0).x, f(0, 0, 0).z) < 53
-  arcade(f, w, i, false)
+  arcade(f, w, i, false, 0, profile)
   bankID(103, 'shophouses')
   let recessed = near && sheltered.has(i)
   if (i === 76) reunionFlat(f, w, y, floors, k, i, c)
@@ -275,7 +284,7 @@ export function buildArcades() {
   }
   for (const bay of arcadePlan) {
     const { x, z, angle, width, floors, id, style } = bay
-    shop(Fwd(frame(x, z, angle), 0, -WALK_DEPTH), width, floors, id, style)
+    shop(Fwd(frame(x, z, angle), 0, -WALK_DEPTH), width, floors, id, style, jointPlans.get(bay.key))
   }
 }
 
