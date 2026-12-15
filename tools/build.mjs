@@ -3,8 +3,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { build } from 'esbuild'
-import { packOffline } from './pack.mjs'
+import { client } from './site/client.mjs'
+import { buildWeb } from './site/web.mjs'
 
 const workspace = fileURLToPath(new URL('../', import.meta.url))
 const output = path.join(workspace, 'build')
@@ -21,6 +21,7 @@ const actions = new Set([
   'scene',
   'bake',
   'client',
+  'web',
   'pack',
   'preview',
   'release',
@@ -69,34 +70,6 @@ function bake(tier) {
   tracer('footprint')
   createTextures()
 }
-async function client(local) {
-  const html = (p) => fs.readFileSync(path.join(workspace, 'src/ui', p), 'utf8')
-  const shell = html('viewport.html')
-    .replace('/*UI-CSS*/', () => html('ui.css'))
-    .replace('<!--UI-MARKUP-->', () => html('controls.html'))
-  const result = await build({
-    absWorkingDir: workspace,
-    entryPoints: ['src/index.js'],
-    write: false,
-    format: 'iife',
-    platform: 'browser',
-    target: 'es2022',
-    bundle: true,
-    loader: { '.wgsl': 'text' },
-    charset: 'utf8',
-    minify: !local,
-    define: { DEV: String(local) },
-    legalComments: 'inline',
-  })
-  const js = result.outputFiles[0].text
-  if (local) {
-    fs.writeFileSync(path.join(output, 'index.html'), shell)
-    fs.writeFileSync(path.join(output, 'client.js'), js)
-    console.log('Development entry: build/index.html')
-  } else {
-    await packOffline(output, shell, js)
-  }
-}
 for (const name of fs.readdirSync(path.join(workspace, 'assets/audio'))) {
   if (name.endsWith('.mp3'))
     fs.copyFileSync(path.join(workspace, 'assets/audio', name), path.join(output, 'compiled', name))
@@ -111,6 +84,9 @@ switch (mode) {
     break
   case 'textures':
     createTextures()
+    break
+  case 'web':
+    await buildWeb()
     break
   case 'client':
     await client(true)
@@ -138,7 +114,11 @@ switch (mode) {
     generateScene()
     bake(mode === 'preview' ? 'draft' : 'deep')
     await client(true)
-    if (mode === 'release') await client(false)
+    tracer('staging')
+    if (mode === 'release') {
+      await buildWeb()
+      await client(false)
+    }
     break
 }
 console.log('Done in ' + ((performance.now() - start) / 1000).toFixed(1) + ' seconds')

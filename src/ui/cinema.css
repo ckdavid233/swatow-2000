@@ -1,0 +1,230 @@
+/* The transport disappears while the street is playing. */
+#showing {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--ivory);
+  font:
+    500 14px/1.5 'Noto Serif SC',
+    'Songti SC',
+    SimSun,
+    serif;
+  background: linear-gradient(transparent 62%, rgb(6 14 15 / 0.13) 75%, rgb(6 13 15 / 0.8));
+  transition: opacity 0.45s;
+}
+#showing[hidden] {
+  display: none;
+}
+#showing.quiet:not(:has(:focus-visible)):not(:hover) {
+  opacity: 0;
+}
+#projection {
+  width: min(88%, 1180px);
+  margin-bottom: max(4.8vh, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+#projection button,
+#backToStreet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+#projection button:disabled {
+  opacity: 0.45;
+}
+#projection button:focus-visible,
+#projection a:focus-visible,
+#cutList:focus-visible,
+#shuttle:focus-visible {
+  outline: 2px solid #e7cc97;
+  outline-offset: 4px;
+}
+#backToStreet {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  gap: 9px;
+  white-space: nowrap;
+}
+#backToStreet:hover,
+#projection button:hover {
+  color: #ffdfa1;
+}
+#projection svg {
+  width: 21px;
+  height: 21px;
+}
+#projection .cue {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 24px);
+  margin-bottom: 4px;
+}
+#projection .reel-name {
+  font-size: clamp(22px, 2.1vw, 36px);
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+#cutList {
+  appearance: none;
+  border: 0;
+  border-left: 1px solid #f6e4bc65;
+  color: #ecd7ac;
+  padding: 0 22px 0 20px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.08em;
+  max-width: 60vw;
+}
+#cutList option {
+  color: #f6ebd4;
+  background: #142123;
+}
+#projection .timeline {
+  position: relative;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+#shuttle {
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f6d791 var(--pos, 0%), #f6ede560 var(--pos, 0%));
+}
+#shuttle::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffe2a8;
+  box-shadow: 0 0 8px #cfa2739c;
+}
+#shuttle::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  background: #ffe2a8;
+}
+#cuts {
+  position: absolute;
+  inset: 0 6px;
+  pointer-events: none;
+}
+#cuts i {
+  display: block;
+  position: absolute;
+  top: calc(50% - 4px);
+  height: 8px;
+  width: 1px;
+  background: #eddebdc4;
+}
+#projection .deck {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.9vw, 18px);
+}
+#projection .screenclock {
+  font:
+    500 13px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+#projection .screenclock span {
+  opacity: 0.57;
+}
+#projection .blank {
+  flex: 1;
+}
+#projection #playCut {
+  width: 42px;
+  height: 42px;
+  box-shadow: inset 0 0 0 1px #eed8a39c;
+  border-radius: 50%;
+  background: #15221c36;
+}
+#projection #playCut:hover {
+  background: #f2dfb824;
+}
+#projection #prevCut svg {
+  transform: rotate(180deg);
+}
+#projection .chooser {
+  position: relative;
+}
+#projection .chooser:after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  top: 26%;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+@media (max-width: 610px) {
+  #projection {
+    width: 90%;
+    margin-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+  #projection .cue {
+    gap: 12px;
+  }
+  #cutList {
+    font-size: 13px;
+    padding-left: 12px;
+    max-width: 58vw;
+  }
+  #projection .screenclock {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  #projection .screenclock span {
+    display: none;
+  }
+  #projection #backToStreet {
+    font-size: 13px;
+    gap: 0;
+    letter-spacing: 0;
+  }
+  #projection .deck {
+    gap: 3px;
+  }
+  #projection #playCut {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-height: 460px) {
+  #projection {
+    margin-bottom: 12px;
+  }
+  .reel-name {
+    font-size: 18px;
+  }
+  #projection .timeline {
+    height: 24px;
+  }
+}

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const streams = ['score', 'street', 'drip', 'kitchen', 'once']
+const streams = ['score', 'street', 'drip', 'kitchen', 'once', 'return']
 export function entries(atlas) {
   const assets = new Set([...atlas.tiles, ...atlas.normal, ...atlas.words, ...atlas.sky])
   return [
@@ -13,6 +13,7 @@ export function entries(atlas) {
     'roofs.gz',
     'walk.json',
     'walk.gz',
+    'scaffold.gz',
     ...Array.from(assets, (k) => 'art/' + k),
     ...streams.map((k) => k + '.mp3'),
   ]
