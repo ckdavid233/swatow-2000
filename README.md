@@ -2,7 +2,7 @@
 
 **Swatow, 2000**　·　A walkable WebGPU street and a two-minute film built from the same scene.
 
-[下载离线版](https://github.com/ckdavid233/swatow-2000/releases/latest)　·　[从源码运行](#从源码运行)　·　[看街区如何搭起来](docs/homecoming.md)　·　[史料与推定](docs/references.md)　·　[架构](docs/engineering.md)
+[下载离线版](https://github.com/ckdavid233/swatow-2000/releases/latest)　·　[从源码运行](#从源码运行)　·　[看街区如何搭起来](docs/homecoming.md)　·　[史料与推定](docs/references.md)　·　[架构](docs/engineering.md)　·　[Linux 多卡拍摄](docs/linux-cameras.md)
 
 ![斜阳照到第二代中山纪念亭和街角的百货大楼](docs/images/pavilion.jpg)
 

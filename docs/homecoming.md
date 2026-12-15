@@ -34,6 +34,8 @@ $edit = "tools/film/shower/manifest.mjs"
 
 ## 逐帧拍摄和合成
 
+多张显卡可使用 [Linux 多机位说明](linux-cameras.md)。单卡取景和成片合成可直接用下列命令。
+
 ```powershell
 & $py tools/film/sound/returning.py --stems
 & $py tools/film/capture.py feature-wide 0:7200 --width 3840 --height 2160 --samples 0 --sequence $edit
