@@ -1,7 +1,7 @@
 import { fishLantern } from '../props/goldfish.js'
 import { geometrySeed } from '../core/geometry.js'
 import { Fwd, bar, bx, cap, ell, metal, surface } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { oldLime } from '../architecture/relief.js'
 import { whiteTile } from '../core/signs.js'
 import { mercury, hansom, aggregate } from '../../materials/department.js'

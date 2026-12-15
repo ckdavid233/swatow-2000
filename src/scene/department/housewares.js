@@ -2,7 +2,7 @@ import { Fwd, bar, bx, cap, cos, ell, face, pick, range, sin, surface, tau } fro
 import { textSign } from '../core/signs.js'
 import { splineTube } from '../core/lettering.js'
 import { lathe, oldEnamel, wheelRing, porcelain } from '../props/utensils.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { bakelite, foil, cardboard, hansom, satin, inset } from '../../materials/department.js'
 import { glassPart, ticket } from './display.js'
 

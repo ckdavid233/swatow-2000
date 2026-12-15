@@ -245,13 +245,6 @@ function exclude(F, w, d, u = 0, v = 0) {
   let q = F(u, 0, v)
   solidAreas.push([q.x, q.z, w / 2, d / 2, F.a, phase])
 }
-function nearSolid(x, z) {
-  if (obstacles.some(([a, b, h]) => (a - x) ** 2 + (b - z) ** 2 < h * h)) return true
-  return solidAreas.some(([p, a, b, u, v]) => {
-    let [qx, qz] = p.local(x, z)
-    return abs(qx - u) < a && abs(qz - v) < b
-  })
-}
 
 const G = 0.135
 const turn = (a, x = 0, z = 0) => frame(x, z, a),

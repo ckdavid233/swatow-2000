@@ -16,7 +16,7 @@ import {
   stone,
   solid,
 } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { oldLime } from '../architecture/relief.js'
 import { textSign, whiteTile, roadRail, sheet, rubberMat } from '../core/signs.js'
 import { splineTube } from '../core/lettering.js'

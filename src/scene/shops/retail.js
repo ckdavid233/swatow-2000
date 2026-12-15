@@ -31,7 +31,7 @@ import {
   up,
   white,
 } from '../core/geometry.js'
-import { wood } from './assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { board, cork, curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
 import { scratchLine } from '../vehicles/microvan.js'
 import { lathe, oldEnamel, wheelRing } from '../props/utensils.js'

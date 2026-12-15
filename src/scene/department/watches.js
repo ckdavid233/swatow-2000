@@ -1,6 +1,6 @@
 import { Fwd, PI, bar, bx, cap, cos, ell, face, mechanize, metal, range, sin, tau } from '../core/geometry.js'
 import { hansom, bakelite, cardboard, satin } from '../../materials/department.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { textSign } from '../core/signs.js'
 import { splineTube, circularStrip } from '../core/lettering.js'
 import { oldEnamel, porcelain } from '../props/utensils.js'

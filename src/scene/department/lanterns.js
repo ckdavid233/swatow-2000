@@ -15,7 +15,7 @@ import {
   up,
 } from '../core/geometry.js'
 import { paper, hansom, bakelite } from '../../materials/department.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { roadRail, curtain } from '../core/signs.js'
 import { splineTube, circularStrip } from '../core/lettering.js'
 import { oldEnamel } from '../props/utensils.js'

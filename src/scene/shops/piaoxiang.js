@@ -33,7 +33,7 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { agedWall, bulbMat, wood } from './assignments.js'
+import { agedWall, bulbMat, wood } from '../../materials/arcade.js'
 import { bicycleChrome, bronzeWords, circularStrip } from '../core/lettering.js'
 import { bentRack } from '../vehicles/bicycles.js'
 import { arcs, floorMesh, tileOld } from '../architecture/arcades.js'

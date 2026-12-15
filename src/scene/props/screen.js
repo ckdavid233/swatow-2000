@@ -27,7 +27,7 @@ import {
   up,
   white,
 } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { circularStrip, pearlMix, splineTube } from '../core/lettering.js'
 import { fans, milkPaint } from './appliances.js'
 import { lathe, oldEnamel, porcelain, saltglaze, supper, wheelRing } from './utensils.js'

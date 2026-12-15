@@ -39,7 +39,7 @@ import {
   tinpot,
   twist,
 } from '../props/utensils.js'
-import { agedWall, bulbMat, wood } from './assignments.js'
+import { agedWall, bulbMat, wood } from '../../materials/arcade.js'
 import { fans } from '../props/appliances.js'
 import { oiledWok, openLeaf, soot } from '../food/zongzi.js'
 import { canteenSign, oldCooktop, oldGalley } from './piaoxiang.js'

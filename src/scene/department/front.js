@@ -1,5 +1,5 @@
 import { Fwd, bar, bx, cos, sin, PI, surface, bankID, source, face, contact, rod } from '../core/geometry.js'
-import { wood, pier } from '../shops/assignments.js'
+import { wood, pier } from '../../materials/arcade.js'
 import { whiteTile, textSign, roadRail } from '../core/signs.js'
 import { oldLime } from '../architecture/relief.js'
 import { aggregate, hansom, prism } from '../../materials/department.js'

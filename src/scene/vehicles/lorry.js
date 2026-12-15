@@ -26,7 +26,7 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { lathe, oldEnamel } from '../props/utensils.js'
 import { cork, curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
 import { fitCabin, surveyVehicle } from './coachwork.js'

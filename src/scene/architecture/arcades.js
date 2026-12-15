@@ -1,6 +1,8 @@
 import { arcadePlan, WALK_DEPTH } from '../../shared/arcade-plan.js'
 import { terraces } from './roofs.js'
-import { agedWall, fittedShop, pier, selectShop, stoneMix } from '../shops/assignments.js'
+import { agedWall, pier, stoneMix } from '../../materials/arcade.js'
+import { selectShop } from '../shops/catalogue.js'
+import { fittedShop } from '../shops/assignments.js'
 import {
   Fwd,
   PI,
@@ -121,7 +123,7 @@ function arcade(f, w, idx, big, extra = 0) {
     base = 0.151 + extra,
     c = pick(pales),
     q = w / 2
-  let display = big ? -1 : selectShop(f, idx, big)
+  let display = big ? -1 : selectShop(f(0, 0, WALK_DEPTH), idx)
   arcs.push([f, w, display])
   bx(f, 0, 0.062, 1.07, w + 0.026, 0.156, 4.04, 0xcfc5b4, stone)
   floorMesh(f, 0, 1.01, w + 0.034, 4.05, base, tileOld, 0xebebdf, 1.81)

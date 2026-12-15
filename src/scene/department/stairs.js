@@ -1,5 +1,5 @@
 import { bankID, bar, bx, cap, ell, rod } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { oldLime } from '../architecture/relief.js'
 import { roadRail } from '../core/signs.js'
 import { landingMirror } from './landing.js'

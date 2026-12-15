@@ -22,7 +22,9 @@ import { roadRail } from './signs.js'
 
 // Relief letters and turned moulding. Glyphs are outlines on actual extrusions;
 // no word is painted over an unrelated facade.
-const strokesTable = JSON.parse(fs.readFileSync('../assets/lettering/foundry.json', 'utf8')),
+const strokesTable = JSON.parse(
+    fs.readFileSync(new URL('../../../assets/lettering/foundry.json', import.meta.url), 'utf8'),
+  ),
   letterForms = new Map()
 const giltMetal = getMaterial('leaf-gold', { roughness: 0.361, metalness: 0.68 }),
   windowDark = getMaterial('transom', { roughness: 0.28 })

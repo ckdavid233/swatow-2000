@@ -1,6 +1,6 @@
 import { Fwd, PI, bankID, bar, bx, face, exclude, source, metal } from '../core/geometry.js'
 import { board, tarp, roadRail, bulb, textSign } from '../core/signs.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { pottedFern } from '../architecture/verandahs.js'
 import { fans } from '../props/appliances.js'
 import { holder, tinpot } from '../props/utensils.js'

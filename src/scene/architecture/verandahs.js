@@ -24,7 +24,7 @@ import {
 } from '../core/geometry.js'
 import { oldLime, oldWindow, shutter, trace } from './relief.js'
 import { curtain, roadRail } from '../core/signs.js'
-import { agedWall, bulbMat } from '../shops/assignments.js'
+import { agedWall, bulbMat } from '../../materials/arcade.js'
 import { banister } from './arcades.js'
 import { cottonPrint, littleOutfit } from '../props/clothes.js'
 

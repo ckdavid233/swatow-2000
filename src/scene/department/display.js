@@ -12,7 +12,7 @@ import {
   surface,
   solid,
 } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { roadRail, textSign } from '../core/signs.js'
 import { hansom, apricot, inset, cardboard } from '../../materials/department.js'
 import { hall } from './layout.js'

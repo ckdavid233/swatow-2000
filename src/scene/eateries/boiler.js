@@ -18,7 +18,7 @@ import {
   surface,
 } from '../core/geometry.js'
 import { lathe, wheelRing, tinpot, holder } from '../props/utensils.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { splineTube } from '../core/lettering.js'
 import {
   brothwear,

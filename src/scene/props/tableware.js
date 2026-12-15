@@ -25,7 +25,7 @@ import {
 import { bowl, holder, oldEnamel, porcelain, sauce, wheelRing } from './utensils.js'
 import { scratchLine } from '../vehicles/microvan.js'
 import { crispEgg, fatGlaze, kernel, liquid, marinade, ricePlate, steamedSkin } from '../food/zongzi.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { pressed } from '../shops/barber.js'
 import { curtain } from '../core/signs.js'
 

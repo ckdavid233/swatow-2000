@@ -1,5 +1,5 @@
 import { bentRack } from '../vehicles/bicycles.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import {
   Fwd,
   PI,

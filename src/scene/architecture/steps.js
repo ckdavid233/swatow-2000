@@ -15,7 +15,7 @@ import {
   surface,
   turn,
 } from '../core/geometry.js'
-import { paintRed } from '../shops/assignments.js'
+import { paintRed } from '../../materials/arcade.js'
 import { lathe } from '../props/utensils.js'
 
 // The raised octagon and its nosings are shared with the collision and walking code.

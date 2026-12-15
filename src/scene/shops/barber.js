@@ -38,7 +38,7 @@ import { enamel, lathe, oldEnamel, porcelain, saltglaze, wheelRing } from '../pr
 import { fans, milkPaint } from '../props/appliances.js'
 import { board, curtain, lit, roadRail, rubberMat, sheet, textSign } from '../core/signs.js'
 import { bentRack } from '../vehicles/bicycles.js'
-import { agedWall, wood } from './assignments.js'
+import { agedWall, wood } from '../../materials/arcade.js'
 import { notice, tube } from './restaurants.js'
 import { floorMesh } from '../architecture/arcades.js'
 

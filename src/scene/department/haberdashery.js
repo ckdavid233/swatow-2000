@@ -17,7 +17,7 @@ import { textSign, cork, curtain, whiteTile } from '../core/signs.js'
 import { splineTube, bicycleChrome } from '../core/lettering.js'
 import { oldEnamel, lathe, wheelRing } from '../props/utensils.js'
 import { cottonPrint, littleOutfit } from '../props/clothes.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { cardboard, hansom, bakelite, mohair } from '../../materials/department.js'
 import { enamelCup } from './housewares.js'
 

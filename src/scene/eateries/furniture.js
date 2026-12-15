@@ -1,6 +1,6 @@
 import { Fwd, PI, bx, bar, contact, ell, surface, sin, range, exclude, block } from '../core/geometry.js'
 import { lathe, wheelRing, holder } from '../props/utensils.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { curtain, roadRail, sheet } from '../core/signs.js'
 import { glazed, brothwear, speckle } from '../../materials/cookshop.js'
 import { splineTube } from '../core/lettering.js'

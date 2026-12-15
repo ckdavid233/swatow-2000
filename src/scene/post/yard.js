@@ -21,7 +21,7 @@ import { bicycleChrome, bikeLacquer, circularStrip, giltMetal, windowDark } from
 import { porcelain, wheelRing } from '../props/utensils.js'
 import { pressed } from '../shops/barber.js'
 import { board, dimLight, roadRail, rubberMat, tarp, textSign } from '../core/signs.js'
-import { agedWall, wood } from '../shops/assignments.js'
+import { agedWall, wood } from '../../materials/arcade.js'
 import { postalPaper } from './counter.js'
 import { treeSpot } from '../streets/furniture.js'
 import { banyan } from '../architecture/canopy.js'

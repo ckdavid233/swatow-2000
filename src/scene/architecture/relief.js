@@ -18,7 +18,7 @@ import {
 } from '../core/geometry.js'
 import { districtDistance } from '../../shared/geography.js'
 import { livingPane, pottedFern, sheltered, silk, stained } from './verandahs.js'
-import { pier } from '../shops/assignments.js'
+import { pier } from '../../materials/arcade.js'
 import { banister } from './arcades.js'
 
 const glazed = getMaterial('glass-pane', {

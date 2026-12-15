@@ -38,7 +38,7 @@ import {
   splineTube,
   windowDark,
 } from '../core/lettering.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { silk } from './verandahs.js'
 import { arcH, arcade, banister } from './arcades.js'
 import { bearings } from '../../shared/geography.js'

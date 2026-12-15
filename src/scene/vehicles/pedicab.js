@@ -30,7 +30,7 @@ import { scratchLine } from './microvan.js'
 import { lathe, oldEnamel } from '../props/utensils.js'
 import { oldPlate } from './drivetrain.js'
 import { pressed, vinylOld } from '../shops/barber.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 
 // Shantou pedal taxi. Original tubular construction from two street views.
 // The pedal axle and rear jackshaft are connected at the tooth pitch circles.

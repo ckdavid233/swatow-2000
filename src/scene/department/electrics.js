@@ -1,5 +1,5 @@
 import { Fwd, PI, bar, bx, cap, cos, ell, face, mechanize, metal, sin } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { textSign, roadRail, rubberMat } from '../core/signs.js'
 import { splineTube, bicycleChrome, circularStrip } from '../core/lettering.js'
 import { milkPaint, fanWheel, steelCage } from '../props/appliances.js'

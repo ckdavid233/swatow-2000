@@ -13,9 +13,7 @@ import {
   emit,
   exclude,
   face,
-  getMaterial,
   grain,
-  hypot,
   metal,
   pic,
   scene,
@@ -26,94 +24,21 @@ import {
   stone,
   white,
 } from '../core/geometry.js'
-import { kitchenSite } from '../../shared/geography.js'
+import { agedWall, wood, bulbMat } from '../../materials/arcade.js'
+import { shopColors, shopNames } from './catalogue.js'
+import { tin } from '../props/tins.js'
 import { salon } from './barber.js'
 import { bespoke } from '../props/stock.js'
 import { groceries } from './grocer.js'
 import { insideShop, specialty } from './interiors.js'
 import { board } from '../core/signs.js'
 
-function stoneMix(k, rough, normal, world = 0) {
-  let m = getMaterial(k, {
-    map: pic(k),
-    roughnessMap: pic(k + '_r', 1, false),
-    normalMap: pic(k + '_n', 1, false),
-    roughness: rough,
-    normalScale: new T.Vector2(normal, normal),
-  })
-  if (world) {
-    m.onBeforeCompile = (s) => {
-      s.vertexShader =
-        'varying vec3 site;\n' +
-        s.vertexShader.replace(
-          '#include <uv_vertex>',
-          `#include <uv_vertex>
-   vec4 vLocal = vec4(position,1.);
-   vec3 nLocal=normal;
-   #ifdef USE_INSTANCING
-    vLocal = instanceMatrix*vLocal;
-    nLocal = mat3(instanceMatrix)*nLocal;
-   #endif
-   site=(modelMatrix*vLocal).xyz;
-   vec3 n=abs(mat3(modelMatrix)*nLocal);
-   vec2 loc= n.y>max(n.x,n.z)?site.xz:(n.x>n.z?site.zy:site.xy);
-   vMapUv=loc/${world.toFixed(3)};vNormalMapUv=vMapUv;vRoughnessMapUv=vMapUv;`,
-        )
-      s.fragmentShader =
-        'varying vec3 site;\n' +
-        s.fragmentShader.replace(
-          '#include <map_fragment>',
-          `#include <map_fragment>
-     float wetline=smoothstep(.11,.14+texture2D(map,vMapUv*1.41).g*.885,site.y);
-     diffuseColor.rgb*=mix(vec3(.46,.42,.34),vec3(1.37,1.33,1.30),wetline);`,
-        )
-    }
-    m.customProgramCacheKey = () => k + world
-  }
-  return m
-}
-const agedWall = stoneMix('peel', 0.923, 0.737, 3.27),
-  pier = stoneMix('crack', 0.85, 0.55, 2.8),
-  paintRed = stoneMix('vermilion', 0.624, 0.29, 2.85),
-  wood = stoneMix('oak', 0.832, 0.42, 1.98)
 const shopImages = Array.from(
   { length: 6 },
   (_, i) => new T.MeshBasicMaterial({ map: pic('stock' + i), color: 0xfff0d6, side: T.DoubleSide }),
 )
-const shopNames = ['益民百货', '海记茶庄', '永安布行', '顺兴鞋店', '小燕子童装', '潮汕小食']
-const shopColors = [
-  ['#87321d', '#ffe3a7'],
-  ['#273d30', '#f8dfad'],
-  ['#224656', '#fff5ce'],
-  ['#80271b', '#ffdfa0'],
-  ['#e7d6b6', '#af2825'],
-  ['#8e291a', '#fff2cd'],
-]
-let showcase = [],
-  bulbMat = getMaterial('tube', { color: 0xffedc2 })
 const steel = 0xb1a68f,
   mint = 0x30604f
-function selectShop(f, i, big) {
-  let p = f(0, 0, 3),
-    x = p.x,
-    z = p.z
-  if (kitchenSite(x, z)) return 5
-  if (i === 24 && !big) return 6
-  if (i > 105 && !big) return -1
-  if (!big && abs(p.z + 21) < 0.04 && abs(p.x + 22.79) < 1) return 0
-  if (big) return i == 1 ? 0 : i == 4 ? 1 : i == 7 ? 2 : -1
-  if (abs(z + 21) < 0.01 && x < -25 && x > -42) return x < -37 ? 5 : x < -31 ? 4 : 3
-  if (abs(x + 10.6) < 0.1 && z > -40) return z > -33 ? -1 : i === 31 ? 1 : i === 36 ? 2 : -1
-  if (abs(x - 3.12) < 0.1 && z > -40) return z > -33 ? 1 : 3
-  if (hypot(x, z) < 32 && i % 2 === 0) return [1, 2, 0, 4, 5, 3][i % 6]
-  return -1
-}
-function tin(f, x, y, z, h, r0, c, brand = false) {
-  cap(f, x, y, z, x, y + h, z, r0, r0, c, solid, 12)
-  for (let t of [0.01, h - 0.015])
-    cap(f, x, y + t, z, x, y + t + 0.014, z, r0 + 0.004, r0 + 0.004, 0xd2ac71, metal, 12)
-  if (brand) bx(f, x, y + h * 0.536, z + r0, 0.089, 0.103, 0.006, 0xe9c587, grain)
-}
 function littleShoe(f, x, y, z, a, col) {
   let g = Fwd(f, x, z, a)
   ell(g(0, y + 0.038, 0), 0.155, 0.031, 0.066, 0xe0d0ae, solid, g.a)
@@ -200,7 +125,6 @@ function fittedShop(f, w, t, id, big) {
     salon(f, w)
     return
   }
-  showcase.push([f, w, t, mid])
   if (!big && (id === 25 || id === 26)) {
     bespoke(f, w, t, id)
     return
@@ -455,16 +379,4 @@ function fittedShop(f, w, t, id, big) {
   exclude(f, w - 0.25, 0.948, 0, -0.867)
 }
 
-export {
-  agedWall,
-  bulbMat,
-  fittedShop,
-  paintRed,
-  pier,
-  selectShop,
-  shopColors,
-  shopNames,
-  stoneMix,
-  tin,
-  wood,
-}
+export { fittedShop, shopLamp }

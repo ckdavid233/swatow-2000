@@ -36,7 +36,7 @@ import {
   up,
 } from '../core/geometry.js'
 import { cedar, co, firedRed, inkjet, limeSoffit, oct, sculptedStone, throat } from './steps.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { bronzeWords } from '../core/lettering.js'
 import { dimLight, lit, roadRail } from '../core/signs.js'
 import { lathe, porcelain } from '../props/utensils.js'

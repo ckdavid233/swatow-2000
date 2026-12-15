@@ -36,7 +36,7 @@ import { flared, office, poAsh, poBrown, poMould, postStone, postWoodWindow } fr
 import { bicycleChrome, oiledSeat, pearlMix } from '../core/lettering.js'
 import { bentRack } from '../vehicles/bicycles.js'
 import { scratchLine } from '../vehicles/microvan.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { greenBrick } from '../shops/piaoxiang.js'
 import { fanCage } from '../shops/restaurants.js'
 import { limeSoffit } from '../architecture/steps.js'

@@ -30,7 +30,7 @@ import {
   tau,
 } from '../core/geometry.js'
 import { claybowl, cork, curtain, sheet } from '../core/signs.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { splineTube } from '../core/lettering.js'
 import { scratchLine } from '../vehicles/microvan.js'
 import { kernel, lidBamboo, liquid, wovenCover } from '../food/zongzi.js'

@@ -37,7 +37,8 @@ import {
   tarp,
   textSign,
 } from '../core/signs.js'
-import { agedWall, tin, wood } from './assignments.js'
+import { agedWall, wood } from '../../materials/arcade.js'
+import { tin } from '../props/tins.js'
 import { cashbox, tube } from './restaurants.js'
 
 function bottled(f, x, y, z, index, k = 1, styled = true) {

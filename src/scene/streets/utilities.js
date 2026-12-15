@@ -15,7 +15,7 @@ import {
   source,
   stone,
 } from '../core/geometry.js'
-import { pier } from '../shops/assignments.js'
+import { pier } from '../../materials/arcade.js'
 import { lit, roadRail, sheet, textSign, whiteTile } from '../core/signs.js'
 import { sag } from './furniture.js'
 import { trace } from '../architecture/relief.js'

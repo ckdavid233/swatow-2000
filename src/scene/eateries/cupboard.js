@@ -15,7 +15,7 @@ import {
 } from '../core/geometry.js'
 import { board, roadRail, textSign, curtain } from '../core/signs.js'
 import { splineTube } from '../core/lettering.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { bowl, tinpot, holder, enamel, sauce, lathe, wheelRing } from '../props/utensils.js'
 import { fans } from '../props/appliances.js'
 import { brothwear, ironPan, glazed, terrazzo, seared } from '../../materials/cookshop.js'

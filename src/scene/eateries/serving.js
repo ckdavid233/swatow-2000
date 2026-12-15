@@ -1,5 +1,5 @@
 import { Fwd, cap, PI, cos, sin, tau, range, pick, mechanize } from '../core/geometry.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { eggThread } from '../../materials/cookshop.js'
 import { splineTube } from '../core/lettering.js'
 

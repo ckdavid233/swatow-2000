@@ -18,7 +18,7 @@ import {
 import { lathe, wheelRing } from '../props/utensils.js'
 import { face } from '../core/geometry.js'
 import { textSign } from '../core/signs.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { splineTube } from '../core/lettering.js'
 import { glazed, brothwear, herb, relish } from '../../materials/cookshop.js'
 

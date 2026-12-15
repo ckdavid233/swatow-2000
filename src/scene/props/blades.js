@@ -1,6 +1,6 @@
 import { Fwd, PI, bar, bx, cap, ell, face, metal, source } from '../core/geometry.js'
 import { roadRail, textSign } from '../core/signs.js'
-import { bulbMat } from '../shops/assignments.js'
+import { bulbMat } from '../../materials/arcade.js'
 
 // Projecting shop boards sit over the fascia and remain legible from both walking directions.
 function streetBlade(f, w, id) {

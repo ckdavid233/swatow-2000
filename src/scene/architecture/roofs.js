@@ -2,7 +2,7 @@ import { Fwd, bar, bx, cap, metal, grain, stone, rod, range, pick, surface } fro
 import { pantile, screed, tin, zinc } from '../../materials/roofscape.js'
 import { oldLime } from './relief.js'
 import { roadRail } from '../core/signs.js'
-import { wood } from '../shops/assignments.js'
+import { wood } from '../../materials/arcade.js'
 
 // Register complete roofs at the same time as the facade. Dressing is done
 // after the last street, with an independent seed, to leave shop stock intact.

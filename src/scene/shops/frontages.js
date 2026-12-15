@@ -24,7 +24,7 @@ import { bicycleChrome, bikeLacquer, splineTube } from '../core/lettering.js'
 import { milkPaint } from '../props/appliances.js'
 import { bentRack } from '../vehicles/bicycles.js'
 import { cushion, hairMetal, pressed, vinylOld } from './barber.js'
-import { wood } from './assignments.js'
+import { wood } from '../../materials/arcade.js'
 import { gymShoe, shoeCarton } from '../props/stock.js'
 import { littleOutfit } from '../props/clothes.js'
 
