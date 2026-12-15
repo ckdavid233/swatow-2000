@@ -70,7 +70,10 @@ def shoot(out, indices, width, samples=0, resume=False, height=None, sequence="t
     try:
         with sync_playwright() as pp:
             b = browser(pp, True)
-            page = start(b, "http://127.0.0.1:%d/index.html?qa=1" % http.server_port, 540, 960)
+            variant = (
+                "&assembly=1" if any(s.get("construction") for s in plan("cuts", sequence=sequence)) else ""
+            )
+            page = start(b, "http://127.0.0.1:%d/index.html?qa=1" % http.server_port + variant, 540, 960)
             origin = time.monotonic()
             chunk = 20
             for i in range(0, total, chunk):
