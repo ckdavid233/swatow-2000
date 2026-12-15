@@ -1,8 +1,6 @@
 import { workingLightViews } from './assembly/task-lights.js'
 import { staging } from './assembly/program.js'
 import {
-  M4,
-  config,
   createGroup,
   device,
   moduleWGSL,
@@ -14,22 +12,6 @@ import {
   shadowSampler,
   uniformBuffer,
 } from './device.js'
-import {
-  baseShader,
-  baseU,
-  drawCells,
-  flipU,
-  fmt,
-  hdr,
-  layoutStreet,
-  lighting,
-  reflectVP,
-  skyShadow,
-  sourceTex,
-  ubo,
-  vp,
-  worldPipe,
-} from './pipeline.js'
 import {
   actuators,
   detail,
@@ -45,6 +27,11 @@ import { shaders } from './shaders.js'
 import { sceneAssets } from '../runtime/state.js'
 import { eye } from '../camera/views.js'
 import { sites } from './probe-sites.js'
+import { config } from '../runtime/options.js'
+import { M4 } from './math-adapter.js'
+import { baseShader, fmt, hdr, layoutStreet, ubo } from './layout.js'
+import { reflectVP, vp } from './projection.js'
+import { drawCells } from './visibility.js'
 
 // Rebuild local six-face reflection probes only on structural/light changes. Each one
 // re-renders the real city. The driving cabin and groceries are seen through a later glass layer.
@@ -95,7 +82,10 @@ function lightSet(
     ...workingLightViews(),
   ])
 }
-async function prepareProbes() {
+let skyShadow, sourceTex, lighting, worldPipe
+async function prepareProbes(passes) {
+  const { baseU, flipU } = passes
+  ;({ skyShadow, sourceTex, lighting, worldPipe } = passes)
   const sh = await moduleWGSL('Local glass', baseShader() + shaders.glass)
   const glBlend = {
     color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },

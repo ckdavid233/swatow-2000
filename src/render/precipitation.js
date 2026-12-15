@@ -1,17 +1,10 @@
-import {
-  UB,
-  config,
-  createGroup,
-  device,
-  lerp,
-  moduleWGSL,
-  rawBuffer,
-  samplerWrap,
-} from '../render/device.js'
-import { baseShader, baseU, hdr, scenery, ubo } from '../render/pipeline.js'
-import { shaders } from '../render/shaders.js'
+import { UB, createGroup, device, moduleWGSL, rawBuffer, samplerWrap } from './device.js'
+import { shaders } from './shaders.js'
 import { drawState, sceneAssets } from '../runtime/state.js'
-import { gridLight, lightTable, rooftops } from '../render/resources.js'
+import { gridLight, lightTable, rooftops } from './resources.js'
+import { lerp } from '../shared/math.js'
+import { config } from '../runtime/options.js'
+import { baseShader, hdr, ubo } from './layout.js'
 
 let showerShader, showerData, showerSet, showerBatches
 async function prepareRain() {
@@ -105,7 +98,7 @@ async function prepareRain() {
   showerBatches = blocks
   showerData = rawBuffer(new Float32Array(data), UB.STORAGE, 'Emitters')
 }
-function rebuildRain() {
+function rebuildRain(baseU, scenery) {
   showerSet = createGroup(showerShader, [
     ubo(baseU),
     scenery.depth.createView(),
@@ -117,7 +110,7 @@ function rebuildRain() {
     ubo(gridLight),
   ])
 }
-function renderRain(cmd, frame) {
+function renderRain(cmd, frame, scenery) {
   const st = config.stage
   if ((st > 0 && st < 303) || (st >= 601 && st <= 808) || (st >= 1001 && st <= 1005)) return
   const p = cmd.beginRenderPass({

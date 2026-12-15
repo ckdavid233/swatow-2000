@@ -2,7 +2,7 @@ import { EATERIES } from '../shared/food-streets.js'
 import { bearings, passage } from '../shared/geography.js'
 import { STORE } from '../shared/department.js'
 import { sceneAssets } from '../runtime/state.js'
-import { TAU } from '../render/device.js'
+import { TAU } from '../shared/math.js'
 
 // Paper plan in the same coordinates as navigation. The mini and large
 // maps share paths and scale, but have different label and ink weights.

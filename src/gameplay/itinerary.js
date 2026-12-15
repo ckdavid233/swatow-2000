@@ -1,6 +1,4 @@
 import { housePoint, passage } from '../shared/geography.js'
-import { fromHall } from '../shared/department.js'
-import { foodPoint } from '../shared/food-streets.js'
 
 // The itinerary contains only measured or composed stops, never intermediate
 // geography. Navigation cuts explicitly when a street segment is missing.

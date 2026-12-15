@@ -1,19 +1,11 @@
-import { config, lerp, readBytes, readJson } from '../render/device.js'
-import {
-  obstaclesAt,
-  groundLevel,
-  keyBank,
-  player,
-  radiusWalk,
-  resetWalker,
-  roundAngle,
-} from './navigation.js'
 import { campusAt } from '../shared/geography.js'
-import { eye, place } from '../camera/views.js'
-import { drawState } from '../runtime/state.js'
 import { storeClearance as insideClearance } from './department.js'
 import { inHall } from '../shared/department.js'
 import { eateryZone } from '../shared/food-streets.js'
+import { lerp } from '../shared/math.js'
+import { readBytes, readJson } from '../runtime/content.js'
+import { config } from '../runtime/options.js'
+import { obstaclesAt, keyBank, player, radiusWalk, roundAngle } from './walker.js'
 
 // Clearance atlas built directly against the finished scene by footprint.py.
 // The floor, knee-height obstructions and overhead obstructions are independent.
@@ -114,28 +106,9 @@ function localFace(x, z) {
 function fixAngle() {
   if (Math.abs(player.yaw) > Math.PI * 7) player.yaw = roundAngle(player.yaw)
 }
-function districtSpawn(p, room = false, safe = true) {
-  player.room = room
-  player.crouch = false
-  player.airborne = false
-  place(p)
-  let save = [p[3], p[4], p[5]]
-  resetWalker(safe)
-  if (!config.stage) {
-    player.y = eye.y = groundLevel(player.x, player.z) + 1.615
-    player.yaw = eye.yaw = Math.atan2(save[0] - eye.x, eye.z - save[2])
-    player.pitch = eye.pitch = Math.atan2(save[1] - eye.y, Math.hypot(eye.x - save[0], eye.z - save[2]))
-    player.fov = eye.fov = room
-      ? 62
-      : Math.max(54, Math.min(eateryZone(eye.x, eye.z) && innerWidth < innerHeight ? 82 : 73, p[6] || 61))
-  }
-  drawState.dirty = drawState.shadowDirty = true
-}
-
 export {
   bodyClearance,
   ceilingCheck,
-  districtSpawn,
   fixAngle,
   groundHeight,
   loadClearance,

@@ -1,15 +1,6 @@
 import { drawState, playClock } from '../runtime/state.js'
+import { note, viewport, loadScreen } from '../ui/dom.js'
 
-import { Matrix4 as M4, Vector3 as Point, Frustum, Box3 } from 'three'
-const $ = (s) => document.querySelector(s),
-  $$ = (s) => Array.from(document.querySelectorAll(s))
-const clip = (x, a = 0, b = 1) => Math.max(a, Math.min(x, b)),
-  lerp = (a, b, r) => a + (b - a) * r,
-  TAU = 2 * Math.PI,
-  rad = Math.PI / 180
-const viewport = $('#scene'),
-  loadScreen = $('#load'),
-  note = $('#detail')
 let device,
   adapter,
   adapterName = '',
@@ -20,22 +11,6 @@ let device,
   shadowSampler
 let abortReason = ''
 
-const config = {
-  quality: 'high',
-  resolution: 1,
-  weather: 3,
-  stage: 0,
-  wind: 1,
-  wet: 1,
-  rain: 1,
-  shade: 1,
-  manualSun: null,
-  lights: 1,
-  bloom: 1,
-  exposure: 1,
-  glow: 1,
-  auto: false,
-}
 const GPUCache = {}
 const inspectError = (e) => {
   let raw = e?.message || e?.reason?.message || String(e)
@@ -50,58 +25,9 @@ const inspectError = (e) => {
 }
 window.addEventListener('error', (e) => inspectError(e.error || e))
 window.addEventListener('unhandledrejection', (e) => inspectError(e.reason))
-function progress(v, msg) {
-  $('#line i').style.width = v + '%'
-  note.textContent = msg
-}
-async function readBytes(name) {
-  if (DEV) {
-    let r = await fetch('compiled/' + name)
-    if (!r.ok) throw Error('缺少文件 ' + name)
-    return new Uint8Array(await r.arrayBuffer())
-  }
-  const node = document.getElementById('bin-' + name)
-  if (!node) throw Error('资源未打包 ' + name)
-  let code = node.textContent
-  let bytes
-  if (Uint8Array.fromBase64) bytes = Uint8Array.fromBase64(code)
-  else {
-    const bin = atob(code)
-    bytes = new Uint8Array(bin.length)
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
-  }
-  if (!name.endsWith('.mp3') && !name.endsWith('/blank.png')) node.remove()
-  return bytes
-}
-async function readJson(name) {
-  return JSON.parse(new TextDecoder().decode(await readBytes(name)))
-}
-async function inflate(name, stride) {
-  let bytes = await readBytes(name),
-    stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
-  let lanes = new Uint8Array(await new Response(stream).arrayBuffer()),
-    n = lanes.length / stride
-  if (stride === 4) {
-    let ids = new Uint32Array(n)
-    let last = 0
-    for (let i = 0; i < n; i++) {
-      let z = lanes[i] + (lanes[i + n] << 8) + (lanes[i + 2 * n] << 16) + (lanes[i + 3 * n] << 24)
-      last += (z >>> 1) ^ -(z & 1)
-      ids[i] = last
-    }
-    return ids
-  }
-  let data = new Uint8Array(lanes.length)
-  for (let f = 0; f < n; f += 4096)
-    for (let k = 0; k < stride; k++) {
-      let end = Math.min(n, f + 4096)
-      for (let i = f; i < end; i++) data[i * stride + k] = lanes[k * n + i]
-    }
-  return data
-}
-const UB = GPUBufferUsage,
-  UT = GPUTextureUsage,
-  renderAttach = UT.RENDER_ATTACHMENT | UT.TEXTURE_BINDING
+const UB = globalThis.GPUBufferUsage,
+  UT = globalThis.GPUTextureUsage,
+  renderAttach = UT?.RENDER_ATTACHMENT | UT?.TEXTURE_BINDING
 function rawBuffer(data, use, label = 'Buffer') {
   let buf = device.createBuffer({
     label,
@@ -189,37 +115,21 @@ async function graphics() {
 }
 
 export {
-  $,
-  $$,
-  Box3,
-  Frustum,
   GPUCache,
-  M4,
-  Point,
-  TAU,
   UB,
   UT,
   abortReason,
   adapterName,
-  clip,
-  config,
   createGroup,
   ctx,
   device,
   flatPipe,
   fullPass,
   graphics,
-  inflate,
   inspectError,
-  lerp,
-  loadScreen,
   moduleWGSL,
   newTexture,
-  progress,
-  rad,
   rawBuffer,
-  readBytes,
-  readJson,
   renderAttach,
   sampleView,
   samplerClamp,
@@ -227,5 +137,4 @@ export {
   shadowSampler,
   swap,
   uniformBuffer,
-  viewport,
 }

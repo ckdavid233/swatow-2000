@@ -1,5 +1,6 @@
-import { M4, Point, device, UT, UB, uniformBuffer } from '../device.js'
+import { device, UT, UB, uniformBuffer } from '../device.js'
 import { workingLight, findTableLights } from '../../shared/table-lights.js'
+import { M4, Point } from '../math-adapter.js'
 
 // The street bake is static. For objects small enough to fit on a plate
 // the two principal lamps get a local perspective depth map, re-rendered

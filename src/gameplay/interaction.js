@@ -1,14 +1,16 @@
 import { listening, softGain, streetSound } from '../sound/mixer.js'
-import { $, clip, config, lerp } from '../render/device.js'
 import { playClock, pointerState } from '../runtime/state.js'
 import { eye } from '../camera/views.js'
 import { clearDining, startMeal, serveMeal, sitting, actions } from './dining.js'
-import { hand, keyBank, trail } from './navigation.js'
+import { sendWalker, haltJourney } from './navigation.js'
 import { useStove, runStoves, resetStoves } from './cooking.js'
 import { turnKey, updateToys } from './counter-toys.js'
 import { tickLift, pressButton, inCar, liftActionLabel, carriage } from './department.js'
-import { player, sendWalker, haltJourney } from './navigation.js'
 import { fromHall, LIFT } from '../shared/department.js'
+import { clip, lerp } from '../shared/math.js'
+import { $ } from '../ui/dom.js'
+import { config } from '../runtime/options.js'
+import { hand, keyBank, trail, player } from './walker.js'
 
 // A single bundled, locally synthesised sounds reel, divided into two-second
 // cues. The same small acoustic events punctuate the film and the walk.

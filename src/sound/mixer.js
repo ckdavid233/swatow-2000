@@ -1,10 +1,13 @@
-import { TAU, clip, config, readBytes } from '../render/device.js'
-import { toast } from '../ui/panel.js'
 import { eye } from '../camera/views.js'
-import { groundLevel, player } from '../gameplay/navigation.js'
-import { getWeather } from '../render/pipeline.js'
 import { clockworkNotes, tuneRadio } from './shop-cues.js'
 import { stoveSound } from './cookshop.js'
+import { TAU, clip } from '../shared/math.js'
+import { readBytes } from '../runtime/content.js'
+import { config } from '../runtime/options.js'
+import { player } from '../gameplay/walker.js'
+import { getWeather } from '../runtime/weather.js'
+import { toast } from '../ui/feedback.js'
+import { groundLevel } from '../gameplay/motion.js'
 
 // The four stems are local. No stream, microphone, or network service is used.
 const listening = {

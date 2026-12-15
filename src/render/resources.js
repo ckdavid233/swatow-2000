@@ -1,18 +1,12 @@
 import {
-  Box3,
   GPUCache,
-  Point,
   UB,
   UT,
   createGroup,
   device,
   flatPipe,
-  inflate,
   moduleWGSL,
-  progress,
   rawBuffer,
-  readBytes,
-  readJson,
   renderAttach,
   samplerClamp,
 } from './device.js'
@@ -21,8 +15,11 @@ import { shaders } from './shaders.js'
 import { sceneAssets } from '../runtime/state.js'
 import { loadClearance } from '../gameplay/collision.js'
 import { nearbyLights } from './light-grid.js'
+import { progress } from '../ui/dom.js'
+import { inflate, readBytes, readJson } from '../runtime/content.js'
+import { Box3, Point } from './math-adapter.js'
 
-let lightDepth, rooftops, terrain, detail, words, skies, lightTable, gridLight, mapSpray
+let lightDepth, rooftops, terrain, detail, words, skies, lightTable, gridLight
 async function loadBank(files, width, height, srgb, name, options = {}) {
   const rows = options.rows || 1
   const layers = Math.ceil(files.length / rows)

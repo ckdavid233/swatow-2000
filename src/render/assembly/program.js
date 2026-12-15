@@ -1,7 +1,8 @@
-import { device, inflate, rawBuffer, UB } from '../device.js'
+import { device, rawBuffer, UB } from '../device.js'
 import { readPlan } from './registry.js'
 import { score } from './rules.js'
 import { meetDistrict } from '../../shared/construction.js'
+import { inflate } from '../../runtime/content.js'
 
 let plan,
   active = 0

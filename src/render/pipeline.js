@@ -1,31 +1,20 @@
-import { boundsForGlass, projectionForGlass } from '../shared/silvering.js'
+import { projectionForGlass } from '../shared/silvering.js'
 import {
-  Frustum,
-  GPUCache,
-  M4,
-  Point,
-  TAU,
   UT,
   abortReason,
-  clip,
-  config,
   createGroup,
   ctx,
   device,
   flatPipe,
   fullPass,
-  lerp,
   moduleWGSL,
   newTexture,
-  rad,
   renderAttach,
   samplerClamp,
   samplerWrap,
   swap,
   uniformBuffer,
-  viewport,
 } from './device.js'
-import { skyEase } from '../ui/panel.js'
 import { eye } from '../camera/views.js'
 import { drawState, playClock, sceneAssets } from '../runtime/state.js'
 import { initTaskLights, castTaskLights } from './assembly/task-lights.js'
@@ -34,22 +23,15 @@ import { staging, changeSetup, hasDrawing } from './assembly/program.js'
 import { shaders } from './shaders.js'
 import { actuators, detail, floorMarks, terrain, words } from './resources.js'
 import { envBank, glassLayer, lightSet, prepareProbes, shootProbes } from './mirrors.js'
-import { prepareRain, rebuildRain, renderRain } from '../ui/settings.js'
 import { STORE, STAIR, toHall, fromHall } from '../shared/department.js'
-import { EATERIES, eateryZone } from '../shared/food-streets.js'
+import { viewport } from '../ui/dom.js'
+import { config } from '../runtime/options.js'
+import { M4 } from './math-adapter.js'
+import { layoutStreet, fmt, hdr, ubo, baseShader } from './layout.js'
+import { vp, prev, reflectVP, sunVP, param, cameraVP } from './projection.js'
+import { timed, drawCells } from './visibility.js'
+import { prepareRain, rebuildRain, renderRain } from './precipitation.js'
 
-const fmt = ['rgba8unorm-srgb', 'rgba8unorm', 'rgba8unorm', 'rgba8unorm'],
-  hdr = 'rgba16float'
-const layoutStreet = [
-  {
-    arrayStride: 32,
-    attributes: ['float32x3', 'snorm8x4', 'float16x2', 'unorm8x4', 'uint32', 'unorm8x4'].map((format, i) => ({
-      format,
-      shaderLocation: i,
-      offset: [0, 12, 16, 20, 24, 28][i],
-    })),
-  },
-]
 let worldPipe,
   sunPipe,
   lighting,
@@ -65,284 +47,16 @@ let worldPipe,
   shadowMat,
   viewMat,
   turnMat,
-  rawAO,
   bloomStage,
   weights,
-  writeStage,
   halfway,
   defocus,
   backBuffer,
   quarter
 let zShadow = 4096,
-  prev = new M4(),
   faceCache = [],
   gridBinds = [],
-  sourceTex = null,
-  recordS = []
-const frustum = new Frustum()
-let timed = { steps: 0, faces: 0, calls: 0, shadows: 0 }
-const sunVP = new M4(),
-  P = new M4(),
-  rot = new M4(),
-  vp = new M4(),
-  invVP = new M4(),
-  plane = new M4().makeScale(1, -1, 1),
-  reflectVP = new M4()
-const ubo = (b) => ({ buffer: b })
-const sunStates = [
-  // pitch / azimuth / sun / key / sky / haze / light density / artificial / wet / rain / layer / exposure / sky exposure
-  [
-    28,
-    138,
-    2.13,
-    [1, 0.701, 0.437],
-    [0.264, 0.333, 0.431],
-    [0.546, 0.541, 0.506],
-    0.00552,
-    0.291,
-    0.874,
-    0,
-    0.21,
-    1.064,
-    0.872,
-  ],
-  [
-    50,
-    53,
-    1.2,
-    [1, 0.906, 0.757],
-    [0.437, 0.49, 0.586],
-    [0.567, 0.629, 0.67],
-    0.0065,
-    0.119,
-    0.21,
-    0,
-    0.56,
-    1.08,
-    0.935,
-  ],
-  [
-    23,
-    238,
-    0.235,
-    [0.868, 0.791, 0.72],
-    [0.173, 0.214, 0.291],
-    [0.369, 0.403, 0.492],
-    0.01214,
-    1.112,
-    1,
-    0.9,
-    0.86,
-    1.233,
-    0.627,
-  ],
-  [
-    8,
-    267,
-    0.052,
-    [1, 0.558, 0.346],
-    [0.063, 0.103, 0.191],
-    [0.253, 0.304, 0.432],
-    0.0114,
-    1.414,
-    0.994,
-    0.62,
-    0.684,
-    1.36,
-    0.486,
-  ],
-  [
-    0,
-    321,
-    0.0,
-    [0.889, 0.669, 0.397],
-    [0.026, 0.046, 0.097],
-    [0.048, 0.082, 0.151],
-    0.0119,
-    1.486,
-    1,
-    0.91,
-    0.805,
-    1.33,
-    0.041,
-  ],
-]
-function getWeather() {
-  if (skyEase) return skyEase.frame
-  const normal = sunStates[config.weather]
-  if (!(config.changeSky > 0)) return normal
-  const next = sunStates[config.arrivalSky ?? 2],
-    w = clip(config.changeSky)
-  return normal.map((p, i) =>
-    Array.isArray(p) ? p.map((c, j) => lerp(c, next[i][j], w)) : lerp(p, next[i], w),
-  )
-}
-function cameraVP(w, h, jitter) {
-  const c = eye,
-    sl = Math.sin(c.yaw),
-    cl = Math.cos(c.yaw),
-    cp = Math.cos(c.pitch),
-    sp = Math.sin(c.pitch)
-  const vx = sl * cp,
-    vy = sp,
-    vz = -cl * cp
-  const m = Math.min(1, w / h / 1.15)
-  let sy = (1 / Math.tan(c.fov * rad * 0.5)) * (0.84 + 0.16 * m),
-    sx = (sy * h) / w
-  // WebGPU right handed projection, [0,1] device depth.
-  let near = 0.063,
-    far = 230
-  let z = far / (near - far)
-  P.set(sx, 0, (-jitter[0] * 2) / w, 0, 0, sy, (-jitter[1] * 2) / h, 0, 0, 0, z, z * near, 0, 0, -1, 0)
-  let a = new Point(c.x, c.y, c.z),
-    go = new Point(vx, vy, vz).add(a)
-  rot
-    .lookAt(a, go, new Point(0, 1, 0))
-    .setPosition(a)
-    .invert()
-  vp.multiplyMatrices(P, rot)
-  invVP.copy(vp).invert()
-  reflectVP.multiplyMatrices(vp, plane)
-}
-let shadowAnchor = [-999, 0]
-function lightVP(dir) {
-  const [x, y, z] = dir,
-    s = 0.5 * zShadow,
-    r = 59
-  let sx = eye.z > 163 ? 17 : eye.x > 98 ? 148 : -6,
-    sz = eye.z > 163 ? 262 : eye.x > 98 ? 37 : eye.z < -43 ? -73 : eye.z > 24 ? 18 : -3
-  const station = EATERIES[eateryZone(eye.x, eye.z)]
-  if (station) {
-    sx = station.x
-    sz = station.z
-  }
-  if (shadowAnchor[0] !== sx || shadowAnchor[1] !== sz) {
-    shadowAnchor = [sx, sz]
-    drawState.shadowDirty = true
-  }
-  const cam = new Point(x * 103 + sx, 103 * y + 6, z * 103 + sz),
-    point = new Point(sx, 6, sz)
-  const m = new M4()
-    .lookAt(cam, point, new Point(0, 1, 0))
-    .setPosition(cam)
-    .invert()
-  let ortho = new M4().set(1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -1 / 217, 0, 0, 0, 0, 1)
-  sunVP.multiplyMatrices(ortho, m)
-}
-function param(mirrored = false) {
-  let W = mirrored ? targetMirror.w : drawState.screenWidth,
-    H = mirrored ? targetMirror.h : drawState.screenHeight,
-    v = mirrored ? reflectVP : vp
-  let S = getWeather(),
-    pitch = (config.manualSun ?? S[0]) * rad,
-    a = S[1] * rad,
-    az = config.azimuth != null ? config.azimuth * rad : a
-  let sk = [Math.cos(pitch) * Math.sin(az), Math.sin(pitch), Math.cos(pitch) * Math.cos(az)]
-  lightVP(sk)
-  let u = new Float32Array(160)
-  let wet = S[8] * config.wet,
-    rain = config.rainOverride ?? S[9] * config.rain,
-    art = S[7] * config.lights,
-    k = S[2],
-    sky = S[4],
-    key = S[3],
-    haze = S[5]
-  if (config.stage >= 806 && config.stage <= 903) {
-    wet = 1
-    if (config.stage >= 901) rain = 0.98
-  }
-  if (config.stage >= 1001 && config.stage <= 1007) {
-    k = Math.max(0.936, k)
-    art = Math.max(0.939, art)
-  }
-  if (config.stage === 601) {
-    k = 1
-  }
-  if (config.manualSun != null) {
-    let sunlit = clip((config.manualSun + 4) / 23),
-      atten = lerp(0.316, 1.21, sunlit)
-    k = (0.069 + 1.534 * sunlit) * (1 - rain * 0.67) * (config.sunPower ?? 1)
-    sky = sky.map((c) => c * atten)
-    if (config.manualSun < 8) art = Math.max(art, 0.76)
-  }
-  if (config.stage >= 1101 && config.stage <= 1104) art = Math.max(0.86, art)
-  if (config.stage == 901 || config.stage == 902) rain = 1
-  if (config.stage === 303 || config.stage === 304) rain = 0
-  const q = drawState.vidQuality,
-    dirShift = 0.49 - (Math.PI - az) / TAU
-  u.set(v.elements, 0)
-  u.set((mirrored ? reflectVP.clone().invert() : invVP).elements, 16)
-  u.set(sunVP.elements, 32)
-  u.set(prev.elements, 48)
-  u.set(
-    [
-      eye.x,
-      mirrored ? -eye.y : eye.y,
-      eye.z,
-      playClock.simTime,
-      W,
-      H,
-      1 / W,
-      1 / H,
-      ...sk,
-      k,
-      ...key,
-      1,
-      ...sky,
-      dirShift,
-      ...haze,
-      S[6] * (config.mist ?? 1),
-      rain,
-      wet,
-      art,
-      S[10],
-      config.stage,
-      +mirrored,
-      +drawState.dirty,
-      0,
-      config.wind,
-      S[11] * config.exposure,
-      q,
-      drawState.stepCount,
-      1 / zShadow,
-      config.shade,
-      S[12],
-      0.802,
-      config.bloom * 0.307,
-      0.219,
-      config.glow,
-      1,
-      Math.sin(eye.yaw) * Math.cos(eye.pitch),
-      Math.sin(eye.pitch),
-      -Math.cos(eye.yaw) * Math.cos(eye.pitch),
-      eye.fov,
-      ...sk,
-      drawState.stepCount % 16,
-      0,
-      0,
-      config.grow || 0,
-      config.tone || 0,
-    ],
-    64,
-  )
-  u.set([config.stamp || 0, config.lid || 0, config.ring || 0, config.mail || 0], 120)
-  u.set([config.seatTop || 0, config.inked || 0, config.handset || 0, config.pulse || 0], 124)
-  u.set([config.focus || 0, config.iris || 0, config.cinema || 0, config.moon || 0], 128)
-  u[134] = config.tv || 0
-  u[135] = config.staticBurst || 0
-  u.set([config.liftHeight || 0, config.liftBottom || 0, config.liftTop || 0, config.liftLit || 0], 136)
-  u.set([config.cityPrint || 0, config.liftCall || 0, config.tray || 0, config.toy || 0], 148)
-  if (!mirrored) {
-    const [uHall, vHall] = toHall(eye.x, eye.z)
-    if (vHall > STAIR.mirrorZ && vHall < -4.56 && Math.abs(uHall - STAIR.x) < 7.1)
-      u.set(boundsForGlass(uHall, eye.y, vHall), 140)
-  }
-  u.set([config.condiment || 0, config.drip || 0, config.flightTime || 0, config.vignette ?? 1], 156)
-  u.set([config.pickup || 0, config.reach || 0, config.pinch || 0, config.dunk || 0], 152)
-  u.set([config.pan || 0, config.cook || 0, config.noodles || 0, config.drain || 0], 144)
-  return u
-}
-const baseShader = () => 'diagnostic(off, derivative_uniformity);\n' + shaders.base + '\n'
+  sourceTex = null
 async function prepare() {
   const [geo, light, post] = await Promise.all(
     ['world', 'light', 'finish'].map((k) => moduleWGSL(k, baseShader() + shaders[k])),
@@ -411,8 +125,8 @@ async function prepare() {
     ])
   shadowMat = depthBind(baseU)
   initTaskLights(hasDrawing(), depthBind)
-  await prepareProbes()
-  if (typeof prepareRain == 'function') await prepareRain()
+  await prepareProbes({ baseU, flipU, skyShadow, sourceTex, lighting, worldPipe })
+  await prepareRain()
 }
 function allocate(w, h) {
   drawState.screenWidth = w
@@ -482,7 +196,7 @@ function allocate(w, h) {
     createGroup(gaussian, [ubo(weights[0]), quarter.createView(), null, samplerClamp]),
     createGroup(gaussian, [ubo(weights[1]), halfway.createView(), null, samplerClamp]),
   ]
-  if (typeof rebuildRain == 'function') rebuildRain()
+  rebuildRain(baseU, scenery)
   drawState.dirty = true
 }
 function fit() {
@@ -499,40 +213,6 @@ function fit() {
   const w = Math.ceil(Math.max(128, rect.width * factor) / 2) * 2,
     h = Math.ceil(Math.max(96, rect.height * factor) / 2) * 2
   if (w !== drawState.screenWidth || h !== drawState.screenHeight) allocate(w, h)
-}
-function drawCells(p, mode, matrix) {
-  frustum.setFromProjectionMatrix(matrix)
-  p.setVertexBuffer(0, GPUCache.v)
-  p.setIndexBuffer(GPUCache.ix, 'uint32')
-  let lo = -1,
-    num = 0,
-    pg = 0
-  function flush() {
-    if (num > 0) {
-      const base = GPUCache.regions?.[pg]?.first || 0
-      p.drawIndexed(num, 1, lo, -base, base)
-      timed.calls++
-      timed.faces += num / 3
-      num = 0
-      lo = -1
-    }
-  }
-  for (let c of GPUCache.chunks) {
-    if ((mode === 3) !== c.mode >= 4 || !frustum.intersectsBox(c.box)) continue
-    let lod = c.mode % 2 === 1,
-      near = (c.x - eye.x) ** 2 + (c.z - eye.z) ** 2
-    if (mode !== 2 && lod && near > (mode === 1 ? 1056 : drawState.vidQuality > 1 ? 4600 : 2424)) continue
-    if (mode === 1 && c.box.max.y < 0.07) continue
-    if (near > 8100 && mode > 0 && lod) continue
-    if (lo + num !== c.first || pg !== c.page) flush()
-    if (pg !== c.page) {
-      pg = c.page
-      p.setVertexBuffer(0, GPUCache.regions[pg].b)
-    }
-    if (num === 0) lo = c.first
-    num += c.n
-  }
-  flush()
 }
 function sunRender(cmd) {
   const pass = cmd.beginRenderPass({
@@ -635,8 +315,7 @@ function renderMirrors(cmd, frame) {
   p.end()
   fullPass(cmd, lighting, camera.group, camera.image)
 }
-let reflectAge = 0,
-  t0Shadow = -100,
+let t0Shadow = -100,
   previousOffset = [0, 0]
 // A point at rest must land on a stable history pixel. Subtract both projection offsets
 // from the screen-space motion vector. The projection itself stays jittered for rasterisation.
@@ -652,8 +331,8 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   timed.steps = drawState.stepCount
   const offset = subpixel || (drawState.dirty ? [0, 0] : phasesAA[drawState.stepCount % phasesAA.length])
   cameraVP(drawState.screenWidth, drawState.screenHeight, [offset[0], -offset[1]])
-  let frame = param(false),
-    mirror = param(true)
+  let frame = param(false, targetMirror, zShadow),
+    mirror = param(true, targetMirror, zShadow)
   // The glass uses a fixed-axis off-centre atlas. Jitter that atlas too,
   // independently of film aperture and lens shift, so the tassel and the
   // far banister see distinct subpixels on successive temporal samples.
@@ -697,7 +376,7 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
     typeof renderRain == 'function' &&
     (!config.grow || config.grow > (config.cityPrint > 1 ? 0.692 : 0.984))
   )
-    renderRain(cmd, frame)
+    renderRain(cmd, frame, scenery)
   const b = drawState.stepCount % 2,
     sets = gridBinds[b]
   fullPass(cmd, resolveTemporal, sets.aa, backBuffer[b])
@@ -713,28 +392,4 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   drawState.stepCount++
 }
 
-export {
-  allocate,
-  backBuffer,
-  baseShader,
-  baseU,
-  draw,
-  drawCells,
-  fit,
-  flipU,
-  fmt,
-  getWeather,
-  hdr,
-  invVP,
-  layoutStreet,
-  lighting,
-  prepare,
-  reflectVP,
-  scenery,
-  skyShadow,
-  sourceTex,
-  timed,
-  ubo,
-  vp,
-  worldPipe,
-}
+export { allocate, backBuffer, draw, fit, prepare }

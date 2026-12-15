@@ -1,10 +1,13 @@
-import { $, clip, viewport } from '../render/device.js'
-import { haltJourney, hand, keyBank, player, tapGround, trail } from './navigation.js'
+import { haltJourney } from './navigation.js'
 import { hudState, playClock, pointerState, walkPrefs } from '../runtime/state.js'
-import { activePanel, enter, hideUI, shortcutHint, showPanel } from '../ui/panel.js'
 import { inspection, inspectionUI } from '../ui/layers.js'
 import { eye } from '../camera/views.js'
-import { touchObject } from '../ui/events.js'
+import { clip } from '../shared/math.js'
+import { $, viewport } from '../ui/dom.js'
+import { hand, keyBank, player, trail } from './walker.js'
+import { shortcutHint } from '../ui/feedback.js'
+import { tapGround } from '../ui/walk-target.js'
+import { activePanel } from '../ui/drawer.js'
 
 // Relative mouse input is deliberately opt-in. Only an explicit user gesture
 // enters this state. Dismissing an overlay, returning to the tab and a scripted
@@ -77,7 +80,7 @@ function aimBy(dx, dy, touch = false) {
   player.yaw += dx * factor
   player.pitch = clip(player.pitch - dy * factor, -1.491, 1.498)
 }
-function installSight() {
+function installSight(hideUI) {
   document.addEventListener('pointerlockchange', () => {
     let was = sight.enabled
     sight.enabled = mouseHeld()
@@ -122,21 +125,4 @@ function centreWalk() {
   if (activePanel || !playClock.live) return
   tapGround(innerWidth * 0.5, innerHeight * 0.5).catch((e) => console.warn(e))
 }
-function desktopPress(e) {
-  if (e.pointerType !== 'mouse') return false
-  e.preventDefault()
-  if (mouseHeld()) {
-    if (e.button === 0 && pointerState.hovering) touchObject()
-    else if (e.button === 1) centreWalk()
-    else if (e.button === 2) {
-      player.fov = player.fov < 46 ? 60 : 34
-    }
-  } else if (e.button === 0) {
-    if (!playClock.live) enter(true)
-    if (activePanel) showPanel('')
-    lockSight()
-  }
-  return true
-}
-
-export { aimBy, centreWalk, desktopPress, installSight, lockSight, mouseHeld, stopMotion, unlockSight }
+export { aimBy, centreWalk, installSight, lockSight, mouseHeld, stopMotion, unlockSight }

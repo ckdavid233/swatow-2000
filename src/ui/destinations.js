@@ -1,15 +1,22 @@
 import { EATERIES, eateryZone } from '../shared/food-streets.js'
 import { innerKitchen, localPlace } from '../shared/geography.js'
-import { haltJourney, player, sendWalker, trail } from '../gameplay/navigation.js'
+import { haltJourney, sendWalker } from '../gameplay/navigation.js'
 import { doorways, eye } from '../camera/views.js'
-import { $, $$, TAU, clip } from '../render/device.js'
 import { hudState, playClock } from '../runtime/state.js'
-import { activePanel, applyWeather, coarse, shortcutHint, showPanel, toast, warp } from './panel.js'
 import { inspection, leaveSteps } from './layers.js'
 import { inHall, inStairs, toHall, cabSpace } from '../shared/department.js'
 import { drawPlan } from './map-art.js'
 import { places, placeZones, miniWidth } from './places.js'
+import { TAU, clip } from '../shared/math.js'
+import { $, $$ } from './dom.js'
+import { player, trail } from '../gameplay/walker.js'
+import { coarse, shortcutHint, toast } from './feedback.js'
+import { activePanel } from './drawer.js'
 
+let applyWeather, showPanel, warp
+export function connectMap(actions) {
+  ;({ applyWeather, showPanel, warp } = actions)
+}
 let nextPlace = 0,
   otherView = false,
   area = '',

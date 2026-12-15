@@ -1,9 +1,18 @@
-import { $, $$, config } from '../render/device.js'
-import { activePanel, applyWeather, showPanel, svg, syncAll, toast, warp } from './panel.js'
-import { freeSpot, haltJourney, player, resetWalker } from '../gameplay/navigation.js'
+import { haltJourney } from '../gameplay/navigation.js'
 import { eye } from '../camera/views.js'
 import { drawState, playClock } from '../runtime/state.js'
+import { $, $$ } from './dom.js'
+import { config } from '../runtime/options.js'
+import { player } from '../gameplay/walker.js'
+import { svg } from './icons.js'
+import { toast } from './feedback.js'
+import { freeSpot, resetWalker } from '../gameplay/motion.js'
+import { activePanel } from './drawer.js'
 
+let applyWeather, showPanel, syncAll, warp
+export function connectInspection(actions) {
+  ;({ applyWeather, showPanel, syncAll, warp } = actions)
+}
 // A review mode in the same metric world. No videos or screenshots behind any stage.
 const groups = [
   [
