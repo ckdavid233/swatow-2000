@@ -19,6 +19,24 @@ export const browserConfig = {
   legalComments: 'inline',
 }
 
+export function notices() {
+  const lettering = path.join(workspace, 'assets', 'lettering')
+  const names = [
+    ['LICENSE', 'LICENSE'],
+    ['THIRD_PARTY.md', 'THIRD_PARTY.md'],
+    ['three.txt', 'node_modules/three/LICENSE'],
+    ...fs
+      .readdirSync(lettering)
+      .filter((name) => /^OFL-.+\.txt$/.test(name))
+      .sort()
+      .map((name) => [name, 'assets/lettering/' + name]),
+  ]
+  return names.map(([name, src]) => [
+    name,
+    fs.readFileSync(path.join(workspace, src), 'utf8').replaceAll('\r\n', '\n'),
+  ])
+}
+
 export function page(web = false) {
   const css = ['base.css', 'ui.css', 'cinema.css'].map(readUI).join('\n')
   const shell = readUI('viewport.html')
@@ -28,7 +46,16 @@ export function page(web = false) {
     .replace('<!--UI-MARKUP-->', () => readUI('controls.html'))
   if (!shell.includes(marker) || !shell.includes('<!--ASSETS-->') || shell.includes('<!--STYLES-->'))
     throw new Error('Invalid entry template')
-  if (!web) return { html: shell, css }
+  if (!web) {
+    const terms = notices()
+      .map(([name, s]) => name + '\n\n' + s)
+      .join('\n\n')
+    const text = terms.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+    return {
+      html: shell.replace('</body>', () => '<pre hidden id="licenses">' + text + '</pre>\n</body>'),
+      css,
+    }
+  }
   return {
     html: shell
       .replace('<!--ASSETS-->', '')

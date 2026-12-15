@@ -2,7 +2,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { entries } from '../pack.mjs'
-import { workspace, page } from './client.mjs'
+import { workspace, page, notices } from './client.mjs'
 import { browserModules } from './modules.mjs'
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex')
@@ -38,16 +38,7 @@ export async function buildWeb() {
   for (const [k, data] of modules) write('modules/' + k, data)
   for (const name of files) write('compiled/' + name, fs.readFileSync(localFile(source, name)))
   write('styles/street.css', css)
-  write('licenses/three.txt', fs.readFileSync(path.join(workspace, 'node_modules/three/LICENSE')))
-  for (const n of ['LICENSE', 'THIRD_PARTY.md'])
-    if (fs.existsSync(path.join(workspace, n)))
-      write('licenses/' + n, fs.readFileSync(path.join(workspace, n)))
-  for (const file of fs
-    .readdirSync(path.join(workspace, 'assets/lettering'))
-    .filter((k) => k.endsWith('.txt'))
-    .sort()) {
-    write('licenses/' + file, fs.readFileSync(path.join(workspace, 'assets/lettering', file)))
-  }
+  for (const [name, text] of notices()) write('licenses/' + name, text)
   write('index.html', html)
   const list = Object.fromEntries(
     Object.keys(manifest)
