@@ -37,8 +37,8 @@ const curtain = getMaterial('cotton'),
   cork = getMaterial('reed'),
   roadRail = getMaterial('ironwork'),
   fascia = getMaterial('mortar')
-function textSign(content, bg, ink, font = 'Swatow Kai', style = 'board', vertical = false) {
-  let id = JSON.stringify([content, bg, ink, font, style, vertical])
+function textSign(content, bg, ink, font = 'Swatow Kai', style = 'board', vertical = false, aspect = 0) {
+  let id = JSON.stringify([content, bg, ink, font, style, vertical, aspect])
   if (fontCache[id]) return fontCache[id]
   let neat = style === 'shop' || style === 'board',
     a = vertical ? 224 : 1024,
@@ -65,6 +65,10 @@ function textSign(content, bg, ink, font = 'Swatow Kai', style = 'board', vertic
       ? min(rowH * 1.044, W * 0.875)
       : min(rowH * 1.033, (1.28 * W) / (Math.max(...rows.map((x) => x.length)) + 0.01))
     if (style === 'small' && !vertical) s = min(H * 0.68, W / (content.length + 0.37))
+    // A very narrow board is packed sideways into a fixed atlas tile. Match
+    // the physical aspect here so the visible glyphs stay square in the room.
+    const stretch = aspect ? (W * aspect) / H : 1
+    if (aspect) s = Math.min(rowH * 0.93, (W * 0.887) / stretch)
     c.font = (style === 'shop' ? 'bold ' : '') + s + 'px "' + (font || 'Swatow Kai') + '","Swatow Song",serif'
     for (let [i, row] of rows.entries()) {
       let y = (i - (rows.length - 1) / 2) * rowH + H * 0.515,
@@ -77,6 +81,7 @@ function textSign(content, bg, ink, font = 'Swatow Kai', style = 'board', vertic
           fw = min(s, pitch * 0.905)
         c.save()
         c.translate(x, y)
+        if (aspect) c.scale(stretch, 1)
         if (neat) c.rotate(0.012 * sin(13 * j + 5.7 * row.length))
         c.fillText(ch, 0, 0, fw)
         if (style === 'gold' || style === 'shop' || style === 'decal') {
@@ -106,8 +111,11 @@ function coating(t, bg, ink, font, style, vertical) {
 }
 function board(f, x, y, z, w, h, t, bg = '#633320', ink = '#e8c785', font = 'Swatow Kai', kind = null) {
   let vertical = h > w * 1.39,
-    style = kind || (w < 2 || h < 0.62 ? 'small' : 'board'),
-    mat = coating(t, bg, ink, font, style, vertical)
+    style = kind === 'couplet' ? 'plain' : kind || (w < 2 || h < 0.62 ? 'small' : 'board'),
+    mat =
+      kind === 'couplet'
+        ? textSign(t, bg, ink, font, style, vertical, h / w)
+        : coating(t, bg, ink, font, style, vertical)
   let body = style === 'shop' ? 0x484235 : 0x564331
   bx(f, x, y, z, w + 0.062, h + 0.048, 0.096, body, sheet)
   face(f, x, y, z + 0.052, w, h, mat)

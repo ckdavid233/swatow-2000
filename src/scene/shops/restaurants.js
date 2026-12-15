@@ -33,6 +33,7 @@ import { openLeaf } from '../food/zongzi.js'
 import { oldCooktop, canteenSign, oldGalley } from './piaoxiang.js'
 import { floorMesh, tileOld } from '../architecture/paving.js'
 import { piaoxiangHall } from '../props/screen.js'
+import { servicePier as jamb, servingWindow } from './serving-window.js'
 import { tube, notice } from '../props/shop-fixtures.js'
 
 // Two places of memory. The two restaurants sit in their respective street scenes.
@@ -296,22 +297,23 @@ function kitchenHouse(f, w, isRice) {
     // Narrow tiled proscenium and twin service windows with hand-painted enamel menus.
     for (let s of [-1, 1]) {
       let x = 1.56 * s
-      bx(f, x, 0.623, z, 1.582, 0.927, 0.206, 0x8c472d, grain)
-      bx(f, x, 1.109, z + 0.027, 1.647, 0.079, 0.416, 0xddd0af, stone)
-      exclude(f, 1.745, 0.357, x, z)
-      bx(f, 0.815 * s, 1.842, z, 0.206, 3.411, 0.238, 0xd6cdad, grain)
+      const { pier, cabinet, top, collision } = servingWindow(s)
+      bx(f, cabinet.x, 0.623, z, cabinet.width, 0.927, 0.206, 0x8c472d, grain)
+      bx(f, top.x, 1.109, z + 0.027, top.width, 0.079, 0.416, 0xddd0af, stone)
+      exclude(f, collision.width, 0.42, collision.x, z + 0.026)
+      bx(f, pier, 1.842, z, jamb.width, 3.411, jamb.depth, 0xd6cdad, grain)
       board(
         f,
-        0.813 * s,
-        1.982,
-        z + 0.172,
-        0.182,
-        2.362,
+        pier,
+        jamb.stripY,
+        z + jamb.stripZ,
+        jamb.stripWidth,
+        jamb.stripHeight,
         s < 0 ? '小店春风迎远客' : '潮州风味满城香',
-        '#ae2613',
-        '#e5b562',
+        '#a82014',
+        '#f2c66e',
         'Swatow Kai',
-        'plain',
+        'couplet',
       )
       mosaicPier(f, (w0 - 0.283) * s, z + 0.055)
       for (let Y of [1.206, 1.956, 2.737]) bx(f, x, Y, z + 0.068, 1.3, 0.054, 0.056, 0x56534a, metal)
@@ -347,7 +349,19 @@ function kitchenHouse(f, w, isRice) {
     }
     bx(f, 0, 3.207, z, 1.656, 0.652, 0.242, 0xcec79f, grain)
     board(f, 0, 3.16, z + 0.175, 1.254, 0.268, '潮汕风味', '#972414', '#e8b45c', 'Swatow Kai', 'menu')
-    board(f, -0.61, 2.827, z + 0.134, 0.238, 0.144, '39', '#1c4181', '#edf1dc', 'Swatow Hei', 'plain')
+    board(
+      f,
+      -jamb.addressX,
+      jamb.addressY,
+      z + 0.171,
+      jamb.addressWidth,
+      0.144,
+      '39',
+      '#1c4181',
+      '#edf1dc',
+      'Swatow Hei',
+      'plain',
+    )
     tube(f, 0, 3.209, 0.836, 1.37, 0, 6.17)
     piaoxiangHall(f, w0, back, depth)
     bulb(f, 1.193, 2.831, -1.142, 0.976, 0xffb668, 4.411, 5.24, 0.876)
