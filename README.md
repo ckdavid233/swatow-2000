@@ -1,92 +1,64 @@
-# 檐下听雨
+# 檐下听雨 · 汕头小公园
 
-汕头小公园，约二〇〇〇年。用 HTML 与原生 WebGPU 搭建的第一人称街景。模型在本地生成，间接光照与碰撞在构建阶段计算。离线版本将模型、贴图、着色器和音频放进一个 HTML，打开后即可漫游。
+**Swatow, 2000**　·　A walkable WebGPU street and a two-minute film built from the same scene.
 
-## 走进街区
+[下载离线版](https://github.com/ckdavid233/swatow-2000/releases/latest)　·　[从源码运行](#从源码运行)　·　[看街区如何搭起来](docs/homecoming.md)　·　[史料与推定](docs/references.md)　·　[架构](docs/engineering.md)
 
-在具备 WebGPU 和硬件加速的桌面浏览器中打开 `dist/swatow-2000.html`。按「走进老街」开始行走，按「跟着走」随导览参观。
+![斜阳照到第二代中山纪念亭和街角的百货大楼](docs/images/pavilion.jpg)
 
-| 动作 | 按键 |
-| --- | --- |
-| 行走、加速、蹲下 | WASD、Shift、C |
-| 环顾、释放鼠标、重新接管 | 移动鼠标、Esc、单击画面 |
-| 触碰物件、朝落点行走 | E 或左键、G 或中键 |
-| 选择地点、跟着走、回街心 | M、J、R |
-| 逐层查看场景、原地比较白模 | B、T |
-| 斜阳、午后、阵雨、蓝调、月夜 | 1 至 5 |
-| 光与雨、声音、操作与设置 | L、V、I |
-| 照片、显示界面、全屏 | P、H、F |
+小时候买鞋，阿妈总说，买大一码，明年还能穿。
 
-在「地点」里选百货营业厅，也可以从街心走进百货大楼。靠近电梯按 E 叫梯，再按一次走进轿厢，在里面按 E 乘到另一层。楼梯转角的哈哈镜会实时反射栏杆和灯。对着二楼发条小巴按 E，铁皮车会绕着微缩中山纪念亭跑一圈。
+这一天是二〇〇〇年的中秋。你从汕头小公园的亭子出发，沿骑楼躲一阵雨。去飘香看笋粿上桌，在百货大楼的半层照一照哈哈镜。等鱼灯亮了，该回家吃饭了。
 
-打开 M 地图可到国平路的爱西饺面店和商平路的无米粿摊。在左边灶台前按 E 提面捞，或到铁锅前按 E 翻粿。对着端好的干面或无米粿按 E 坐下。再按一次或移动就能起身。不同街段间按地点切换。
+## 第一次来
 
-## 从源码构建
+从 [Releases](https://github.com/ckdavid233/swatow-2000/releases) 下载离线体验包，解压后用支持 WebGPU 的桌面浏览器打开 `swatow-2000.html`，开启硬件加速。离线文件内含几何和声音，首次加载需要解压资源。若设备不支持本地文件的 WebGPU，请在兼容设备上使用下方的本地预览服务。
 
-已在 Windows、Node.js 22 和 Python 3.12 下验证。中文牌匾部分使用系统字体，换电脑会有少量字形差别。推荐使用 64 位 Python 与独立显卡。
+- **走进老街**　用鼠标环顾，WASD 走动。按 M 选地点，去百货营业厅乘电梯、转到商平路翻一锅无米粿。按 Esc 释放鼠标。
+- **看搭建**　随镜头看一封家书怎样从外马路走回街心。可暂停、选段、拖动进度条和打开声音。拖到 01:33，俯瞰八角亭与沿街骑楼依次落位。
+- **自己取景**　1 至 5 切换斜阳、午后、阵雨、蓝调与月夜，T 比较白模，H 隐藏界面，P 留一张照片。性能吃紧时按 I 选择「流畅」。
+
+| 放线 | 立面与亭檐 | 雨后亮灯 |
+| --- | --- | --- |
+| ![放射状街道](docs/images/survey.jpg) | ![建筑逐层就位](docs/images/joinery.jpg) | ![暮色街心](docs/images/dusk.jpg) |
+| **一蒸一煎** | **南生公司** | **家里的窗台** |
+| ![红桃粿和笋粿](docs/images/kueh.jpg) | ![电梯与旧柜台](docs/images/hall.jpg) | ![鱼灯与团圆桌](docs/images/lantern.jpg) |
+
+以上均为项目三维场景实机取景。街区以千禧年前后的老城为背景，采用分段搭建。中山纪念亭取 1997 年重建的第二代形制。店铺进深、商品、人物书信及部分相邻关系经过创作。查看[复原依据、已知空白与资料出处](docs/references.md)。
+
+## 从源码运行
+
+构建环境使用 64 位 Node.js 22.17、Python 3.12 和 npm。以下为 Windows PowerShell 命令，项目路径可自行选择。开发版与发行版都要先在本机生成几何和光照。
 
 ```powershell
+git clone https://github.com/ckdavid233/swatow-2000.git
+cd swatow-2000
 npm ci
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm run check
 npm run build:preview
 npm run dev
 ```
 
-预览服务只监听本机。开发时只改交互、界面或着色器，可以运行 `npm run build:client`，然后刷新页面。改过模型、灯或碰撞，请重新烘焙。构建通过 `PYTHON` 环境变量、项目虚拟环境或系统 Python 依次选择解释器。
+访问 [127.0.0.1:4173](http://127.0.0.1:4173/)。服务只监听本机。构建脚本依次查找 `PYTHON` 环境变量、项目虚拟环境及系统解释器。街上的招牌和立体字使用[随仓库提供的字体子集](assets/lettering/README.md)。
 
-| 命令 | 产物 |
+| 目标 | 做法 |
 | --- | --- |
-| `npm run build:scene` | 建模与程序纹理，写入 `build/authored` |
-| `npm run build:light` | 根据现有几何重烘焙正式光照、遮雨和通行数据 |
-| `npm run build:client` | 浏览器端逻辑、界面和着色器 |
-| `npm run build:preview` | 低采样构建，供本机预览 |
-| `npm run build` | 完整光照与几何重建，生成离线 HTML |
-| `npm run pack` | 将已有编译数据与最新客户端再打包 |
-| `npm test` | 测试坐标、材质编号、资源和打包依赖 |
+| 改界面、交互、镜头或着色器 | 运行 `npm run build:client` 后刷新开发页面 |
+| 改店铺几何、灯光或碰撞 | 重跑 `npm run build:preview` 检查，发布前完整烘焙 |
+| 生成正式版本 | `npm run build:all` 生成场景、光照、搭建数据、模块网站和离线 HTML |
+| 预览模块网站 | `npm run preview` 在本机提供 `dist/web` |
+| 在已有正式烘焙上更新前端 | `npm run build:web` 与 `npm run pack` 分别刷新两个产物 |
 
-## 短片《鱼灯亮时》
+源码按[建模、材质、渲染、玩法、镜头和界面](docs/engineering.md)分开维护。`dist/web/index.html` 加载独立 ES 模块、样式、着色器和场景资源。`dist/swatow-2000.html` 是面向离线体验的打包产物。二者均由同一份源码生成，无需手动编辑生成文件。
 
-一分钟的主片从街心降到骑楼，途经外马路、国平路和商平路，在百货大楼的楼梯上跟着一盏金鱼灯回家。模型出图、街道年代、横竖构图和六方向全景分别记录在 [成片制作说明](docs/panorama.md) 与 [取景资料](docs/references.md)。
+## 用这条街拍片
 
-## 短片《再转一圈》
+[《鱼灯亮时》两分钟制作说明](docs/homecoming.md)记录 16 个镜头、独立的横竖构图、原声和逐帧输出。也可查看[一分钟与全景版](docs/panorama.md)或[《再转一圈》](docs/film.md)的拍摄方法。视频制作额外需要桌面浏览器、WebGPU、FFmpeg 和 ffprobe。仅漫游无需安装这些制片工具。
 
-30 秒竖屏，16 个镜头。片头俯看八角平面，台阶、梁柱和三层亭檐依次落位。百货大楼、国平路和商平路分镜取景。橱窗里的铁皮小巴绕过微缩纪念亭，切回傍晚下雨的街心。
+## 一起修这条街
 
-[取景说明](docs/film.md)列出每段帧号、镜头与声音的修改方法。运行完整构建后，在已安装依赖的 Python 环境执行下列命令。需要可用的 WebGPU 显卡、桌面版 Chrome、FFmpeg、ffprobe 和中文字体。
+如果你记得某块招牌、某扇门或楼梯转角，欢迎带着大致年份和位置[留下线索](https://github.com/ckdavid233/swatow-2000/issues)。[贡献指南](CONTRIBUTING.md)说明如何提交复原资料和代码。
 
-```powershell
-python tools/film/capture.py final-4k --master
-python tools/film/mix.py
-python tools/film/edit.py both
-python tools/film/qc.py
-python tools/film/publish.py
-python tools/film/album.py
-```
-
-成片、无字版、封面、搭建手记和发布包都在 `dist/film`。原始取景序列仅用于合成。请先核对成片和发布包，再按需清理 `build/tests/final-4k` 中的编号图像。
-
-## 改哪里
-
-| 目录 | 职责 |
-| --- | --- |
-| `assets/` | 底图、表面细节、环境光源、字形轮廓与混音音轨 |
-| `src/materials/` | 材质编码与同材质别名。编号对应着色器的表面类型 |
-| `src/scene/` | 建筑、店铺、食品、室内陈设、街道与载具的独立建模模块 |
-| `src/scene/department/` | 百货大楼门窗、结构、楼梯、电梯、橱柜、电器、布匹、钟表和玩具 |
-| `src/scene/eateries/` | 街面、落地桌凳、炊具、食品与取食动作使用的几何 |
-| `src/gameplay/cooking.js`、`dining.js` | 提捞、翻面、坐下、夹面和蘸酱的动作时间 |
-| `src/gameplay/department.js` | 楼层切换、候梯、乘梯与门槛碰撞 |
-| `src/shared/` | 摄影、漫游和建模共用的本地坐标系 |
-| `src/render/` | GPU 缓冲区、材质与光照计算、反射和后期 |
-| `src/gameplay/` | 通行、指针、路径规划与物件互动 |
-| `src/camera/`、`src/ui/`、`src/sound/` | 机位、导览、面板和环境声音 |
-| `tools/bake/` | 几何编译、间接光烘焙、灯具遮挡与通行图 |
-| `tools/tests/` | 独立浏览器里的画面和交互测试 |
-| `tools/film/` | 相机轨迹、分镜、录制、音乐、字幕、调色、编码与验片 |
-
-所有场景通过模块导入，无需手动拼接源码。搭建顺序见 [场景入口](src/scene/index.js)。场景采用米为单位，Y 向上，X 向东，Z 向南。顺序敏感的散布使用种子，独立店面宜在布局前后保存并恢复随机种子。
-
-## 取景边界
-
-[资料与取舍](docs/references.md)记录史料、影像和重构范围。人物书信为创作。街区分段搭建，未测绘的路段通过地点切换。仓库保留可生成街景的源文件，编译缓存和导出成片留在本地。
+项目的原创代码按 [MIT](LICENSE) 开源。字体、乐器、环境光、底图和软件的授权详见[第三方声明](THIRD_PARTY.md)。街道方向参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
