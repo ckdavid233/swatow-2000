@@ -38,7 +38,7 @@ const invoke = (app, args) => {
     cwd: output,
     stdio: 'inherit',
     windowsHide: true,
-    env: { ...process.env, PYTHONUTF8: '1' },
+    env: { ...process.env, PYTHONUTF8: '1', DISABLE_SYSTEM_FONTS_LOAD: '1' },
   })
   if (result.error) throw result.error
   if (result.status !== 0) throw Error(path.basename(app) + ' failed at ' + args.join(' '))

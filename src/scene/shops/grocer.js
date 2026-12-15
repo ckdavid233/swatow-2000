@@ -101,7 +101,7 @@ function bottled(f, x, y, z, index, k = 1, styled = true) {
       z + R * 1.04,
       R * 1.51,
       h * 0.309,
-      textSign(t, index % 2 ? '#a22c15' : '#ddbb74', index % 2 ? '#f4dfa4' : '#752815', 'STKaiti', 'plain'),
+      textSign(t, index % 2 ? '#a22c15' : '#ddbb74', index % 2 ? '#f4dfa4' : '#752815', 'Swatow Kai', 'plain'),
     )
   }
 }
@@ -114,7 +114,7 @@ function payphone(f, x, z) {
   bx(b, 0.055, 1.644, 0.129, 0.363, 0.549, 0.061, 0xb43924, oldEnamel, true)
   bx(b, 0.061, 1.839, 0.164, 0.245, 0.086, 0.021, 0x292d24, rubberMat, true)
   bx(b, 0.042, 1.834, 0.178, 0.173, 0.055, 0.007, 0x68936e, glassBlue)
-  face(b, 0.055, 1.752, 0.166, 0.186, 0.049, textSign('公用电话', '#eee2ba', '#8e2d1a', 'SimHei', 'menu'))
+  face(b, 0.055, 1.752, 0.166, 0.186, 0.049, textSign('公用电话', '#eee2ba', '#8e2d1a', 'Swatow Hei', 'menu'))
   const strokes = [
     [0, 1, 2, 3, 4, 5],
     [1, 2],
@@ -235,7 +235,7 @@ function payphone(f, x, z) {
     0.172,
     0.394,
     0.253,
-    textSign('市内电话\n国内长途', '#dacba9', '#3f3930', 'SimHei', 'card'),
+    textSign('市内电话\n国内长途', '#dacba9', '#3f3930', 'Swatow Hei', 'card'),
   )
   exclude(b, 0.725, 0.543)
 }
@@ -253,7 +253,7 @@ function groceries(f, w) {
     for (let j = 0; j < 4; j++)
       bx(f, s * (w * 0.5 - 0.255 - j * 0.065), 1.735, -0.051 - j * 0.059, 0.065, 3.14, 0.236, 0x436655, wood)
   }
-  board(f, 0, 4.044, 3.465, w - 0.16, 0.815, '利民食杂店', '#294938', '#ede0ac', 'STKaiti', 'shop')
+  board(f, 0, 4.044, 3.465, w - 0.16, 0.815, '利民食杂店', '#294938', '#ede0ac', 'Swatow Kai', 'shop')
   board(
     f,
     -0.197,
@@ -264,7 +264,7 @@ function groceries(f, w) {
     '日用百货　糖饼凉果　油盐酱醋',
     '#e6c78c',
     '#692815',
-    'KaiTi',
+    'Swatow Kai',
     'menu',
   )
   tarp(f, w - 0.215, 1.828, 3.412, 2.722, 3.209, 0x28585b, 0xd2ba87, 14, 0.238)
@@ -272,7 +272,7 @@ function groceries(f, w) {
   for (let x of [-1, 1])
     bar(f, 2.26, 3.091 + x * 0.772, 2.706, 2.26, 3.091 + x * 0.772, 4.196, 0.022, 0x4d3b27, metal)
   for (let s of [0, PI])
-    board(Fwd(ad, 0, 0, s), 0, 3.146, 0.02, 0.503, 1.746, '公用电话', '#dfd3a5', '#9c2311', 'SimHei', 'plain')
+    board(Fwd(ad, 0, 0, s), 0, 3.146, 0.02, 0.503, 1.746, '公用电话', '#dfd3a5', '#9c2311', 'Swatow Hei', 'plain')
   for (let y of [2.211, 4.081]) bx(ad, 0, y, 0, 0.629, 0.076, 0.168, 0x752a1e, roadRail)
   // Shop stock. Label panels, caps, individual tins, labels and price slips sit on solid shelves.
   for (let c = 0; c < 5; c++) {
@@ -290,7 +290,7 @@ function groceries(f, w) {
           0.193,
           0.148,
           0.071,
-          textSign(['1.80', '2.50', '4.50'][j % 3], '#e9d9ad', '#77341b', 'Arial', 'plain'),
+          textSign(['1.80', '2.50', '4.50'][j % 3], '#e9d9ad', '#77341b', 'Swatow Hei', 'plain'),
         )
       let type = (c * 5 + j) % 4
       for (let n = 0; n < (type == 0 ? 8 : type == 1 ? 6 : 5); n++) {
@@ -312,7 +312,7 @@ function groceries(f, w) {
               0.075,
               0.096,
               0.128,
-              textSign('茶', '#dbc58d', '#723916', 'STKaiti', 'card'),
+              textSign('茶', '#dbc58d', '#723916', 'Swatow Kai', 'card'),
             )
         } else {
           let h = range(0.19, 0.304),
@@ -328,7 +328,7 @@ function groceries(f, w) {
             0.079,
             0.146,
             0.084,
-            textSign(label, '#e1ba76', '#6c2613', 'KaiTi', 'plain'),
+            textSign(label, '#e1ba76', '#6c2613', 'Swatow Kai', 'plain'),
           )
         }
       }
@@ -369,7 +369,7 @@ function groceries(f, w) {
           ['糖冬瓜', '贡　糖', '朥　饼', '陈　皮', '橄　榄', '咸水梅', '牛轧糖'][k + 3],
           '#e8d5a7',
           '#4d3821',
-          'STKaiti',
+          'Swatow Kai',
           'plain',
         ),
       )
@@ -396,7 +396,7 @@ function groceries(f, w) {
       0.289,
       0.206,
       0.117,
-      textSign(['话　梅', '甘　草', '糖　葱'][n], '#e1c18a', '#7a2715', 'KaiTi', 'plain'),
+      textSign(['话　梅', '甘　草', '糖　葱'][n], '#e1c18a', '#7a2715', 'Swatow Kai', 'plain'),
     )
   }
   cashbox(counter, 1.184, 1.015, 0.093)
@@ -404,7 +404,7 @@ function groceries(f, w) {
   // The side opening is small and used only for the telephone.
   let b = Fwd(f, 1.663, 0.047)
   payphone(b, 0, 0)
-  board(f, 1.637, 2.374, 0.147, 0.962, 0.327, '公用电话', '#ebd7a4', '#9f301b', 'SimHei', 'small')
+  board(f, 1.637, 2.374, 0.147, 0.962, 0.327, '公用电话', '#ebd7a4', '#9f301b', 'Swatow Hei', 'small')
   stool(f, 0.936, 0.441, -0.429)
   bulb(f, -0.286, 2.788, 0.321, 1.21, 0xffd089, 5.595, 5.6, 1.034)
   tube(f, -0.144, 2.947, -1.366, 1.477, 0, 4.11)
@@ -428,7 +428,7 @@ function groceries(f, w) {
         0.028,
         0.123,
         0.087,
-        textSign(i % 2 ? '果丹皮' : '话梅糖', '#dbb777', '#942b18', 'KaiTi', 'plain'),
+        textSign(i % 2 ? '果丹皮' : '话梅糖', '#dbb777', '#942b18', 'Swatow Kai', 'plain'),
       )
     }
   }

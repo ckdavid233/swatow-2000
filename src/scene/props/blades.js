@@ -30,7 +30,7 @@ function streetBlade(f, w, id) {
     ['#f3dfab', '#98251d'],
     ['#2e4039', '#f3d08b'],
   ][hue]
-  let ink = textSign(letters, ...c, 'STKaiti', 'shop', true)
+  let ink = textSign(letters, ...c, 'Swatow Kai', 'shop', true)
   for (let h of [-H * 0.38, H * 0.38]) {
     bx(f, x, y + h, 3.118, 0.186, 0.26, 0.145, 0x4c4334, roadRail)
     bar(f, x, y + h, 3.118, x, y + h, 3.951, 0.027, 0x594e3e, roadRail, 7)

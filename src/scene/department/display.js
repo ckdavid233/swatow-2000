@@ -31,7 +31,7 @@ export const glassPart = (make) => {
 }
 export function ticket(f, x, y, z, title, w = 0.146, h = 0.076) {
   const color = '#e9d9b4',
-    a = textSign(title, color, '#8e2f20', 'SimSun', 'small')
+    a = textSign(title, color, '#8e2f20', 'Swatow Song', 'small')
   bx(f, x, y, z, w + 0.009, h + 0.007, 0.005, 0x856745, hansom)
   face(f, x, y, z + 0.003, w, h, a)
 }
@@ -195,7 +195,7 @@ export function wayboard(u, y, v, label, w, a = 0, h = 0.317, red = false) {
     bx(f, x, top - 0.037, 0, 0.079, 0.074, 0.08, 0x9d865a, metal)
   }
   bx(f, 0, y, 0, w + 0.082, h + 0.084, 0.068, 0x74482f, wood)
-  const m = textSign(label, red ? '#7e2820' : '#175144', '#fae1a5', 'STZhongsong', 'small')
+  const m = textSign(label, red ? '#7e2820' : '#175144', '#fae1a5', 'Swatow Song', 'small')
   for (let k of [0, 1]) {
     const g = Fwd(f, 0, 0, k * PI)
     face(g, 0, y, 0.038, w, h, m)
@@ -204,7 +204,7 @@ export function wayboard(u, y, v, label, w, a = 0, h = 0.317, red = false) {
   }
 }
 export function endSign(f, y, x, z, title, height = 0.35) {
-  const m = textSign(title, '#f1dab1', '#993a2d', 'KaiTi', 'board')
+  const m = textSign(title, '#f1dab1', '#993a2d', 'Swatow Kai', 'board')
   const w = height * 3.56
   bx(f, x, y, z, w + 0.057, height + 0.057, 0.066, pine, wood)
   face(f, x, y, z + 0.035, w, height, m)
@@ -218,8 +218,8 @@ export function poster(f, x, y, z, title, sub, palette = 0, w = 0.728, h = 0.968
     ['#edd2a0', '#71312b'],
     ['#98613d', '#f3e2b4'],
   ][palette]
-  const m = textSign(title, ...colors, 'STZhongsong', 'card'),
-    n = textSign(sub, colors[1], colors[0], 'KaiTi', 'small')
+  const m = textSign(title, ...colors, 'Swatow Song', 'card'),
+    n = textSign(sub, colors[1], colors[0], 'Swatow Kai', 'small')
   // Painted notices are held under two wooden battens.
   bx(f, x, y, z, w, h, 0.014, 0xb49765, cardboard)
   face(f, x, y + h * 0.086, z + 0.009, w - 0.017, h * 0.806, m)

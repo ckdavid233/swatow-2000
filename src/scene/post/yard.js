@@ -90,9 +90,9 @@ function postalBox(f, u, v, a) {
       0.242,
       0.206,
       0.124,
-      textSign('取信时间\n每日两次', '#e3d0ab', '#2d4b36', 'SimSun', 'card'),
+      textSign('取信时间\n每日两次', '#e3d0ab', '#2d4b36', 'Swatow Song', 'card'),
     )
-    face(g, 0, 0.927, 0.235, 0.172, 0.04, textSign('中 国 邮 政', '#265944', '#e6c276', 'SimHei', 'plain'))
+    face(g, 0, 0.927, 0.235, 0.172, 0.04, textSign('中 国 邮 政', '#265944', '#e6c276', 'Swatow Hei', 'plain'))
     let k = Fwd(g, 0.037, 0.014)
     for (let j = -1; j <= 1; j++) bx(k, 0, 0.727 + 0.028 * j, 0.228, 0.149, 0.012, 0.016, 0xdcc174, giltMetal)
     for (let t of [-1, 1])
@@ -209,7 +209,7 @@ function backRoofs() {
     '邮 票　　信 封　　明 信 片',
     '#355345',
     '#efe4be',
-    'SimHei',
+    'Swatow Hei',
     'plain',
   )
   tarp(g, 6.237, 1.367, 2.641, 2.331, 0.365, 0x365444, 0x597463, 19, 0.203)

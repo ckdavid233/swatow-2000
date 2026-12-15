@@ -125,7 +125,7 @@ function notice(f, x, y, z, w, h, upper, lower, inv = false) {
     z + 0.036,
     w * 0.87,
     h * 0.226,
-    textSign(upper, inv ? '#853429' : '#e9dbb8', inv ? '#edd9a7' : '#b32a16', 'SimHei', 'menu'),
+    textSign(upper, inv ? '#853429' : '#e9dbb8', inv ? '#edd9a7' : '#b32a16', 'Swatow Hei', 'menu'),
   )
   face(
     f,
@@ -134,7 +134,7 @@ function notice(f, x, y, z, w, h, upper, lower, inv = false) {
     z + 0.036,
     w * 0.88,
     h * 0.535,
-    textSign(lower, inv ? '#853429' : '#eddfc0', inv ? '#fbde9d' : '#423224', 'KaiTi', 'menu'),
+    textSign(lower, inv ? '#853429' : '#eddfc0', inv ? '#fbde9d' : '#423224', 'Swatow Kai', 'menu'),
   )
   for (let s of [-1, 1]) {
     bx(f, x + w * 0.5 * s, y, z + 0.019, 0.026, h, 0.059, 0x66432a, wood)
@@ -225,7 +225,7 @@ function wokStation(f, w, x, z, isRice) {
       0.445,
       1.936,
       0.434,
-      textSign('甜咸双烹　糯米粽球', '#902715', '#f9dd99', 'KaiTi', 'board'),
+      textSign('甜咸双烹　糯米粽球', '#902715', '#f9dd99', 'Swatow Kai', 'board'),
     )
   }
   oldCooktop(b, w, isRice)
@@ -291,13 +291,13 @@ function kitchenHouse(f, w, isRice) {
         s < 0 ? '老店传来乡土味' : '清香留在竹箬中',
         '#9a2c17',
         '#efbf61',
-        'STKaiti',
+        'Swatow Kai',
         'plain',
       )
       exclude(f, 1.476, 0.264, s * 1.984, -2.827)
     }
     notice(f, -2.2, 1.802, -2.603, 0.562, 0.87, '供　应', '粽 球\n甜 粿\n糯米饭', false)
-    board(f, 0, 3.301, -2.667, 1.654, 0.43, '甜咸双烹', '#19372f', '#f6d38d', 'STKaiti', 'gold')
+    board(f, 0, 3.301, -2.667, 1.654, 0.43, '甜咸双烹', '#19372f', '#f6d38d', 'Swatow Kai', 'gold')
     const g = Fwd(f, -w0 + 0.198, -4.451, PI / 2)
     notice(
       g,
@@ -315,7 +315,7 @@ function kitchenHouse(f, w, isRice) {
     bulb(f, 0.001, 2.881, -4.732, 1.193, 0xffcb80, 6.28, 5.957, 0.98)
     bulb(f, -1.18, 2.921, -1.287, 1.124, 0xffd289, 5.236, 5.771, 0.915)
     bulb(f, 0.62, 2.98, -6.886, 0.828, 0xffbd69, 3.63, 5.195, 0.873)
-    board(f, 0.049, 3.092, -0.186, 2.319, 0.55, '球粽宮媽老', '#d2b881', '#39261d', 'STKaiti', 'plain')
+    board(f, 0.049, 3.092, -0.186, 2.319, 0.55, '球粽宮媽老', '#d2b881', '#39261d', 'Swatow Kai', 'plain')
     wokStation(f, 2.34, -1.099, -0.586, true)
     source(f(-0.538, 1.923, 0.036), 0xffe5c1, 2.466, 2.086, 'shop', V(-0.13, -1, -0.28))
     source(f(0.62, 1.647, -0.982), 0xffcc8c, 0.471, 1.643, 'shop', V(-0.64, -0.521, 0.306))
@@ -332,11 +332,11 @@ function kitchenHouse(f, w, isRice) {
     sauce(g2, 0.134, 1.114, 0.202, 1)
     holder(g2, -0.023, 1.114, 0.167)
     stool(f, 1.636, -1.716, -0.129)
-    board(f, -2.405, 2.138, -0.036, 0.246, 1.331, '新鲜出炉', '#984024', '#eac998', 'KaiTi', 'plain')
+    board(f, -2.405, 2.138, -0.036, 0.246, 1.331, '新鲜出炉', '#984024', '#eac998', 'Swatow Kai', 'plain')
     bx(f, 1.549, 1.818, -7.52, 0.98, 2.21, 0.258, 0x7a2916, wood)
-    board(f, 1.551, 1.838, -7.345, 0.745, 2.093, '老媽宮粽球', '#e1c576', '#971e14', 'STKaiti', 'gold')
+    board(f, 1.551, 1.838, -7.345, 0.745, 2.093, '老媽宮粽球', '#e1c576', '#971e14', 'Swatow Kai', 'gold')
     fanCage(back, -1.683, 2.384, 0.06, 0.429)
-    board(f, 2.069, 2.19, 2.972, 0.403, 1.819, '新关街', '#36473a', '#f1db9a', 'KaiTi', 'plain')
+    board(f, 2.069, 2.19, 2.972, 0.403, 1.819, '新关街', '#36473a', '#f1db9a', 'Swatow Kai', 'plain')
   } else {
     const z = -0.36
     // Narrow tiled proscenium and twin service windows with hand-painted enamel menus.
@@ -356,7 +356,7 @@ function kitchenHouse(f, w, isRice) {
         s < 0 ? '小店春风迎远客' : '潮州风味满城香',
         '#ae2613',
         '#e5b562',
-        'KaiTi',
+        'Swatow Kai',
         'plain',
       )
       mosaicPier(f, (w0 - 0.283) * s, z + 0.055)
@@ -376,7 +376,7 @@ function kitchenHouse(f, w, isRice) {
           z + 0.146,
           1.212,
           0.243,
-          textSign(rows[i], '#221b14', i % 2 ? '#418bbc' : '#d45525', 'SimHei', 'decal'),
+          textSign(rows[i], '#221b14', i % 2 ? '#418bbc' : '#d45525', 'Swatow Hei', 'decal'),
         )
       }
       bx(f, x, 3.128, z, 1.611, 0.707, 0.207, 0xd3c5a4, grain)
@@ -392,8 +392,8 @@ function kitchenHouse(f, w, isRice) {
       }
     }
     bx(f, 0, 3.207, z, 1.656, 0.652, 0.242, 0xcec79f, grain)
-    board(f, 0, 3.16, z + 0.175, 1.254, 0.268, '潮汕风味', '#972414', '#e8b45c', 'KaiTi', 'menu')
-    board(f, -0.61, 2.827, z + 0.134, 0.238, 0.144, '39', '#1c4181', '#edf1dc', 'SimHei', 'plain')
+    board(f, 0, 3.16, z + 0.175, 1.254, 0.268, '潮汕风味', '#972414', '#e8b45c', 'Swatow Kai', 'menu')
+    board(f, -0.61, 2.827, z + 0.134, 0.238, 0.144, '39', '#1c4181', '#edf1dc', 'Swatow Hei', 'plain')
     tube(f, 0, 3.209, 0.836, 1.37, 0, 6.17)
     piaoxiangHall(f, w0, back, depth)
     bulb(f, 1.193, 2.831, -1.142, 0.976, 0xffb668, 4.411, 5.24, 0.876)

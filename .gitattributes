@@ -7,3 +7,4 @@
 *.woff2 binary
 *.webp binary
 *.json text eol=lf
+*.ttf binary

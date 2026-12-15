@@ -194,5 +194,5 @@ export function deskFan(f, x, y, z, a = 0, tall = false, moving = false, tint = 
   steelCage(g, 0, y0, 0.065, r, moving ? 1 : 0)
   cap(g, 0, y0, 0.162, 0, y0, 0.189, 0.049, 0.043, dark, milkPaint, 22)
   cap(g, 0, y0, 0.189, 0, y0, 0.192, 0.026, 0.024, 0xb8a260, hansom, 19)
-  face(g, 0, y0, 0.194, 0.042, 0.019, textSign('风华', '#bf9f66', '#4b3b1c', 'KaiTi', 'plain'))
+  face(g, 0, y0, 0.194, 0.042, 0.019, textSign('风华', '#bf9f66', '#4b3b1c', 'Swatow Kai', 'plain'))
 }

@@ -371,7 +371,7 @@ function childrensStore(f, w) {
       s < 0 ? '夏装\n新款' : '换季\n优惠',
       '#f8db9b',
       '#ac3325',
-      'SimHei',
+      'Swatow Hei',
       'card',
     )
   }

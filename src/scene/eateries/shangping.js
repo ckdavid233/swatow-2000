@@ -28,7 +28,7 @@ function shutter(f, w) {
     bx(f, s * (w * 0.5 - 0.232), 1.921, 0.163, 0.084, 3.478, 0.116, 0x4e6557, sheet)
     bx(f, s * (w * 0.5 - 0.166), 1.815, 0.16, 0.064, 3.371, 0.099, 0x514832, metal)
   }
-  board(f, -0.066, 3.574, 2.593, w + 0.021, 0.855, '商平无米粿', sunflower, ink, 'SimHei', 'shop')
+  board(f, -0.066, 3.574, 2.593, w + 0.021, 0.855, '商平无米粿', sunflower, ink, 'Swatow Hei', 'shop')
   for (let s of [-1, 1]) {
     let x = s * 1.379
     bar(f, x, 4.103, 2.432, x, 4.279, 3.188, 0.017, 0x574939, roadRail, 8)
@@ -47,11 +47,11 @@ function shutter(f, w) {
     '商　平\n杏仁糊\n芝麻糊',
     sunflower,
     '#9d2118',
-    'SimHei',
+    'Swatow Hei',
     'card',
   )
   let q = Fwd(f, -2.543, -3.834, PI * 0.5)
-  board(q, 0, 2.21, 0.099, 2.52, 1.307, '杏 仁 糊\n芝 麻 糊', sunflower, ink, 'SimHei', 'card')
+  board(q, 0, 2.21, 0.099, 2.52, 1.307, '杏 仁 糊\n芝 麻 糊', sunflower, ink, 'Swatow Hei', 'card')
   face(
     f,
     2.721,
@@ -59,7 +59,7 @@ function shutter(f, w) {
     0.293,
     0.222,
     1.572,
-    textSign('商平无米粿', '#dfc366', '#972819', 'SimHei', 'gold', true),
+    textSign('商平无米粿', '#dfc366', '#972819', 'Swatow Hei', 'gold', true),
   )
 }
 export function buildShangping() {

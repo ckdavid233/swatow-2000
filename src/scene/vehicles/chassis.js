@@ -246,7 +246,7 @@ function wagon(f, v = false, c = 0x23725b) {
         0.004,
         0.556,
         0.102,
-        textSign('汕 头 出 租', '#e2ce9d', '#23523e', 'SimHei', 'plain'),
+        textSign('汕 头 出 租', '#e2ce9d', '#23523e', 'Swatow Hei', 'plain'),
       )
     }
   }
@@ -410,12 +410,12 @@ function wagon(f, v = false, c = 0x23725b) {
     carPress(g, 0, hi + 0.139, 0.093, 0.489, 0.137, 0.199, 0.024, 0, 0xbaa67e, oldEnamel)
     for (let s of [0, PI]) {
       let b = Fwd(g, 0, 0, s)
-      face(b, 0, hi + 0.141, 0.119, 0.409, 0.105, textSign('TAXI', '#e4ca87', '#345037', 'Arial', 'glow'))
+      face(b, 0, hi + 0.141, 0.119, 0.409, 0.105, textSign('TAXI', '#e4ca87', '#345037', 'Swatow Hei', 'glow'))
     }
     bar(f, -0.492, hi + 0.016, -0.818, -0.48, hi + 0.414, -0.966, 0.006, rubbery, metal, 5)
     let q = Fwd(f, -0.398, 0.746)
     bx(q, 0, lo + 0.117, 0.023, 0.292, 0.097, 0.043, 0x5d2723, solid)
-    face(q, 0, lo + 0.117, 0.047, 0.267, 0.086, textSign('空车', '#991e0e', '#f0d69f', 'SimHei', 'glow'))
+    face(q, 0, lo + 0.117, 0.047, 0.267, 0.086, textSign('空车', '#991e0e', '#f0d69f', 'Swatow Hei', 'glow'))
   } else {
     for (let s of [-1, 1])
       bar(f, 0.51 * s, hi + 0.114, -1.41, 0.51 * s, hi + 0.114, 1.114, 0.023, 0x564d3a, metal, 9)

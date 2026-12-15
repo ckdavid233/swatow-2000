@@ -187,13 +187,13 @@ function septemberTwelve(g, x, h, z) {
     const red = '#a12a18',
       nor = '#3a2b23',
       gold = '#ffe4a5'
-    txt('汕 头 日 历', 448, 81, 82, gold, 'STZhongsong', 'bold')
-    txt('二〇〇〇年    九月', 448, 235, 64, nor, 'STZhongsong')
+    txt('汕 头 日 历', 448, 81, 82, gold, 'Swatow Song', 'bold')
+    txt('二〇〇〇年    九月', 448, 235, 64, nor, 'Swatow Song')
     rect(36, 305, 822, 3, red)
-    txt('12', 453, 543, 462, red, 'Times New Roman', 'bold')
-    txt('星期二', 444, 812, 54, nor, 'SimHei')
+    txt('12', 453, 543, 462, red, 'Swatow Roman', 'bold')
+    txt('星期二', 444, 812, 54, nor, 'Swatow Hei')
     rect(55, 863, 784, 117, red)
-    txt('八月十五    中秋', 450, 924, 64, gold, 'STZhongsong')
+    txt('八月十五    中秋', 450, 924, 64, gold, 'Swatow Song')
     for (let j = 0; j < 28; j++) rect(38 + j * 30, 282, 16, 7, red)
   })
   bx(f, 0, h, 0, 0.409, 0.541, 0.024, 0x744327, wood)
@@ -494,7 +494,7 @@ function everydayObjects(room, right, left, rear, back) {
     ['家和万事兴', 2.03],
   ]
   for (let [label, x] of strips)
-    face(rear, x, F + 1.292, 0.096, 0.136, 1.013, textSign(label, '#8b2b1d', '#d2a56e', 'KaiTi', 'ink', true))
+    face(rear, x, F + 1.292, 0.096, 0.136, 1.013, textSign(label, '#8b2b1d', '#d2a56e', 'Swatow Kai', 'ink', true))
 }
 
 function finishRoom() {
@@ -600,7 +600,7 @@ function finishRoom() {
     0.021,
     1.314,
     0.448,
-    textSign('花好月圆', '#652315', '#fbdca4', 'STXINGKA', 'gold'),
+    textSign('花好月圆', '#652315', '#fbdca4', 'Swatow Brush', 'gold'),
   )
   // Offset chairs leave a path down the side and a seat empty at the table.
   stool(f, -0.665, -1.27, 0.94, F)

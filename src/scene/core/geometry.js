@@ -1,3 +1,4 @@
+import './typefaces.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import fs from 'node:fs'
@@ -209,7 +210,7 @@ function canvasTex(w, h, draw) {
   tx.anisotropy = 8
   return tx
 }
-function markText(label, p, w, h, rot, col = '#ffe49a', font = 'STKaiti,KaiTi,serif', spacing = 0.05) {
+function markText(label, p, w, h, rot, col = '#ffe49a', font = '"Swatow Kai","Swatow Song",serif', spacing = 0.05) {
   let st = canvasTex(1024, 256, (ctx, W, H) => {
     ctx.font = 'bold ' + Math.min(232, 1170 / label.length) + 'px ' + font
     ctx.fillStyle = col

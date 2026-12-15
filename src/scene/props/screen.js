@@ -606,7 +606,7 @@ function piaoxiangHall(f, w, back, depth) {
   bx(back, 0, 2.964, 0.116, 1.596, 0.807, 0.142, 0x302519, wood)
   bx(back, 0, 2.964, 0.188, 1.462, 0.694, 0.047, 0xd4c7a4, oldEnamel)
   for (let [j, t] of ['保持傳統', '精化技藝'].entries()) {
-    face(back, 0, 3.116 - j * 0.308, 0.217, 1.286, 0.313, textSign(t, '#e2d7bd', '#251f18', 'KaiTi', 'plain'))
+    face(back, 0, 3.116 - j * 0.308, 0.217, 1.286, 0.313, textSign(t, '#e2d7bd', '#251f18', 'Swatow Kai', 'plain'))
   }
   for (let s of [-1, 1]) {
     bx(back, s * 0.71, 2.967, 0.212, 0.013, 0.704, 0.023, 0xc99951, metal)

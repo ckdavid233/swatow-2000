@@ -43,14 +43,14 @@ def contacts(which, heading, captions, w=1056, timed=True):
     for j, (n, cue) in enumerate(captions):
         x, y = margin + (j % 2) * (w + gutter), 101 + (j // 2) * (h + 82)
         img.paste(frame(n, w), (x, y))
-        draw.text((x + 1, y + h + 33), f"0{j+1}", accent, font("georgia", 28), anchor="lm")
+        draw.text((x + 1, y + h + 33), f"0{j+1}", accent, font("Roman", 28), anchor="lm")
         draw.line((x + 54, y + h + 35, x + 92, y + h + 35), fill=accent, width=2)
         draw.text((x + 111, y + h + 34), cue, warm, font(SONG, 27), anchor="lm")
         draw.text(
             (x + w - 5, y + h + 34),
             f"{n//60:02d}″ {n%60:02d}" if timed else "试镜",
             quiet,
-            font("georgia", 24),
+            font("Roman", 24),
             anchor="rm",
         )
     img.save(OUT / (which + ".jpg"), quality=95, subsampling=0)

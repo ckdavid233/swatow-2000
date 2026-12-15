@@ -343,7 +343,7 @@ function rearEmblem(F) {
   )
   let g = Fwd(F, -1.219, 0, -PI / 2)
   pressed(g, 0, 0.322, 0, 0.342, 0.19, 0.018, 0.0069, 0x285c4a, bikeLacquer, 2)
-  face(g, 0, 0.324, 0.011, 0.326, 0.158, textSign('汕 ２８６５', '#296649', '#dedbb2', 'SimHei', 'plain'))
+  face(g, 0, 0.324, 0.011, 0.326, 0.158, textSign('汕 ２８６５', '#296649', '#dedbb2', 'Swatow Hei', 'plain'))
   for (let s of [-1, 1]) {
     bar(g, 0.126 * s, 0.468, -0.075, 0.126 * s, 0.376, -0.003, 0.0094, 0x594e40, metal, 6)
     cap(g, 0.136 * s, 0.394, 0.009, 0.136 * s, 0.394, 0.017, 0.0066, 0.0057, 0xb9ad83, bicycleChrome, 6)

@@ -257,7 +257,7 @@ function stand(f) {
     }
   for (let x of [-1.064, 1.074]) bx(q, x, 0.584, 0, 0.021, 0.817, 0.933, 0x918573, seared)
   exclude(q, 2.196, 1.095)
-  board(q, -0.198, 0.613, 0.552, 1.646, 0.616, '商平无米粿', '#dbb443', '#a4160c', 'SimHei', 'shop')
+  board(q, -0.198, 0.613, 0.552, 1.646, 0.616, '商平无米粿', '#dbb443', '#a4160c', 'Swatow Hei', 'shop')
 }
 export function griddleLine(f) {
   stand(f)
@@ -273,5 +273,5 @@ export function griddleLine(f) {
   for (let k = 0; k < 4; k++) tabletopJar(f, -1.667 + 0.117 * k, y, -0.618 - 0.014 * Math.sin(k), k)
   holder(f, -0.327, y, -0.614, 25)
   let post = Fwd(f, -1.019, -0.437)
-  board(post, 0.03, 0.612, 0.033, 1.501, 0.612, '杏仁糊　芝麻糊', '#e4bf4d', '#ac1b12', 'SimHei', 'shop')
+  board(post, 0.03, 0.612, 0.033, 1.501, 0.612, '杏仁糊　芝麻糊', '#e4bf4d', '#ac1b12', 'Swatow Hei', 'shop')
 }

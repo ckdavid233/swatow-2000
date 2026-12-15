@@ -177,8 +177,8 @@ function pagesOfCake(g, x, y, z, a) {
       circle(320 + 214 * cos(a), 320 + 214 * sin(a), 47, '#ffd589', 4)
     }
     circle(320, 320, 196, '#f6d794')
-    text('书册糕', 320, 318, 114, '#a42a15', 'STXingkai')
-    text('潮 州 风 味', 318, 426, 41, '#b32c1a', 'SimSun')
+    text('书册糕', 320, 318, 114, '#a42a15', 'Swatow Brush')
+    text('潮 州 风 味', 318, 426, 41, '#b32c1a', 'Swatow Song')
   })
   fileOnTable(b, -0.027, y + 0.0827, 0, 0.101, 0.1, label, 11)
 }

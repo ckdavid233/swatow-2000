@@ -118,7 +118,7 @@ function neighbouring(f, x, w, arc, n) {
   bankID(203, 'int')
   rolling(q, w - 0.393, n % 6, -0.097, 0.185, 2.73, Math.abs(x) > 14 ? 81 : 11)
   if (n % 4 !== 3)
-    board(q, 0, 3.17, 0.03, w - 0.432, 0.678, ...nameplates[n % nameplates.length], 'KaiTi', 'board')
+    board(q, 0, 3.17, 0.03, w - 0.432, 0.678, ...nameplates[n % nameplates.length], 'Swatow Kai', 'board')
   if (n % 3 === 0 || n % 7 === 4)
     tarp(
       q,
@@ -141,7 +141,7 @@ function neighbouring(f, x, w, arc, n) {
         0.091,
         0.193,
         0.348,
-        textSign(j ? '修　理\n单　车' : '招　租\n面　议', '#ccaf79', '#613225', 'SimSun', 'card'),
+        textSign(j ? '修　理\n单　车' : '招　租\n面　议', '#ccaf79', '#613225', 'Swatow Song', 'card'),
       )
     if (n % 2 === 0) bulb(q, 0.257, 2.867, 0.781, 0.622, 0xffae56, 2.56, 4.923, 0.663, true)
     if (n % 4 === 1) pottedFern(q, w * 0.372, 0.182, 0.568, n, 1.492)

@@ -246,7 +246,7 @@ function produceShop() {
         0.014,
         0.276,
         0.163,
-        textSign(['青　菜', '潮州柑', '番　茄'][i / 2], '#c3a56b', '#402915', 'STKaiti', 'plain'),
+        textSign(['青　菜', '潮州柑', '番　茄'][i / 2], '#c3a56b', '#402915', 'Swatow Kai', 'plain'),
       )
     }
   }
@@ -275,7 +275,7 @@ function produceShop() {
   vegetableScale(g, 0, 0.688, 0)
   exclude(g, 0.644, 0.551)
   let k = Fwd(base, -1.968, 1.188, 0.062)
-  board(k, 0, 2.284, 0.162, 0.698, 0.338, '时令瓜果', '#822d17', '#f3d38b', 'STKaiti', 'plain')
+  board(k, 0, 2.284, 0.162, 0.698, 0.338, '时令瓜果', '#822d17', '#f3d38b', 'Swatow Kai', 'plain')
   for (let i of [-1, 1]) bar(k, i * 0.256, 2.415, 0.16, i * 0.256, 3.114, 0.162, 0.007, 0x65422b)
   bulb(base, -0.288, 2.303, 1.413, 0.84, 0xffc477, 3.91, 4.267, 0.682, true)
   exclude(f, 3.995, 1.85, 0, 0.31)

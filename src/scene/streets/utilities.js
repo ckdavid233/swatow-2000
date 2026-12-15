@@ -129,7 +129,7 @@ const erectPoles = () =>
           ['修 伞\n换拉链', '修 单 车\n补 胎', '刻 章\n配匙', '出租\n单 间'][i % 4],
           0xb4ac81,
           0x37362b,
-          'KaiTi',
+          'Swatow Kai',
           'card',
         ),
       )

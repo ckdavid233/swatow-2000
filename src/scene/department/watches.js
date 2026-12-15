@@ -97,7 +97,7 @@ export function watches() {
     const x = (i - 4) * 0.398
     for (let k = -1; k < 2; k++) wristwatch(f, x + k * 0.103, y + 0.638, 0.102, (k + 5 * i) % 8)
     bx(f, x, y + 0.443, 0.022, 0.296, 0.154, 0.269, colors[i % 6], cardboard)
-    face(f, x, y + 0.44, 0.16, 0.237, 0.107, textSign('机 械 表', '#e0cd97', '#794334', 'SimSun', 'small'))
+    face(f, x, y + 0.44, 0.16, 0.237, 0.107, textSign('机 械 表', '#e0cd97', '#794334', 'Swatow Song', 'small'))
   }
   for (let k of [-1, 1]) {
     bx(f, k * 1.421, t + 0.066, -0.028, 0.406, 0.13, 0.268, 0x532f1f, wood)

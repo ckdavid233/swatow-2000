@@ -57,7 +57,7 @@ export function shopShell(f, profile, kind, layout) {
     '#244437',
     '#f2d6a0',
   )
-  board(f, 0, 4.044, 3.501, bay.width - 0.214, 0.822, shopNames[kind], ...shopColors[kind], 'STKaiti', 'shop')
+  board(f, 0, 4.044, 3.501, bay.width - 0.214, 0.822, shopNames[kind], ...shopColors[kind], 'Swatow Kai', 'shop')
   shopLamp(Fwd(f, doorway.x, 0), doorway.width, kind)
   source(
     f(doorway.x, 2.831, -0.386),

@@ -158,7 +158,7 @@ function fans(f, x, y, z, R = 0.309, age = 0) {
   cap(h, 0, y, plane + 0.093, 0, y, plane + 0.132, 0.068, 0.064, C, milkPaint, 22)
   cap(h, 0, y, plane + 0.132, 0, y, plane + 0.139, 0.056, 0.055, caseCol, seaMotor, 20)
   circularStrip(h, 0, y, plane + 0.141, 0.051, 0.051, 0.003, 0xc4ac7b, metal, 26, 5)
-  face(h, 0, y, plane + 0.141, 0.073, 0.032, textSign('风 华', '#294641', '#e9d298', 'STKaiti', 'plain'))
+  face(h, 0, y, plane + 0.141, 0.073, 0.032, textSign('风 华', '#294641', '#e9d298', 'Swatow Kai', 'plain'))
   // A thin ageing electrical lead laid against the wall.
   bentRack(
     h,
@@ -247,7 +247,7 @@ function windowCooler(F, x, y, z, style, near = true) {
     0.482,
     0.136,
     0.063,
-    textSign('冷 气', '#854133', '#eee2c2', 'SimHei', 'menu'),
+    textSign('冷 气', '#854133', '#eee2c2', 'Swatow Hei', 'menu'),
   )
   for (let s of [-1, 1]) {
     let X = 0.312 * s

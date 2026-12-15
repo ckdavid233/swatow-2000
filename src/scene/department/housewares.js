@@ -34,7 +34,7 @@ export function packageBox(f, x, y, z, w, h, d, key, a = 0, detail = true) {
   bx(g, 0, y + h * 0.937, 0, w + 0.002, h * 0.107, d + 0.003, 0xb58951, cardboard)
   if (!detail) return
   bx(g, 0, y + h * 0.475, d * 0.5, w * 0.886, h * 0.682, 0.0018, 0xd2b47d, cardboard)
-  face(g, 0, y + h * 0.47, d * 0.5 + 0.0012, w * 0.843, h * 0.625, textSign(title, bg, ink, 'KaiTi', 'small'))
+  face(g, 0, y + h * 0.47, d * 0.5 + 0.0012, w * 0.843, h * 0.625, textSign(title, bg, ink, 'Swatow Kai', 'small'))
   for (let k of [-1, 1])
     bx(g, k * w * 0.495, y + h * 0.719, 0.001, 0.004, 0.086 * h, d + 0.005, 0xddc796, cardboard)
 }
@@ -134,7 +134,7 @@ export function thermos(f, x, y, z, col, az = 0, hero = false) {
       }
       ell(q(0, base, 0.08), 0.005, 0.005, 0.002, red, oldEnamel, q.a)
     }
-    const label = textSign('保 温 瓶', '#e3cc9b', '#96422c', 'KaiTi', 'small')
+    const label = textSign('保 温 瓶', '#e3cc9b', '#96422c', 'Swatow Kai', 'small')
     surface(
       11,
       1,
@@ -182,7 +182,7 @@ export function enamelCup(f, x, y, z, i, angle = 0, hero = false) {
     4,
   )
   if (hero) {
-    const sign = textSign(i % 2 ? '光荣' : '先进', '#e4dfcb', '#a22c19', 'STZhongsong', 'plain')
+    const sign = textSign(i % 2 ? '光荣' : '先进', '#e4dfcb', '#a22c19', 'Swatow Song', 'plain')
     surface(
       7,
       1,

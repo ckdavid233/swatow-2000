@@ -334,7 +334,7 @@ export function tabletopJar(f, x, y, z, index = 0) {
     width + 0.002,
     width * 1.267,
     h * 0.314,
-    textSign(['卤', '辣', '醋', '酱'][index], '#dec38e', '#9c2616', 'KaiTi', 'gold'),
+    textSign(['卤', '辣', '醋', '酱'][index], '#dec38e', '#9c2616', 'Swatow Kai', 'gold'),
   )
   for (let dy of [0.031, h * 0.643])
     bar(f, x, y + dy, z, x, y + dy + 0.00191, z, width + 0.00121, 0xa44326, glazed, 18)

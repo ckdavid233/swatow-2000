@@ -71,7 +71,7 @@ function noteBook(f, x, y, z, a, invoice = false) {
     bx(g, 0, y + 0.042, -0.299 * D + (0.706 * D * i) / rows, w * 0.885, 0.0006, 0.0007, 0xa44636, cardboard)
   for (let k of [-0.44, -0.16, 0.09, 0.239, 0.443])
     bx(g, k * w, y + 0.042, 0.055 * D, 0.0009, 0.0007, D * 0.711, 0x8e5444, cardboard)
-  const label = textSign(invoice ? '销 货 单' : '商 品 登 记 簿', '#e7dcba', '#762d25', 'SimSun', 'plain')
+  const label = textSign(invoice ? '销 货 单' : '商 品 登 记 簿', '#e7dcba', '#762d25', 'Swatow Song', 'plain')
   surface(2, 1, (u, v) => g((u - 0.5) * w * 0.757, y + 0.042, -0.407 * D + 0.11 * D * (0.5 - v)), label)
   for (let j = 0; j < 3; j++) {
     const t = Fwd(g, 0, 0, j === 0 ? -0.218 : -0.143)
@@ -130,11 +130,11 @@ export function register(f, x, y, z, a = 0) {
     -0.059,
     0.178,
     0.041,
-    textSign('1 8 . 6 0', '#112d27', '#b2d497', 'SimSun', 'plain'),
+    textSign('1 8 . 6 0', '#112d27', '#b2d497', 'Swatow Song', 'plain'),
   )
   cap(g, 0.114, y + 0.261, -0.122, 0.114, y + 0.354, -0.122, 0.013, 0.012, 0x2b3330, bakelite, 10)
   bx(g, 0.091, y + 0.372, -0.122, 0.218, 0.068, 0.042, 0x404439, bakelite, true)
-  const m = textSign('￥ 18.60', '#192d22', '#d7dd94', 'SimSun', 'plain')
+  const m = textSign('￥ 18.60', '#192d22', '#d7dd94', 'Swatow Song', 'plain')
   for (let k of [0, PI]) face(Fwd(g, 0.091, -0.122, k), 0, y + 0.372, 0.024, 0.192, 0.051, m)
   surface(
     7,

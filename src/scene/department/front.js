@@ -79,7 +79,7 @@ function doorway(F, w, j) {
       doorLeaf(Fwd(inner, -s * gap * 0.123, 0.128), gap * 0.245, s)
     }
     let motif = j === 5 ? '欢迎光临' : j === 3 ? '百 货 大 楼' : '营业时间  9:00—21:00'
-    const sign = textSign(motif, '#173e38', '#f0d992', 'STZhongsong', 'small')
+    const sign = textSign(motif, '#173e38', '#f0d992', 'Swatow Song', 'small')
     for (let x of [-0.539, 0.539]) bar(f, x, 2.762, 0.26, x, 3.67, 0.26, 0.006, 0x3f3c31, roadRail, 5)
     bx(f, 0, 2.928, 0.26, 1.641, 0.31, 0.068, 0x87592d, wood)
     face(f, 0, 2.928, 0.296, 1.568, 0.269, sign)

@@ -708,7 +708,7 @@ function outfitInterior(f, w, t, id) {
     workStool(f, -1.27, -2.233, -0.234)
     oldShopDress(f)
     let w = Fwd(f, -capY, -3.948, PI * 0.5)
-    board(w, -0.516, 2.061, 0.034, 1.03, 0.364, '代改裤脚', '#d6c2a1', '#6d2c1f', 'KaiTi', 'menu')
+    board(w, -0.516, 2.061, 0.034, 1.03, 0.364, '代改裤脚', '#d6c2a1', '#6d2c1f', 'Swatow Kai', 'menu')
     let wall = Fwd(f, -capY + 0.04, -4.539, PI * 0.5)
     bar(wall, 0.059, 0.239, 0.029, 0.059, 1.822, 0.029, 0.026, 0xad935f, wood, 6)
     for (let i = 0; i < 63; i++) {
@@ -746,7 +746,7 @@ function outfitInterior(f, w, t, id) {
     }
     exclude(g, 1.216, 0.665)
     contact(g(0, 0.165, 0), 1.707, 1.123, g.a, 0.464)
-    board(f, -1.602, 2.04, -4.925, 1.151, 0.319, '校服　童裙', '#ede1bd', '#a02b1c', 'SimHei', 'small')
+    board(f, -1.602, 2.04, -4.925, 1.151, 0.319, '校服　童裙', '#ede1bd', '#a02b1c', 'Swatow Hei', 'small')
     for (let s of [-1, 1])
       bar(f, -1.602 + s * 0.459, 2.202, -4.918, -1.602 + s * 0.459, 3.664, -4.915, 0.0034, 0x84694a, cork, 4)
   } else {
@@ -754,7 +754,7 @@ function outfitInterior(f, w, t, id) {
     repairBench(f, -1.673, -3.984, 0.754)
     workStool(f, -1.218, -3.218, 0.371)
     let hung = Fwd(f, -capY + 0.017, -4.05, PI / 2)
-    board(hung, 0, 1.844, 0.046, 1.26, 0.397, '补鞋　换底　钉掌', '#dfc292', '#832e1a', 'KaiTi', 'small')
+    board(hung, 0, 1.844, 0.046, 1.26, 0.397, '补鞋　换底　钉掌', '#dfc292', '#832e1a', 'Swatow Kai', 'small')
     for (let j = 0; j < 7; j++) {
       let X = -0.73 + j * 0.226
       bar(hung, X, 2.426, 0, X, 2.443, 0.157, 0.011, 0x6e5f4b, metal, 7)
@@ -886,7 +886,7 @@ function cobblerStock(f, q) {
       0.465,
       0.201,
       0.075,
-      textSign(j === 0 ? '牛皮面' : '新到货', '#ebd9b2', '#692618', 'KaiTi', 'small'),
+      textSign(j === 0 ? '牛皮面' : '新到货', '#ebd9b2', '#692618', 'Swatow Kai', 'small'),
     )
   }
   let bench = Fwd(f, 1.186, -3.333, -0.083)
@@ -934,7 +934,7 @@ function cobblerStock(f, q) {
     0.001,
     0.115,
     0.06,
-    textSign('回力　３４', 0xe1c98e, 0x74462b, 'SimHei', 'plain'),
+    textSign('回力　３４', 0xe1c98e, 0x74462b, 'Swatow Hei', 'plain'),
   )
   bentRack(
     at,

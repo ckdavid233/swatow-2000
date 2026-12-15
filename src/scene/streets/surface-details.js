@@ -77,7 +77,7 @@ function billFromShop(kind) {
           c.fill()
         }
       }
-      function chars(row, x, y, size, step, color, font = 'SimSun') {
+      function chars(row, x, y, size, step, color, font = 'Swatow Song') {
         for (let k = 0; k < row.length; k++) text(row[k], x, y + k * step, size, color, font, 'bold')
       }
       if (kind === 0) {
@@ -85,8 +85,8 @@ function billFromShop(kind) {
         thin(28, 29, 670, 954, red, 8)
         thin(42, 45, 642, 922, red, 3)
         rect(51, 57, 626, 119, red)
-        text('潮 剧 公 演', 363, 119, 74, cream, 'SimSun', 'bold')
-        text('荔 镜 记', 377, 293, 147, red, 'STXingkai')
+        text('潮 剧 公 演', 363, 119, 74, cream, 'Swatow Song', 'bold')
+        text('荔 镜 记', 377, 293, 147, red, 'Swatow Brush')
         line(
           [
             [78, 785],
@@ -132,8 +132,8 @@ function billFromShop(kind) {
             circle(x + cos(a) * d, y + sin(a) * d, 3 + (k % 3), k % 3 ? '#c55e31' : '#f4aa5b')
           }
         }
-        text('今晚七时三十分', 366, 829, 59, ink, 'SimHei', 'bold', 76)
-        text('欢 迎 侨 胞　阖 家 欣 赏', 364, 916, 40, red, 'SimSun')
+        text('今晚七时三十分', 366, 829, 59, ink, 'Swatow Hei', 'bold', 76)
+        text('欢 迎 侨 胞　阖 家 欣 赏', 364, 916, 40, red, 'Swatow Song')
       } else if (kind === 1) {
         rect(18, 18, 692, 976, navy)
         rect(29, 29, 670, 954, cream)
@@ -161,19 +161,19 @@ function billFromShop(kind) {
             3,
           )
         }
-        text('中秋', 354, 337, 179, red, 'STXingkai')
-        text('灯 谜 会', 364, 518, 107, red, 'SimSun', 'bold')
+        text('中秋', 354, 337, 179, red, 'Swatow Brush')
+        text('灯 谜 会', 364, 518, 107, red, 'Swatow Song', 'bold')
         for (let j = 0; j < 7; j++) {
           let y = 682 + j * 13
           for (let k = 0; k < 12; k++) oval(76 + k * 53, y, 21, 7, khaki, 2)
         }
-        text('农历八月十五日晚', 356, 852, 61, red, 'SimHei', 'bold', 73)
-        text('齐 来 猜 灯 谜　共 赏 一 轮 月', 364, 932, 33, navy, 'KaiTi')
+        text('农历八月十五日晚', 356, 852, 61, red, 'Swatow Hei', 'bold', 73)
+        text('齐 来 猜 灯 谜　共 赏 一 轮 月', 364, 932, 33, navy, 'Swatow Kai')
       } else if (kind === 2) {
         rect(31, 23, 668, 951, red)
         rect(53, 44, 626, 914, '#ebc049')
         rect(46, 237, 636, 435, '#e8ddc2')
-        text('彩色冲印', 367, 147, 129, red, 'SimHei', 'bold', 146)
+        text('彩色冲印', 367, 147, 129, red, 'Swatow Hei', 'bold', 146)
         c.save()
         c.translate(355, 433)
         c.rotate(-0.134)
@@ -195,14 +195,14 @@ function billFromShop(kind) {
         circle(1, -9, 19, '#7f9992')
         circle(32, 27, 9, '#b4b7a4')
         c.restore()
-        text('快相　证件照', 364, 746, 77, ink, 'SimHei', 'bold')
+        text('快相　证件照', 364, 746, 77, ink, 'Swatow Hei', 'bold')
         rect(85, 818, 559, 107, red)
-        text('立 等 可 取', 364, 874, 67, cream, 'SimHei', 'bold')
+        text('立 等 可 取', 364, 874, 67, cream, 'Swatow Hei', 'bold')
       } else if (kind === 3) {
         c.setLineDash([16, 9])
         thin(33, 36, 660, 936, jade, 9)
         c.setLineDash([])
-        text('修　鞋', 355, 214, 187, navy, 'KaiTi', 'bold')
+        text('修　鞋', 355, 214, 187, navy, 'Swatow Kai', 'bold')
         line(
           [
             [82, 338],
@@ -211,8 +211,8 @@ function billFromShop(kind) {
           jade,
           8,
         )
-        text('换 底　钉 跟', 361, 470, 92, ink, 'KaiTi', 'bold')
-        text('补 皮　车 线', 361, 606, 92, ink, 'KaiTi', 'bold')
+        text('换 底　钉 跟', 361, 470, 92, ink, 'Swatow Kai', 'bold')
+        text('补 皮　车 线', 361, 606, 92, ink, 'Swatow Kai', 'bold')
         line(
           [
             [82, 721],
@@ -221,21 +221,21 @@ function billFromShop(kind) {
           jade,
           7,
         )
-        text('旧 鞋 翻 新', 352, 832, 82, red, 'SimHei', 'bold')
+        text('旧 鞋 翻 新', 352, 832, 82, red, 'Swatow Hei', 'bold')
       } else if (kind === 4) {
         thin(26, 26, 676, 960, red, 9)
-        text('公 用', 364, 206, 148, red, 'SimSun', 'bold')
-        text('电 话', 364, 427, 176, red, 'SimHei', 'bold')
+        text('公 用', 364, 206, 148, red, 'Swatow Song', 'bold')
+        text('电 话', 364, 427, 176, red, 'Swatow Hei', 'bold')
         rect(47, 565, 634, 198, red)
-        text('市 话　长 途', 364, 665, 87, cream, 'SimHei', 'bold')
-        text('请 在 柜 台 交 费', 364, 856, 59, ink, 'KaiTi')
+        text('市 话　长 途', 364, 665, 87, cream, 'Swatow Hei', 'bold')
+        text('请 在 柜 台 交 费', 364, 856, 59, ink, 'Swatow Kai')
       } else if (kind === 5) {
         thin(22, 27, 684, 958, rust, 6)
-        text('招 工', 361, 176, 172, ink, 'STXingkai')
-        text('本店诚聘', 364, 375, 86, red, 'SimHei', 'bold')
-        text('熟练车衣工', 359, 536, 103, navy, 'KaiTi', 'bold')
-        text('学徒数名', 364, 681, 91, navy, 'KaiTi', 'bold')
-        text('有　意　面　议', 364, 876, 78, red, 'KaiTi')
+        text('招 工', 361, 176, 172, ink, 'Swatow Brush')
+        text('本店诚聘', 364, 375, 86, red, 'Swatow Hei', 'bold')
+        text('熟练车衣工', 359, 536, 103, navy, 'Swatow Kai', 'bold')
+        text('学徒数名', 364, 681, 91, navy, 'Swatow Kai', 'bold')
+        text('有　意　面　议', 364, 876, 78, red, 'Swatow Kai')
       } else {
         thin(17, 18, 694, 978, red, 7)
         for (let j = 0; j < 8; j++)
@@ -247,7 +247,7 @@ function billFromShop(kind) {
             '#c69063',
             2.9,
           )
-        text('通　告', 364, 155, 113, red, 'STZhongsong', 'bold')
+        text('通　告', 364, 155, 113, red, 'Swatow Song', 'bold')
         for (let [k, t] of [
           '今日营业时间',
           '由上午八时起',
@@ -255,8 +255,8 @@ function billFromShop(kind) {
           '中秋佳节照常',
           '敬请互相知照',
         ].entries())
-          text(t, 364, 356 + k * 101, 66, ink, 'KaiTi', '', 86)
-        text('本 店 启', 507, 898, 54, red, 'KaiTi')
+          text(t, 364, 356 + k * 101, 66, ink, 'Swatow Kai', '', 86)
+        text('本 店 启', 507, 898, 54, red, 'Swatow Kai')
       }
       for (let k = 0; k < 7964; k++) {
         let x = range(0, W),

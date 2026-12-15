@@ -190,7 +190,7 @@ function landing(base, index) {
     index ? '贰楼　针织玩具' : '壹楼　日用百货',
     '#412d20',
     '#e6be81',
-    'STZhongsong',
+    'Swatow Song',
     'small',
   )
   bx(g, 0, base + 3.718, 0.154, 1.786, 0.344, 0.067, 0xa47b40, hansom)
@@ -229,7 +229,7 @@ function cabin() {
   for (let k = 0; k < 5; k++) {
     const y = H + 1.066 + k * 0.122,
       number = k < 3 ? ['开 门', '关 门', '警 铃'][k] : String(k - 2)
-    const mark = textSign(number, '#c5ae77', '#282520', 'SimSun', 'plain')
+    const mark = textSign(number, '#c5ae77', '#282520', 'Swatow Song', 'plain')
     const lit = k >= 3 ? agedDial : bakelite
     face(panel, -0.046, y, 0.021, 0.081, 0.05, mark)
     cap(panel, 0.043, y, 0.019, 0.043, y, 0.027, 0.039, 0.037, 0x4d3d2c, hansom, 24)
@@ -259,7 +259,7 @@ function cabin() {
     0.044,
     0.377,
     0.092,
-    textSign('限乘  8 人', '#332922', '#f6e3ae', 'SimSun', 'small'),
+    textSign('限乘  8 人', '#332922', '#f6e3ae', 'Swatow Song', 'small'),
   )
   const notice = Fwd(g, -0.811, -0.249, PI)
   bx(notice, 0, H + 1.504, 0, 0.254, 0.323, 0.029, 0x855b39, hansom)
@@ -270,7 +270,7 @@ function cabin() {
     0.017,
     0.233,
     0.299,
-    textSign('乘梯须知\n先下后上\n请勿倚门\n爱护公物', '#d4ccaf', '#472c22', 'SimSun', 'card'),
+    textSign('乘梯须知\n先下后上\n请勿倚门\n爱护公物', '#d4ccaf', '#472c22', 'Swatow Song', 'card'),
   )
   moving()
   for (let s of [-1, 1]) {

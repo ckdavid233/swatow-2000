@@ -362,7 +362,7 @@ function balmBottle(f, x, y, z, style = 0, sz = 1) {
         style % 2 ? '发 蜡' : '发 乳',
         style % 2 ? '#9f3923' : '#dbca93',
         style % 2 ? '#e8d29e' : '#5c4129',
-        'KaiTi',
+        'Swatow Kai',
         'plain',
       ),
     )
@@ -592,7 +592,7 @@ function splitAir(f, x, y, z) {
       j === 0 ? 0x7eab4c : 0x685434,
       j === 0 ? lit : milkPaint,
     )
-  face(g, 0, y - 0.009, 0.278, 0.13, 0.035, textSign('春　风', '#cabf99', '#685949', 'KaiTi', 'plain'))
+  face(g, 0, y - 0.009, 0.278, 0.13, 0.035, textSign('春　风', '#cabf99', '#685949', 'Swatow Kai', 'plain'))
   bentRack(
     g,
     [
@@ -783,7 +783,7 @@ function salon(f, w) {
       j < 0 ? '剪发　洗发' : '电发　染发',
       '#d8d0a2',
       '#8f3024',
-      'SimHei',
+      'Swatow Hei',
       'plain',
     )
     let wall = Fwd(f, j * (q - 0.195), -2.268, -j * PI * 0.5)
@@ -866,10 +866,10 @@ function salon(f, w) {
     '男女理发　洗剪吹　电发',
     '#356355',
     '#e7d9ac',
-    'SimHei',
+    'Swatow Hei',
     'plain',
   )
-  board(f, 0, 4.011, 3.491, w - 0.252, 0.824, '金凤理发店', '#824032', '#efcf93', 'KaiTi', 'shop')
+  board(f, 0, 4.011, 3.491, w - 0.252, 0.824, '金凤理发店', '#824032', '#efcf93', 'Swatow Kai', 'shop')
   stripedLamp(f, 2.297, 2.801, 2.126)
   // A raised terrazzo threshold with a worn bronze strip.
   bx(f, 0, 0.211, -0.603, 2.079, 0.139, 0.441, 0x87725a, stone)

@@ -8,14 +8,14 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "build" / "lettering"
-FONTS = Path(os.environ.get("SWATOW_TYPE", str(Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts")))
+FONTS = Path(os.environ.get("SWATOW_TYPE", ROOT / "assets" / "lettering"))
 SUPERSAMPLE = 4
 W, H = 1080, 1920
 DARK = "#252e2b"
 LIGHT = "#fff6e0"
 RED = "#ae321a"
 CREAM = "#ffe6b6"
-BRUSH, SONG, KAI = "STXINGKA", "STZHONGS", "STKAITI"
+BRUSH, SONG, KAI = "Brush", "Song", "Kai"
 
 
 def canvas(h, w=W):
@@ -24,7 +24,7 @@ def canvas(h, w=W):
 
 @lru_cache(96)
 def face(name, size):
-    return ImageFont.truetype(str(FONTS / (name + ".TTF")), round(size * SUPERSAMPLE))
+    return ImageFont.truetype(str(FONTS / (name + ".ttf")), round(size * SUPERSAMPLE))
 
 
 def block(im, text, x, y, size, tracking=0, font=SONG, fill=LIGHT, stroke=0.38):

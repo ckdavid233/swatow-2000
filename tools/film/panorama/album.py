@@ -37,14 +37,14 @@ def print_page(out):
     stamp = canvas(137, 88)
     seal(stamp, 44, 66, 47, "鮀城")
     page.paste((s := finish(stamp)), (911, 151), s)
-    word(w - 83, 203, "1922 — 1997", "georgia", 39, rust, "rm")
+    word(w - 83, 203, "1922 — 1997", "Roman", 39, rust, "rm")
     word(w - 83, 259, "千禧年街景记忆", KAI, 29, soft, "rm")
     line(323, 2)
     for j, (year, title, n, a, b) in enumerate(CHAPTERS):
         y = 323 + j * 342
         still = ImageOps.fit(contact.frame(n, 608), (525, 291), method=Image.Resampling.LANCZOS)
         page.paste(still, (80, y + 25))
-        word(664, y + 70, str(year), "georgia", 66, rust)
+        word(664, y + 70, str(year), "Roman", 66, rust)
         word(664, y + 153, title, SONG, 44)
         word(664, y + 229, a, KAI, 35, soft)
         word(664, y + 277, b, KAI, 35, soft)

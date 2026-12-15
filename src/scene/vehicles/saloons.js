@@ -245,7 +245,7 @@ function saloon(f, executive) {
         0.001,
         0.521,
         0.104,
-        textSign('汕 头 出 租', '#b75f24', '#f7e0a6', 'SimHei', 'plain'),
+        textSign('汕 头 出 租', '#b75f24', '#f7e0a6', 'Swatow Hei', 'plain'),
       )
       for (let j = 0; j < 9; j++)
         for (let k = 0; k < 2; k++)
@@ -429,12 +429,12 @@ function saloon(f, executive) {
     carPress(g, 0, m.tall + 0.087, 0.078, 0.428, 0.126, 0.179, 0.029, 0, 0xf1dc9c, milkPaint)
     for (let s of [0, PI]) {
       let l = Fwd(g, 0, 0, s)
-      face(l, 0, m.tall + 0.086, 0.102, 0.37, 0.094, textSign('TAXI', '#ecdeb4', '#154739', 'Arial', 'glow'))
+      face(l, 0, m.tall + 0.086, 0.102, 0.37, 0.094, textSign('TAXI', '#ecdeb4', '#154739', 'Swatow Hei', 'glow'))
     }
     bar(f, -0.471, m.tall - 0.024, -0.651, -0.472, m.tall + 0.358, -0.862, 0.005, black, metal, 6)
     let k = Fwd(f, -0.389, 0.786, -0.082)
     bx(k, 0, Y + 0.043, 0, 0.212, 0.074, 0.033, 0x882818, milkPaint, true)
-    face(k, 0, Y + 0.046, 0.018, 0.192, 0.066, textSign('空车', '#991d12', '#e8cc8f', 'SimHei', 'glow'))
+    face(k, 0, Y + 0.046, 0.018, 0.192, 0.066, textSign('空车', '#991d12', '#e8cc8f', 'Swatow Hei', 'glow'))
   }
   contact(f(0, 0.021, 0), W * 2.881, L * 2.617, f.a, 0.81)
   exclude(f, W * 2 + 0.069, L * 2 + 0.047)
@@ -453,7 +453,7 @@ function carEnd(f, e, s, len, H, W, base, C, plate) {
   if (back) {
     stamp(0, h, 0.014, 1.02, e ? 0.196 : 0.163, 0.083, 0.026, 0x332b27, rubberMat, 0.127)
     stamp(0, h, 0.025, 0.502, 0.164, 0.051, 0.011, 0x202423, rubberMat, 0.033)
-    face(g, 0, h, 0.037, 0.429, 0.131, textSign(plate, '#1d3f6a', '#dedcc8', 'SimHei', 'plain'))
+    face(g, 0, h, 0.037, 0.429, 0.131, textSign(plate, '#1d3f6a', '#dedcc8', 'Swatow Hei', 'plain'))
     bar(g, -0.097, h + 0.109, 0.029, 0.097, h + 0.109, 0.029, 0.011, 0x949184, metal, 7)
     for (let j of [-1, 1])
       stamp(j * 0.309, h + 0.044, 0.025, 0.108, 0.026, 0.021, 0.006, 0xbab4a4, bicycleChrome)
@@ -560,7 +560,7 @@ function carEnd(f, e, s, len, H, W, base, C, plate) {
   }
   if (!back) {
     stamp(0, y - 0.032, 0.107, 0.466, 0.151, 0.039, 0.014, 0x292723, rubberMat, 0)
-    face(g, 0, y - 0.031, 0.117, 0.429, 0.136, textSign(plate, '#1d3f6a', '#dedcc8', 'SimHei', 'plain'))
+    face(g, 0, y - 0.031, 0.117, 0.429, 0.136, textSign(plate, '#1d3f6a', '#dedcc8', 'Swatow Hei', 'plain'))
   }
 }
 

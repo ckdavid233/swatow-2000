@@ -161,7 +161,7 @@ function fittedShop(f, w, t, id, big) {
       shopNames[t],
       group[0],
       group[1],
-      t === 4 ? 'SimHei' : 'STKaiti',
+      t === 4 ? 'Swatow Hei' : 'Swatow Kai',
       'shop',
     )
   board(

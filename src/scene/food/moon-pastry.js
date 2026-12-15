@@ -32,7 +32,7 @@ function stamp() {
       c.quadraticCurveTo(0, 249, -16, 226)
       c.stroke()
     }
-    c.font = 'bold 181px "STKaiti","KaiTi","SimSun",serif'
+    c.font = 'bold 181px "Swatow Kai","Swatow Song",serif'
     c.textAlign = 'center'
     c.textBaseline = 'middle'
     c.fillText('中', -88, 1)

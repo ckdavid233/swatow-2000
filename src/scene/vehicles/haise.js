@@ -369,7 +369,7 @@ function shuttle(f) {
     press(0, 0.622, 0.086, 1.739, 0.074, 0.023, 0x282f2e, rubberMat, 0.292)
     let h = s > 0 ? 0.438 : 0.69
     press(0, h, 0.12, 0.476, 0.159, 0.018, 0x333737, metal)
-    face(g, 0, h, 0.134, 0.437, 0.131, textSign('粤D·52067', '#213f72', '#e8dcb9', 'SimHei', 'plain'))
+    face(g, 0, h, 0.134, 0.437, 0.131, textSign('粤D·52067', '#213f72', '#e8dcb9', 'Swatow Hei', 'plain'))
   }
   const z0 = (rear(H2) + front(H2)) * 0.5,
     d = (front(H2) - rear(H2)) * 0.5

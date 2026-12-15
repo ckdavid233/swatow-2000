@@ -91,7 +91,7 @@ function cargoBottles(g, x, y, z, a, flag = 0) {
     0.197,
     0.277,
     0.061,
-    textSign('汽 水　轻 放', '#865831', '#eed694', 'SimHei', 'plain'),
+    textSign('汽 水　轻 放', '#865831', '#eed694', 'Swatow Hei', 'plain'),
   )
 }
 function hireTruck(f) {
@@ -276,10 +276,10 @@ function hireTruck(f) {
     0.027,
     0.836,
     0.136,
-    textSign('粤 D　3 5 8 1 2', '#718b8c', '#e5d9b8', 'SimHei', 'plain'),
+    textSign('粤 D　3 5 8 1 2', '#718b8c', '#e5d9b8', 'Swatow Hei', 'plain'),
   )
   carPress(tail, 0, 0.654, 0.012, 0.481, 0.169, 0.089, 0.014, 0, 0x2a2b23, rubberMat)
-  face(tail, 0, 0.659, 0.027, 0.435, 0.124, textSign('粤D·35812', '#1e4067', '#efe4cb', 'SimHei', 'plain'))
+  face(tail, 0, 0.659, 0.027, 0.435, 0.124, textSign('粤D·35812', '#1e4067', '#efe4cb', 'Swatow Hei', 'plain'))
   // Headboard safety grid between the cargo and back light.
   for (let s of [-1, 1]) bx(f, s * 0.871, 1.604, 1.243, 0.056, 1.354, 0.068, paint, metal, true)
   for (let x = -3; x <= 3; x++) bx(f, x * 0.216, 1.61, 1.231, 0.03, 1.306, 0.041, paint, metal)
@@ -483,7 +483,7 @@ function cabNarrow(f, glaze, W, coat, F, B, zAx, H, T) {
       )
   }
   trim(0, 1.028, 0.051, 0.459, 0.134, 0.031, 0.012, 0x262a26, rubberMat)
-  face(g, 0, 1.029, 0.063, 0.416, 0.098, textSign('QINGLING', '#252721', '#cbc9bc', 'Arial', 'plain'))
+  face(g, 0, 1.029, 0.063, 0.416, 0.098, textSign('QINGLING', '#252721', '#cbc9bc', 'Swatow Hei', 'plain'))
   trim(0, 0.48, 0.108, 1.851, 0.301, 0.293, 0.071, coat, carcoat, 0.057)
   trim(0, 0.304, 0.064, 1.752, 0.065, 0.243, 0.014, 0x4f5150, metal, 0.042)
   for (let s of [-1, 1]) {
@@ -492,7 +492,7 @@ function cabNarrow(f, glaze, W, coat, F, B, zAx, H, T) {
     trim(s * 0.779, 0.474, 0.123, 0.187, 0.081, 0.047, 0.013, 0xccc4a5, lensCover)
   }
   trim(0, 0.48, 0.154, 0.472, 0.158, 0.067, 0.01, 0x242826, rubberMat)
-  face(g, 0, 0.484, 0.17, 0.446, 0.126, textSign('粤D·35812', '#1e4067', '#f2e7ce', 'SimHei', 'plain'))
+  face(g, 0, 0.484, 0.17, 0.446, 0.126, textSign('粤D·35812', '#1e4067', '#f2e7ce', 'Swatow Hei', 'plain'))
   let cz = (front(T) + back(T)) * 0.5,
     ez = (front(T) - back(T)) * 0.5
   let sectionR = [

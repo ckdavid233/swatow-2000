@@ -119,7 +119,7 @@ export function tinBus(f, x, y, z, a = 0, col = cherry, detailed = true, running
         0.006,
         0.049,
         0.013,
-        textSign(s > 0 ? '小公园' : '汕  头', '#214234', '#f0da9d', 'SimSun', 'plain'),
+        textSign(s > 0 ? '小公园' : '汕  头', '#214234', '#f0da9d', 'Swatow Song', 'plain'),
       )
       const side = Fwd(g, 0, 0, s === 1 ? 0 : PI)
       face(
@@ -129,7 +129,7 @@ export function tinBus(f, x, y, z, a = 0, col = cherry, detailed = true, running
         0.048,
         0.087,
         0.017,
-        textSign('汕 头 公 交', col === cherry ? '#992f1e' : '#255553', '#f7d596', 'STZhongsong', 'plain'),
+        textSign('汕 头 公 交', col === cherry ? '#992f1e' : '#255553', '#f7d596', 'Swatow Song', 'plain'),
       )
     }
   }
@@ -209,7 +209,7 @@ function tinyKiosk(f, y) {
         0.168,
         0.114,
         0.026,
-        textSign('中山纪念亭', '#2a2220', '#edca83', 'STZhongsong', 'plain'),
+        textSign('中山纪念亭', '#2a2220', '#edca83', 'Swatow Song', 'plain'),
       )
     } else {
       bx(u, 0, y + 0.122, 0.158, 0.124, 0.008, 0.009, cream, porcelain)
@@ -312,7 +312,7 @@ export function clockworkDisplay() {
     0.768,
     0.282,
     0.069,
-    textSign('环城小客车', '#862d1c', '#ebd296', 'STZhongsong', 'small'),
+    textSign('环城小客车', '#862d1c', '#ebd296', 'Swatow Song', 'small'),
   )
   contact(f(0, y + 0.004, 0), 2.04, 2.01, f.a, 0.489)
   source(f(0.121, H + 0.874, 0.32), 0xffd8a6, 1.284, 2.172, 'spot')

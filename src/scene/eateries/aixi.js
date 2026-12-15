@@ -18,7 +18,7 @@ function lintel(f, w) {
   bankID(202, 'board')
   // Two entrances and a single cream pillar. The primary shop name is set
   // behind the yellow awning on the right bay, as it was at Guoping Road.
-  board(f, 2.008, 3.096, 0.018, 3.288, 0.686, '爱西饺面店', '#e9ce83', '#7d1710', 'KaiTi', 'shop')
+  board(f, 2.008, 3.096, 0.018, 3.288, 0.686, '爱西饺面店', '#e9ce83', '#7d1710', 'Swatow Kai', 'shop')
   for (let x of [-3.826, 0.003])
     face(
       f,
@@ -27,15 +27,15 @@ function lintel(f, w) {
       x === 0.003 ? 0.328 : 0.274,
       x === 0.003 ? 0.431 : 0.268,
       1.898,
-      textSign('爱西干面', '#e2c594', '#a3391a', 'KaiTi', 'gold', true),
+      textSign('爱西干面', '#e2c594', '#a3391a', 'Swatow Kai', 'gold', true),
     )
-  board(f, -1.933, 3.265, 0.108, 2.886, 0.392, '干面　饺面　粿条汤', '#d8bf83', '#7d2119', 'SimSun', 'board')
+  board(f, -1.933, 3.265, 0.108, 2.886, 0.392, '干面　饺面　粿条汤', '#d8bf83', '#7d2119', 'Swatow Song', 'board')
   tarp(f, w - 0.067, 1.357, 4.003, 3.623, 0.172, 0xd8a540, 0xebb95a, 24, 0.249)
   for (let [x, word] of [
     [-1.911, '中华名小吃'],
     [1.895, '爱西干面'],
   ]) {
-    face(f, x, 3.522, 1.569, 2.926, 0.194, textSign(word, '#dcb146', '#9b2413', 'SimHei', 'plain'))
+    face(f, x, 3.522, 1.569, 2.926, 0.194, textSign(word, '#dcb146', '#9b2413', 'Swatow Hei', 'plain'))
     fluorescent(f, x, 3.312, 0.86, 1.142, 0, 3.576, 0.931, 0xffe7bc, 0.56)
     source(f(x, 3.157, 0.939), 0xffe5b7, 1.191, 2.467, 'tube')
   }
@@ -43,7 +43,7 @@ function lintel(f, w) {
     bar(f, s * 3.707, 3.58, 1.52, s * 3.707, 4.598, 0.504, 0.012, 0x433423, roadRail)
     bx(f, s * 3.704, 4.582, 0.501, 0.123, 0.216, 0.101, 0x847360, metal)
   }
-  face(f, 0.392, 2.824, 0.229, 0.211, 0.239, textSign('国平路', '#205075', '#e2e1c4', 'SimSun', 'small'))
+  face(f, 0.392, 2.824, 0.229, 0.211, 0.239, textSign('国平路', '#205075', '#e2e1c4', 'Swatow Song', 'small'))
 }
 export function buildAixi() {
   let b = EATERIES.aixi,
@@ -101,7 +101,7 @@ export function buildAixi() {
     diningGroup(f, x, z, g, i)
   bankID(403, 'kitchen')
   let end = Fwd(f, 2.546, -9.22)
-  board(end, 0, 2.538, 0.057, 1.814, 0.638, '爱 西 饺 面', '#e5c786', '#712118', 'KaiTi', 'shop')
+  board(end, 0, 2.538, 0.057, 1.814, 0.638, '爱 西 饺 面', '#e5c786', '#712118', 'Swatow Kai', 'shop')
   board(
     end,
     0,
@@ -112,7 +112,7 @@ export function buildAixi() {
     '干面　　饺面　　肉丸汤\n粿条汤　　面汤　　肉片汤',
     '#d6c898',
     '#65402b',
-    'SimSun',
+    'Swatow Song',
     'card',
   )
   wallClock(f, -1.507, 2.758, -9.209)
@@ -125,7 +125,7 @@ export function buildAixi() {
     0.085,
     0.446,
     0.532,
-    textSign('勤 俭 节 约\n爱 惜 粮 食', '#caae74', '#7e2c15', 'SimSun', 'card'),
+    textSign('勤 俭 节 约\n爱 惜 粮 食', '#caae74', '#7e2c15', 'Swatow Song', 'card'),
   )
   pottedFern(f, 3.546, g, -0.099, 31, 1.212)
 }

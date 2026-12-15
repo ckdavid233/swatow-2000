@@ -37,7 +37,7 @@ const curtain = getMaterial('cotton'),
   cork = getMaterial('reed'),
   roadRail = getMaterial('ironwork'),
   fascia = getMaterial('mortar')
-function textSign(content, bg, ink, font = 'KaiTi', style = 'board', vertical = false) {
+function textSign(content, bg, ink, font = 'Swatow Kai', style = 'board', vertical = false) {
   let id = JSON.stringify([content, bg, ink, font, style, vertical])
   if (fontCache[id]) return fontCache[id]
   let neat = style === 'shop' || style === 'board',
@@ -65,7 +65,7 @@ function textSign(content, bg, ink, font = 'KaiTi', style = 'board', vertical = 
       ? min(rowH * 1.044, W * 0.875)
       : min(rowH * 1.033, (1.28 * W) / (Math.max(...rows.map((x) => x.length)) + 0.01))
     if (style === 'small' && !vertical) s = min(H * 0.68, W / (content.length + 0.37))
-    c.font = (style === 'shop' ? 'bold ' : '') + s + 'px "' + (font || 'KaiTi') + '","SimSun",serif'
+    c.font = (style === 'shop' ? 'bold ' : '') + s + 'px "' + (font || 'Swatow Kai') + '","Swatow Song",serif'
     for (let [i, row] of rows.entries()) {
       let y = (i - (rows.length - 1) / 2) * rowH + H * 0.515,
         span = (style === 'shop' ? 0.803 : 0.912) * W
@@ -104,7 +104,7 @@ function textSign(content, bg, ink, font = 'KaiTi', style = 'board', vertical = 
 function coating(t, bg, ink, font, style, vertical) {
   return textSign(t, bg, ink, font, style, vertical)
 }
-function board(f, x, y, z, w, h, t, bg = '#633320', ink = '#e8c785', font = 'STKaiti', kind = null) {
+function board(f, x, y, z, w, h, t, bg = '#633320', ink = '#e8c785', font = 'Swatow Kai', kind = null) {
   let vertical = h > w * 1.39,
     style = kind || (w < 2 || h < 0.62 ? 'small' : 'board'),
     mat = coating(t, bg, ink, font, style, vertical)

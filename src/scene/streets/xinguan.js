@@ -79,7 +79,7 @@ function alleyWalls() {
         for (let y of [4.975, 7.749]) bx(f, 2.658 * s, y, 3.113, 0.249, 0.139, 0.327, 0xd3b490, grain)
       }
       let seat = Fwd(f, 0, 3.154)
-      face(seat, 0, 6.368, 0.027, 0.813, 0.882, textSign('粽', '#7b2921', '#efd489', 'STKaiti', 'plain'))
+      face(seat, 0, 6.368, 0.027, 0.813, 0.882, textSign('粽', '#7b2921', '#efd489', 'Swatow Kai', 'plain'))
       for (let y of [4.86, 7.849, 8.036]) bx(f, 0, y, 3.189, w + 0.043, 0.119, 0.373, 0xaa7d61, oldLime)
       bankID(104, 'roofline')
       for (let j = 0; j < 38; j++) {
@@ -94,7 +94,7 @@ function alleyWalls() {
       for (let s of [-1, 1])
         for (let h of [1.134, 2.252, 3.06])
           bx(f, s * (w * 0.5 - 0.556), h, -0.054, 0.774, 0.051, 0.138, 0x793126, shutter)
-      board(f, -1.935, 2.731, 0.069, 0.691, 0.416, '新关街\n一　号', '#23433e', '#d8dbb3', 'SimSun', 'plain')
+      board(f, -1.935, 2.731, 0.069, 0.691, 0.416, '新关街\n一　号', '#23433e', '#d8dbb3', 'Swatow Song', 'plain')
     } else {
       shop(segment, w, i % 3 ? 2 : 3, 190 + i, i < 0 ? 3 : 1)
     }
@@ -154,7 +154,7 @@ function alleyWalls() {
       if (j % 2 === 1) bulb(f, 0.116, 3.19, 0.356, 0.643, 0xffc286, 2.683, 5.741, 0.341)
     }
     if (j === 2)
-      board(f, 0, 3.513, 0.092, w - 0.772, 0.538, '升平市场', '#626651', '#ebd7a3', 'STKaiti', 'shop')
+      board(f, 0, 3.513, 0.092, w - 0.772, 0.538, '升平市场', '#626651', '#ebd7a3', 'Swatow Kai', 'shop')
   }
   // Alley names on an old curved sign frame. No fixed view plates.
   bankID(105, 'streetname')
@@ -175,7 +175,7 @@ function alleyWalls() {
   for (let [i, ch] of [...'老妈宫粽球'].entries()) {
     let a = (i + 1) / 6,
       p = point(a, -0.037, 0.046)
-    markText(ch, p, 0.832, 0.612, archway.a, '#92291a', 'STKaiti')
+    markText(ch, p, 0.832, 0.612, archway.a, '#92291a', 'Swatow Kai')
   }
   face(
     Fwd(archway, 0, 0, PI),
@@ -184,7 +184,7 @@ function alleyWalls() {
     0.057,
     2.264,
     0.433,
-    textSign('新 关 街', '#d3c598', '#78291c', 'STKaiti', 'plain'),
+    textSign('新 关 街', '#d3c598', '#78291c', 'Swatow Kai', 'plain'),
   )
   // Some quieter massing near the two ends, so the lane continues beyond the playable segment.
   bankID(107, 'market')

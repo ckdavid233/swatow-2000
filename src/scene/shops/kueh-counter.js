@@ -69,7 +69,7 @@ function serviceBench(f, rear, slot) {
       '粿条汤　牛肉丸汤\n蚝　烙　鲜虾笋粿',
       '#d6c397',
       '#832d1e',
-      'KaiTi',
+      'Swatow Kai',
       'menu',
     )
     crock(g, -0.096 * span, 1.04, 0.094, 0.094, 0xebe5d0, 4)

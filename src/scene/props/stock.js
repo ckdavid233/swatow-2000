@@ -275,7 +275,7 @@ function shoeCarton(f, x, y, z, id = 1, rot = 0, small = false) {
     0.1056,
     0.12,
     0.041,
-    textSign(id % 2 ? '双星　３８' : '胶鞋　３６', '#efe1c8', '#312626', 'SimSun', 'small'),
+    textSign(id % 2 ? '双星　３８' : '胶鞋　３６', '#efe1c8', '#312626', 'Swatow Song', 'small'),
   )
   for (let i of [0, 1]) bx(g, u * 0.221, y + 0.043 + 0.014 * i, 0.104, 0.101, 0.004, 0.002, 0xe4c298, curtain)
 }
@@ -293,7 +293,7 @@ function rack(f, x, w, z, heights, d, shade = 0xa4784c) {
   }
 }
 function shoeStore(f, w) {
-  let price = [12, 18, 28].map((x) => textSign('特价 ' + x + '元', '#f7dc8c', '#932618', 'KaiTi', 'small'))
+  let price = [12, 18, 28].map((x) => textSign('特价 ' + x + '元', '#f7dc8c', '#932618', 'Swatow Kai', 'small'))
   for (let i = 0; i < 3; i++) {
     if (i === 1) continue
     let g = Fwd(f, (i - 1) * 1.568, -5.473, 0.005 * (i - 1))
@@ -426,7 +426,7 @@ function bespoke(f, w, t, id) {
         -0.262,
         0.25,
         0.473,
-        textSign('新货\n上市', '#eece9d', '#a33420', 'KaiTi', 'card'),
+        textSign('新货\n上市', '#eece9d', '#a33420', 'Swatow Kai', 'card'),
       )
   }
   for (let z of [-0.491, -2.456, -4.224]) {
@@ -457,7 +457,7 @@ function bespoke(f, w, t, id) {
     )
   }
   let [bg, fg] = shopColors[t]
-  board(f, 0, 4.044, 3.501, w - 0.214, 0.822, shopNames[t], bg, fg, t === 4 ? 'SimHei' : 'STKaiti', 'shop')
+  board(f, 0, 4.044, 3.501, w - 0.214, 0.822, shopNames[t], bg, fg, t === 4 ? 'Swatow Hei' : 'Swatow Kai', 'shop')
   board(
     f,
     0,

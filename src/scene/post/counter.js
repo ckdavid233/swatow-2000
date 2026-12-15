@@ -77,8 +77,8 @@ function printPlate(W, H, render, mode = 'stationery') {
         c.fill()
       }
     }
-    const text = (b, x, y, size, color, font = 'KaiTi', weight = '', space = 0) => {
-      c.font = weight + ' ' + size + 'px "' + font + '","KaiTi","SimSun",serif'
+    const text = (b, x, y, size, color, font = 'Swatow Kai', weight = '', space = 0) => {
+      c.font = weight + ' ' + size + 'px "' + font + '","Swatow Kai","Swatow Song",serif'
       c.fillStyle = color
       if (space > 0)
         for (let [k, ch] of [...b].entries()) c.fillText(ch, x + space * (k - (b.length - 1) / 2), y)
@@ -116,10 +116,10 @@ function homeCard() {
       c.lineWidth = 4.8
       c.strokeStyle = red
       c.strokeRect(x - 34, 78, 68, 86)
-      text('515000'[j], x, 125, 68, blue, 'STXingkai')
+      text('515000'[j], x, 125, 68, blue, 'Swatow Brush')
     }
-    text('明 信 片', 811, 111, 61, green, 'STZhongsong')
-    text('P O S T C A R D', 812, 166, 18, green, 'Times New Roman')
+    text('明 信 片', 811, 111, 61, green, 'Swatow Song')
+    text('P O S T C A R D', 812, 166, 18, green, 'Swatow Roman')
     let x0 = 1348,
       y0 = 212
     // Perforated border, numbered face value and a little original drawing of a river boat.
@@ -180,8 +180,8 @@ function homeCard() {
       green,
       9,
     )
-    text('80', -63, -78, 41, red, 'Times New Roman', 'bold')
-    text('中 国 邮 政', 0, 109, 29, green, 'SimSun', 'bold')
+    text('80', -63, -78, 41, red, 'Swatow Roman', 'bold')
+    text('中 国 邮 政', 0, 109, 29, green, 'Swatow Song', 'bold')
     c.restore()
     for (let j = 0; j < 3; j++)
       line(
@@ -205,7 +205,7 @@ function homeCard() {
         c.save()
         c.translate(x + j * step, y + range(-6, 6) - j * 2.96)
         c.rotate(range(-0.094, 0.067))
-        text(ch, 0, 0, size * range(0.958, 1.067), blue, 'STXingkai')
+        text(ch, 0, 0, size * range(0.958, 1.067), blue, 'Swatow Brush')
         c.restore()
       }
     }
@@ -216,7 +216,7 @@ function homeCard() {
     hand('广东省汕头市', 932, 470, 76, 87)
     hand('小公园安平路', 934, 617, 77, 88)
     hand('阿 妈  收', 1039, 764, 83, 79)
-    text('寄  信  人  邮  政  编  码', 1227, 917, 25, '#996641', 'SimSun')
+    text('寄  信  人  邮  政  编  码', 1227, 917, 25, '#996641', 'Swatow Song')
     for (let j = 0; j < 4200; j++)
       rect(range(0, W), range(0, H), range(0.4, 2.2), range(0.33, 2.2), 'rgba(139,82,38,.09)')
   })
@@ -245,11 +245,11 @@ function mailDate() {
         c.save()
         c.translate(162 * sin(e), -162 * cos(e))
         c.rotate(e)
-        text(a, 0, 0, 69, ink, 'SimHei', 'bold')
+        text(a, 0, 0, 69, ink, 'Swatow Hei', 'bold')
         c.restore()
       }
-      text('2000.09.10', 0, 5, 79, ink, 'Arial', 'bold')
-      text('安  平', 0, 134, 66, ink, 'SimHei')
+      text('2000.09.10', 0, 5, 79, ink, 'Swatow Hei', 'bold')
+      text('安  平', 0, 134, 66, ink, 'Swatow Hei')
       c.globalCompositeOperation = 'destination-out'
       for (let j = 0; j < 1956; j++) circle(range(-243, 243), range(-243, 243), range(1, 4), 'black')
     },
@@ -637,7 +637,7 @@ function counterBank(f, u, v) {
 }
 function angledCard(e, y, s) {
   bx(e, 0, y + 0.093, 0, 0.315, 0.176, 0.019, 0x604124, wood)
-  face(e, 0, y + 0.093, 0.012, 0.284, 0.121, textSign(s, '#eae2c3', '#2e4238', 'SimHei', 'plain'))
+  face(e, 0, y + 0.093, 0.012, 0.284, 0.121, textSign(s, '#eae2c3', '#2e4238', 'Swatow Hei', 'plain'))
   bx(e, 0, y + 0.012, -0.037, 0.362, 0.024, 0.135, 0x633e1e, wood)
 }
 function penHolder(f, x, y, z) {
@@ -885,7 +885,7 @@ function postHall() {
   for (let i of [-1, 0, 1]) {
     let X = i * 2.413,
       letter = ['邮政汇款', '信函收寄', '包裹交寄'][i + 1]
-    board(f, X, 3.014, -7.458, 1.246, 0.316, letter, '#22513d', '#f0dbad', 'SimHei', 'plain')
+    board(f, X, 3.014, -7.458, 1.246, 0.316, letter, '#22513d', '#f0dbad', 'Swatow Hei', 'plain')
     for (let s of [-1, 1])
       bar(f, X + s * 0.487, 3.167, -7.458, X + s * 0.487, 5.29, -7.458, 0.006, 0x584f36, metal, 5)
     if (i !== 0) {

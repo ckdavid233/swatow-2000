@@ -381,7 +381,7 @@ function microVan(f, mail = false) {
         0.002,
         0.556,
         0.093,
-        textSign('中 国 邮 政', '#265e45', '#f6e3b0', 'SimHei', 'plain'),
+        textSign('中 国 邮 政', '#265e45', '#f6e3b0', 'Swatow Hei', 'plain'),
       )
       // Paired golden lines, perforated envelope design on the blind rear panel.
       let env = Fwd(f, s * 0.741, -1.183, (s * PI) / 2)
@@ -486,7 +486,7 @@ function pairVanEnds(f, mail, coat, roof, glazing, P) {
         pressed(g, 0, 0.658 + 0.031 * i, 0.033, 0.639, 0.013, 0.017, 0.005, steel, metal, 1)
       for (let s of [-1, 1]) bx(g, 0.156 * s, 0.711, 0.041, 0.008, 0.105, 0.009, 0x31312c, metal)
       carPress(g, 0, 0.708, 0.047, 0.159, 0.058, 0.025, 0.014, 0, 0x7c1f15, oldEnamel)
-      face(g, 0, 0.707, 0.059, 0.134, 0.041, textSign('微 型 汽 车', '#802f22', '#e6cb8b', 'SimHei', 'plain'))
+      face(g, 0, 0.707, 0.059, 0.134, 0.041, textSign('微 型 汽 车', '#802f22', '#e6cb8b', 'Swatow Hei', 'plain'))
       for (let k of [-1, 1]) {
         let v = X * k
         scratchLine(13, (t) => P(v * 0.962, 0.818 + 0.246 * t, 0.002), 0.0039, 0x564d42, rubberMat)
@@ -512,7 +512,7 @@ function pairVanEnds(f, mail, coat, roof, glazing, P) {
         0.042,
         0.368,
         0.052,
-        textSign(mail ? '邮 政 运 输' : '松 花 江', '#37372e', '#c9c4b4', 'SimHei', 'plain'),
+        textSign(mail ? '邮 政 运 输' : '松 花 江', '#37372e', '#c9c4b4', 'Swatow Hei', 'plain'),
       )
       for (let j of [-1, 1]) bx(g, j * 0.164, 0.613, 0.024, 0.019, 0.056, 0.014, 0x948973, metal)
       scratchLine(35, (t) => P(0.568 * (2 * t - 1), 0.475, 0.003), 0.004, 0x38332e, rubberMat)
@@ -555,7 +555,7 @@ function pairVanEnds(f, mail, coat, roof, glazing, P) {
       Z + 0.012,
       0.435,
       0.136,
-      textSign(mail ? '粤D·27153' : '粤D·61397', '#204878', '#e6dfcc', 'SimHei', 'plain'),
+      textSign(mail ? '粤D·27153' : '粤D·61397', '#204878', '#e6dfcc', 'Swatow Hei', 'plain'),
     )
     for (let j of [-1, 1])
       for (let l of [-1, 1])

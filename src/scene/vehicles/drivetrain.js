@@ -106,7 +106,7 @@ function fasciaCar(g, v, k, H, y0, W, body, frontZ) {
       0.056,
       0.318,
       0.071,
-      textSign(v ? '松 花 江' : '夏　利', '#292d2b', '#ccc6b1', 'SimHei', 'plain'),
+      textSign(v ? '松 花 江' : '夏　利', '#292d2b', '#ccc6b1', 'Swatow Hei', 'plain'),
     )
     bar(g, -0.097, lampY + 0.063, 0.038, 0.097, lampY + 0.063, 0.038, 0.009, 0xb5aa8f, nickel)
     for (let x of [-0.236, 0.236]) bx(g, x, lampY - 0.011, 0.059, 0.087, 0.065, 0.017, 0x81624e, metal)
@@ -121,7 +121,7 @@ function fasciaCar(g, v, k, H, y0, W, body, frontZ) {
         0.019,
         0.231,
         0.037,
-        textSign('TJ 7100', '#35564b', '#d3c9b7', 'Arial', 'plain'),
+        textSign('TJ 7100', '#35564b', '#d3c9b7', 'Swatow Hei', 'plain'),
       )
     }
   }
@@ -150,7 +150,7 @@ function fasciaCar(g, v, k, H, y0, W, body, frontZ) {
     0.15,
     0.425,
     0.133,
-    textSign(v ? '粤D·61397' : '粤D·24193', '#17366b', '#dfdfd3', 'SimHei', 'plain'),
+    textSign(v ? '粤D·61397' : '粤D·24193', '#17366b', '#dfdfd3', 'Swatow Hei', 'plain'),
   )
   for (let a of [-1, 1]) {
     let u = (W - 0.288) * a
