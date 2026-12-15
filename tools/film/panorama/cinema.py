@@ -151,13 +151,17 @@ def layers(cmd, e, src, inpoint, outpoint):
     graph = [f"[0:v]{stock(src,e)},setpts=PTS-STARTPTS[base]"]
     current = "base"
     if e.words:
-        if e.seconds == 60:
-            from longtitles import LONG
+        if hasattr(e, "plates"):
+            cards = e.plates()
+        else:
+            if e.seconds == 60:
+                from longtitles import LONG
 
-            titles.CUES = LONG
-        titles.make(e.w, e.h)
+                titles.CUES = LONG
+            titles.make(e.w, e.h)
+            cards = titles.composed(e.w, e.h)
         seen = 0
-        for cue in titles.composed(e.w, e.h):
+        for cue in cards:
             if cue.head >= outpoint or cue.tail <= inpoint:
                 continue
             lo = max(0, cue.head - inpoint)
