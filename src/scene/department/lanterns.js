@@ -18,8 +18,8 @@ import { paper, hansom, bakelite } from '../../materials/department.js'
 import { wood } from '../../materials/arcade.js'
 import { roadRail, curtain } from '../core/signs.js'
 import { splineTube, circularStrip } from '../core/lettering.js'
-import { oldEnamel } from '../props/utensils.js'
 import { hall } from './layout.js'
+import { oldEnamel } from '../../materials/tableware.js'
 
 // Mid-autumn window display. Ribbed paper and translucent cellophane share
 // a warm internal bulb, hand-tied wire and unequal tassels.

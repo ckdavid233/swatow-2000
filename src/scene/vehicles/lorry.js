@@ -27,15 +27,17 @@ import {
   tau,
 } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
-import { lathe, oldEnamel } from '../props/utensils.js'
+import { lathe } from '../props/utensils.js'
 import { cork, curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
 import { fitCabin, surveyVehicle } from './coachwork.js'
-import { insetLight, scratchLine } from './microvan.js'
-import { carcoat, rubberWheel } from './chassis.js'
-import { pressed, roundPerimeter } from '../shops/barber.js'
-import { bentRack } from './bicycles.js'
+import { insetLight } from './microvan.js'
+import { rubberWheel } from './chassis.js'
 import { carPress, lensCover, oldPlate } from './drivetrain.js'
 import { bicycleChrome } from '../core/lettering.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { pressed, roundPerimeter } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
+import { carcoat } from '../../materials/vehicles.js'
 
 // Merchant's truck: narrow single-row cab, separate rails, rear dual tyres,
 // drop sides with hardware and mixed consignments under a knotted flysheet.
@@ -279,7 +281,15 @@ function hireTruck(f) {
     textSign('粤 D　3 5 8 1 2', '#718b8c', '#e5d9b8', 'Swatow Hei', 'plain'),
   )
   carPress(tail, 0, 0.654, 0.012, 0.481, 0.169, 0.089, 0.014, 0, 0x2a2b23, rubberMat)
-  face(tail, 0, 0.659, 0.027, 0.435, 0.124, textSign('粤D·35812', '#1e4067', '#efe4cb', 'Swatow Hei', 'plain'))
+  face(
+    tail,
+    0,
+    0.659,
+    0.027,
+    0.435,
+    0.124,
+    textSign('粤D·35812', '#1e4067', '#efe4cb', 'Swatow Hei', 'plain'),
+  )
   // Headboard safety grid between the cargo and back light.
   for (let s of [-1, 1]) bx(f, s * 0.871, 1.604, 1.243, 0.056, 1.354, 0.068, paint, metal, true)
   for (let x = -3; x <= 3; x++) bx(f, x * 0.216, 1.61, 1.231, 0.03, 1.306, 0.041, paint, metal)

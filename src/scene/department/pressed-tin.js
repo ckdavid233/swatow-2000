@@ -1,8 +1,8 @@
 import { Fwd, PI, tau, sin, cos, bar, bx, cap, ell, surface, mechanize } from '../core/geometry.js'
 import { splineTube } from '../core/lettering.js'
-import { oldEnamel } from '../props/utensils.js'
 import { roadRail, rubberMat } from '../core/signs.js'
 import { satin, hansom } from '../../materials/department.js'
+import { oldEnamel } from '../../materials/tableware.js'
 
 const red = 0x8a2818,
   brass = 0xb3975b,

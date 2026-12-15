@@ -1,46 +1,44 @@
 import {
-  Fwd,
+  getMaterial,
   PI,
-  RoundedBoxGeometry,
-  V,
-  ball,
-  bankID,
+  cos,
+  sin,
+  surface,
+  Fwd,
   bar,
   block,
   bx,
   cap,
   clamp,
   contact,
-  cos,
-  ell,
-  emit,
   exclude,
-  exp,
-  face,
-  floor,
-  getMaterial,
-  grain,
-  mechanize,
   metal,
-  phase,
-  section,
-  sin,
   sm,
+  mechanize,
   source,
-  stone,
-  surface,
   tau,
   up,
   white,
+  face,
+  ell,
+  exp,
+  ball,
+  stone,
+  bankID,
+  grain,
+  phase,
+  section,
 } from '../core/geometry.js'
-import { bicycleChrome, bikeLacquer, circularStrip, oiledSeat, splineTube } from '../core/lettering.js'
-import { enamel, lathe, oldEnamel, porcelain, saltglaze, wheelRing } from '../props/utensils.js'
-import { fans, milkPaint } from '../props/appliances.js'
-import { board, curtain, lit, roadRail, rubberMat, sheet, textSign } from '../core/signs.js'
-import { bentRack } from '../vehicles/bicycles.js'
-import { agedWall, wood } from '../../materials/arcade.js'
-import { notice, tube } from './restaurants.js'
-import { floorMesh } from '../architecture/arcades.js'
+import { oiledSeat, splineTube, bicycleChrome, bikeLacquer, circularStrip } from '../core/lettering.js'
+import { roundPerimeter, pressed } from '../core/rounded.js'
+import { lathe, wheelRing, enamel } from '../props/utensils.js'
+import { milkPaint, fans } from '../props/appliances.js'
+import { curtain, roadRail, rubberMat, sheet, textSign, lit, board } from '../core/signs.js'
+import { bentRack } from '../core/metalwork.js'
+import { oldEnamel, porcelain, saltglaze } from '../../materials/tableware.js'
+import { wood, agedWall } from '../../materials/arcade.js'
+import { tube, notice } from '../props/shop-fixtures.js'
+import { floorMesh } from '../architecture/paving.js'
 
 // Imagined circa-2000 barber shop on one arcade bay. All fittings are modelled
 // including the hand sprayer, cracked vinyl, lamp motor and rounded seat seams.
@@ -52,27 +50,6 @@ const hairMint = 0x75b5a3,
   hairMetal = 0xb9bab1,
   hairIvory = 0xe1d7b9
 const salonBack = -5.24
-function roundPerimeter(w, d, r, u) {
-  let i = floor(u * 8 + 0.000000001),
-    f = u * 8 - i,
-    j = (i >> 1) % 4
-  let l = w - r,
-    h = d - r,
-    X = l * (j === 0 || j === 3 ? 1 : -1),
-    Z = h * (j < 2 ? 1 : -1)
-  if (i % 2 === 0) {
-    if (j === 0) return [w, (f * 2 - 1) * h]
-    if (j === 1) return [(1 - 2 * f) * l, d]
-    if (j === 2) return [-w, (1 - 2 * f) * h]
-    return [(2 * f - 1) * l, -d]
-  }
-  let a = (j + f) * PI * 0.5
-  return [X + r * cos(a), Z + r * sin(a)]
-}
-function pressed(f, x, y, z, w, h, d, r, C, m, n = 3) {
-  let g = new RoundedBoxGeometry(w, h, d, n, Math.min(r, w * 0.49, h * 0.49, d * 0.49))
-  emit(g, m, C, f(x, y, z), V(1, 1, 1), f.a)
-}
 function cushion(f, x, y, z, w, h, d, cr, c, back = false) {
   let frame = (u, v, a) => (back ? f(x + u, y + v, z - a - 0.117 * v) : f(x + u, y + a, z + v))
   let edge = (u, t, inflate = 0) => {
@@ -457,7 +434,6 @@ function blowDryer(f, x, y, z) {
   )
   bar(g, 0.041, y - 0.076, -0.171, 0.041, y - 0.076, 0.004, 0.013, hairMetal, bicycleChrome, 8)
 }
-
 function washing(f, x, z, A) {
   let g = Fwd(f, x, z, A),
     y = 0.974
@@ -877,5 +853,4 @@ function salon(f, w) {
   for (let j of [-1, 1]) bx(f, j * (q - 0.783), 0.206, -0.639, 1.503, 0.121, 0.217, 0x84745f, stone)
   bankID(...last)
 }
-
-export { cushion, diamondPave, hairMetal, pressed, roundPerimeter, salon, silverWall, vinylOld, wallClock }
+export { cushion, diamondPave, hairMetal, salon, silverWall, vinylOld, wallClock }

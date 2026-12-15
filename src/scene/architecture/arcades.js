@@ -1,64 +1,49 @@
-import { jointPlans, roomAt } from '../../shared/shop-joints.js'
-import { fitCorner } from '../shops/corners.js'
-import { arcadePlan, WALK_DEPTH } from '../../shared/arcade-plan.js'
-import { terraces } from './roofs.js'
-import { agedWall, pier, stoneMix } from '../../materials/arcade.js'
-import { selectShop } from '../shops/catalogue.js'
-import { fittedShop } from '../shops/assignments.js'
 import {
-  Fwd,
   PI,
   T,
+  mesh,
+  bx,
+  contact,
+  grain,
+  Fwd,
   bankID,
   bar,
   block,
-  bx,
-  cap,
-  contact,
   exclude,
-  facades,
-  face,
   facings,
-  frame,
-  grain,
-  mesh,
-  metal,
   pick,
-  plinth,
   stone,
   surface,
+  facades,
+  face,
+  metal,
+  plinth,
+  frame,
   tau,
-  trim,
   turn,
 } from '../core/geometry.js'
+import { agedWall, pier } from '../../materials/arcade.js'
+import { roomAt, jointPlans } from '../../shared/shop-joints.js'
+import { fitCorner } from '../shops/corners.js'
+import { WALK_DEPTH, arcadePlan } from '../../shared/arcade-plan.js'
+import { selectShop } from '../shops/catalogue.js'
+import { fittedShop } from '../shops/assignments.js'
 import { board, roadGeometry } from '../core/signs.js'
 import { closedFront, customBay, finishBay } from '../shops/interiors.js'
 import { weatheredSteps } from '../shops/frontages.js'
-import { homePiaoxiang } from '../shops/piaoxiang.js'
+import { tileOld, floorMesh, plazaMat } from './paving.js'
+import { terraces } from './roofs.js'
+import { homePiaoxiang } from '../shops/piaoxiang-front.js'
 import { districtDistance } from '../../shared/geography.js'
-import { sheltered, veranda } from './verandahs.js'
+import { sheltered } from './window-dressing.js'
+import { veranda } from './verandahs.js'
 import { reunionFlat } from '../house/family-table.js'
 import { oldWindow, shopBolts } from './relief.js'
 import { windowCooler } from '../props/appliances.js'
 import { streetBlade } from '../props/blades.js'
+import { banister } from './rails.js'
 
 const stepsH = 0.178
-const groundMat = stoneMix('road', 0.89, 0.89),
-  plazaMat = stoneMix('flag', 0.75, 0.87),
-  tileOld = stoneMix('floor', 0.78, 0.68)
-function floorMesh(f, x, z, w, d, h, m, c, sz = 3) {
-  let obj = surface(
-    Math.ceil(w / 0.62),
-    Math.ceil(d / 0.62),
-    (u, v) => f(x + (u - 0.5) * w, h, z + (v - 0.5) * d),
-    m,
-    c,
-    false,
-    (u, v) => [(w * u) / sz, (d * v) / sz],
-  )
-  return obj
-}
-
 const islandRadius = 13.165
 function disc(r, y, m, c, sz = 5.1) {
   let g = new T.CircleGeometry(r, 112)
@@ -68,7 +53,6 @@ function disc(r, y, m, c, sz = 5.1) {
   for (let i = 0; i < a.count; i++) a.setXY(i, q.getX(i) / sz, q.getZ(i) / sz)
   mesh(g, m, c, false).position.y = y
 }
-
 const signs = [
   '永安布行',
   '建成五金',
@@ -95,15 +79,6 @@ let arcs = [],
   shopid = 0
 const tints = [0xfffbf5, 0xffedcf, 0xefe5d1, 0xe4e9d9, 0xfff2e0, 0xdad7cd],
   pales = [0xede2c9, 0xdacfb7, 0xdfc8a1, 0xcabab1, 0xb3aca0]
-function banister(f, x, y, z, w, n, paint = trim) {
-  bx(f, x, y + 0.87, z, w, 0.133, 0.225, paint, grain)
-  bx(f, x, y + 0.086, z, w, 0.162, 0.279, paint, grain)
-  for (let i = 0; i < n; i++) {
-    let u = x + w * ((i + 0.5) / n - 0.5)
-    cap(f, u, y + 0.14, z, u, y + 0.48, z, 0.052, 0.105, paint, grain, 6)
-    cap(f, u, y + 0.48, z, u, y + 0.83, z, 0.105, 0.041, paint, grain, 6)
-  }
-}
 function col(f, x, y, z, H, w, c) {
   bx(f, x, y + H / 2, z, w, H, w, c, agedWall)
   bx(f, x, y + 0.36, z, w + 0.106, 0.72, w + 0.12, 0xd6d2c7, pier)
@@ -201,6 +176,7 @@ function arcade(f, w, idx, big, extra = 0, profile = null) {
 }
 function shop(f, w, floors, i, k, profile = null) {
   if (i === 41) {
+    arcs.push([f, w, 5])
     homePiaoxiang(f, w)
     return
   }
@@ -287,5 +263,4 @@ export function buildArcades() {
     shop(Fwd(frame(x, z, angle), 0, -WALK_DEPTH), width, floors, id, style, jointPlans.get(bay.key))
   }
 }
-
-export { arcH, arcade, arcs, banister, floorMesh, groundMat, pales, plazaMat, shop, tileOld, tints }
+export { arcH, arcade, arcs, pales, shop, tints }

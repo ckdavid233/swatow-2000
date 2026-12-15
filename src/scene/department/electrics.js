@@ -3,8 +3,8 @@ import { wood } from '../../materials/arcade.js'
 import { textSign, roadRail, rubberMat } from '../core/signs.js'
 import { splineTube, bicycleChrome, circularStrip } from '../core/lettering.js'
 import { milkPaint, fanWheel, steelCage } from '../props/appliances.js'
-import { pressed } from '../shops/barber.js'
 import { bakelite, satin, cardboard, apricot, hansom, inset, prism } from '../../materials/department.js'
+import { pressed } from '../core/rounded.js'
 
 // Table radios, a twin cassette set and waist-height piano-key fans.
 // Parts here can be re-used throughout the street, as with the fan rotor.

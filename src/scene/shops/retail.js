@@ -33,15 +33,16 @@ import {
 } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
 import { board, cork, curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
-import { scratchLine } from '../vehicles/microvan.js'
-import { lathe, oldEnamel, wheelRing } from '../props/utensils.js'
-import { pressed, silverWall, vinylOld, wallClock } from './barber.js'
-import { bentRack } from '../vehicles/bicycles.js'
+import { lathe, wheelRing } from '../props/utensils.js'
+import { silverWall, vinylOld, wallClock } from './barber.js'
 import { bicycleChrome } from '../core/lettering.js'
 import { cottonPrint, littleOutfit } from '../props/clothes.js'
 import { gymShoe, rack, shoeCarton } from '../props/stock.js'
 import { fans, milkPaint } from '../props/appliances.js'
 import { sandal } from './frontages.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
 
 // Interior reconstruction for two ordinary shops. These are representative
 // family businesses, not claims about the identity of historical tenants.

@@ -1,7 +1,8 @@
 import { Fwd, surface, canvasTex, getMaterial, tau } from '../core/geometry.js'
-import { scratchLine } from '../vehicles/microvan.js'
-import { beanpaste, kernel } from './zongzi.js'
+import { kernel } from './zongzi.js'
 import { rise } from './plating.js'
+import { beanpaste } from '../../materials/food.js'
+import { scratchLine } from '../core/metalwork.js'
 
 const { sin, cos, PI, sqrt, abs, max, min } = Math
 const pastry = getMaterial('flaky-crust')

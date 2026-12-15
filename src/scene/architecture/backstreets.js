@@ -1,6 +1,3 @@
-// These are anonymous, distant roof masses, not new navigation destinations.
-// The alley rows stay behind the named arcades and do not bridge the five
-// open street axes. The terrace over Nansheng stops inside the curved facade.
 import {
   Fwd,
   PI,
@@ -15,10 +12,14 @@ import {
   range,
   stone,
 } from '../core/geometry.js'
-import { oldLime } from './relief.js'
 import { STORE } from '../../shared/department.js'
 import { dressTerraces, terrace, gable } from './roofs.js'
 import { wood } from '../../materials/arcade.js'
+import { oldLime } from './window-frame.js'
+
+// These are anonymous, distant roof masses, not new navigation destinations.
+// The alley rows stay behind the named arcades and do not bridge the five
+// open street axes. The terrace over Nansheng stops inside the curved facade.
 const colour = [0xa79b82, 0xb9b3a3, 0x978a73, 0xbdad91, 0xbfa388, 0xbdb798, 0xc2bfb3, 0x9e9c8b, 0xc4b28f]
 const earth = [0x884e3b, 0x694336, 0x5a5443, 0x405242, 0x413c30]
 const panes = [0x59574b, 0x3c403e, 0x39362d, 0x645d4e]

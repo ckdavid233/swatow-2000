@@ -31,21 +31,23 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { scratchLine } from '../vehicles/microvan.js'
 import { bulb, claybowl, cork, curtain, roadRail } from '../core/signs.js'
 import { pearlMix, splineTube, windowDark } from '../core/lettering.js'
-import { bowl, clothing, lathe, oldEnamel, porcelain, wheelRing } from '../props/utensils.js'
+import { bowl, lathe, wheelRing } from '../props/utensils.js'
 import { agedWall, wood } from '../../materials/arcade.js'
-import { beanpaste, kernel, ricePlate } from '../food/zongzi.js'
+import { kernel, ricePlate } from '../food/zongzi.js'
 import { veg } from '../food/fruit-cart.js'
 import { fileOnTable, homeCard, mailDate, postalPaper } from '../post/counter.js'
-import { pottedFern, veranda } from '../architecture/verandahs.js'
-import { oldLime } from '../architecture/relief.js'
+import { veranda } from '../architecture/verandahs.js'
 import { teaGranite } from '../shops/piaoxiang.js'
-import { pressed } from '../shops/barber.js'
 import { ceramicSpoon } from '../props/tableware.js'
-import { bentRack } from '../vehicles/bicycles.js'
-import { floorMesh, tileOld } from '../architecture/arcades.js'
+import { floorMesh, tileOld } from '../architecture/paving.js'
+import { oldLime } from '../architecture/window-frame.js'
+import { pottedFern } from '../architecture/window-dressing.js'
+import { beanpaste } from '../../materials/food.js'
+import { clothing, oldEnamel, porcelain } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
 
 // A particular upper-floor home for the ending of the film. The private
 // interior is fictional. Its opening and the distant pavilion really face one another.

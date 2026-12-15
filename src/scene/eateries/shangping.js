@@ -1,7 +1,6 @@
 import { Fwd, PI, bankID, bar, bx, face, metal, source } from '../core/geometry.js'
 import { board, bulb, roadRail, textSign, sheet } from '../core/signs.js'
 import { rolling } from '../shops/interiors.js'
-import { pottedFern } from '../architecture/verandahs.js'
 import { fans } from '../props/appliances.js'
 import { holder, tinpot } from '../props/utensils.js'
 import { SHANG, EATERIES } from '../../shared/food-streets.js'
@@ -12,6 +11,7 @@ import { fluorescent, ceilingFan } from '../department/lights.js'
 import { tinPlate } from './wumiguo.js'
 import { tabletopJar } from './place-setting.js'
 import { griddleLine } from './griddle.js'
+import { pottedFern } from '../architecture/window-dressing.js'
 
 function shutter(f, w) {
   bankID(202, 'board')

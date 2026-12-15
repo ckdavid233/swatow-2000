@@ -23,10 +23,12 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { bamboo, lathe, polar, porcelain, wheelRing } from '../props/utensils.js'
+import { lathe, polar, wheelRing } from '../props/utensils.js'
 import { board, bulb, cork, roadRail, rubberMat, tarp, textSign } from '../core/signs.js'
 import { wood } from '../../materials/arcade.js'
-import { nickel, rubberWheel } from '../vehicles/chassis.js'
+import { rubberWheel } from '../vehicles/chassis.js'
+import { bamboo, porcelain } from '../../materials/tableware.js'
+import { nickel } from '../../materials/vehicles.js'
 
 // Local citrus, greens and wooden scales. Carts and their cargo have independent geometry.
 const hinoki = 0x986136,

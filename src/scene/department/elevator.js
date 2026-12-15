@@ -17,7 +17,6 @@ import {
   solid,
 } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
-import { oldLime } from '../architecture/relief.js'
 import { textSign, whiteTile, roadRail, sheet, rubberMat } from '../core/signs.js'
 import { splineTube } from '../core/lettering.js'
 import {
@@ -31,6 +30,7 @@ import {
 } from '../../materials/department.js'
 import { STORE, LIFT } from '../../shared/department.js'
 import { hall } from './layout.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 // 1989 replacement car inside the older ornamental reveal. Two serving floors.
 // The doors, arch and car are separate meshes; matching shader actions 20–23

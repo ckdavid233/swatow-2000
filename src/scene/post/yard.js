@@ -16,18 +16,20 @@ import {
   sin,
   source,
 } from '../core/geometry.js'
-import { flared, office, poAsh, poBrown, poGranite, postWoodWindow } from './hall.js'
 import { bicycleChrome, bikeLacquer, circularStrip, giltMetal, windowDark } from '../core/lettering.js'
-import { porcelain, wheelRing } from '../props/utensils.js'
-import { pressed } from '../shops/barber.js'
+import { wheelRing } from '../props/utensils.js'
 import { board, dimLight, roadRail, rubberMat, tarp, textSign } from '../core/signs.js'
 import { agedWall, wood } from '../../materials/arcade.js'
 import { postalPaper } from './counter.js'
 import { treeSpot } from '../streets/furniture.js'
 import { banyan } from '../architecture/canopy.js'
 import { sculptedStone } from '../architecture/steps.js'
-import { microVan, scratchLine } from '../vehicles/microvan.js'
+import { microVan } from '../vehicles/microvan.js'
 import { bike } from '../vehicles/bicycles.js'
+import { flared, office, poAsh, poBrown, poGranite, postWoodWindow } from './masonry.js'
+import { porcelain } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { scratchLine } from '../core/metalwork.js'
 
 // A delivery lay-by, cylindrical collection box, two bicycles and the outer
 // street of the post office. Distant blocks follow the general street axes;
@@ -92,7 +94,15 @@ function postalBox(f, u, v, a) {
       0.124,
       textSign('取信时间\n每日两次', '#e3d0ab', '#2d4b36', 'Swatow Song', 'card'),
     )
-    face(g, 0, 0.927, 0.235, 0.172, 0.04, textSign('中 国 邮 政', '#265944', '#e6c276', 'Swatow Hei', 'plain'))
+    face(
+      g,
+      0,
+      0.927,
+      0.235,
+      0.172,
+      0.04,
+      textSign('中 国 邮 政', '#265944', '#e6c276', 'Swatow Hei', 'plain'),
+    )
     let k = Fwd(g, 0.037, 0.014)
     for (let j = -1; j <= 1; j++) bx(k, 0, 0.727 + 0.028 * j, 0.228, 0.149, 0.012, 0.016, 0xdcc174, giltMetal)
     for (let t of [-1, 1])

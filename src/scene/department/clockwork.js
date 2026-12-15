@@ -20,11 +20,12 @@ import {
 import { wood } from '../../materials/arcade.js'
 import { textSign, roadRail, rubberMat } from '../core/signs.js'
 import { circularStrip, splineTube } from '../core/lettering.js'
-import { oldEnamel, wheelRing, porcelain } from '../props/utensils.js'
+import { wheelRing } from '../props/utensils.js'
 import { bakelite, hansom, prism, apricot, satin, aggregate } from '../../materials/department.js'
 import { STORE, TOY } from '../../shared/department.js'
 import { hall } from './layout.js'
 import { pressedShell, hub } from './pressed-tin.js'
+import { oldEnamel, porcelain } from '../../materials/tableware.js'
 
 // Original display piece, not a claim about the store's inventory. A tin
 // bus circles a hand-built, one-thirtieth-scale pavilion. Sections rotate

@@ -17,9 +17,9 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { carcoat, lensRed, nickel, upholstery } from './chassis.js'
 import { curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
-import { glazePot } from '../architecture/verandahs.js'
+import { glazePot } from '../architecture/window-dressing.js'
+import { carcoat, lensRed, nickel, upholstery } from '../../materials/vehicles.js'
 
 // Painted pressings, an inset radiator, ribbed lens covers and ageing black bumper rubber.
 const lensCover = getMaterial('prism'),

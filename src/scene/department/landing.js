@@ -2,7 +2,6 @@ import { asUnit } from '../core/units.js'
 import { fishLantern } from '../props/goldfish.js'
 import { geometrySeed, Fwd, bar, bx, cap, ell, metal, surface } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
-import { oldLime } from '../architecture/relief.js'
 import { whiteTile } from '../core/signs.js'
 import { mercury, hansom, aggregate } from '../../materials/department.js'
 import { STAIR as d } from '../../shared/department.js'
@@ -10,6 +9,7 @@ import { glass, silverDepth } from '../../shared/silvering.js'
 import { fluorescent } from './lights.js'
 import { hall } from './layout.js'
 import { wallFrieze } from './ornament.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 const w = glass.width,
   h = glass.height,

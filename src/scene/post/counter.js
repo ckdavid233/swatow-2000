@@ -30,16 +30,16 @@ import {
   white,
 } from '../core/geometry.js'
 import { board, cork, curtain, lit, roadRail, rubberMat, textSign } from '../core/signs.js'
-import { pressed } from '../shops/barber.js'
-import { clothing, lathe, oldEnamel, porcelain, wheelRing } from '../props/utensils.js'
-import { flared, office, poAsh, poBrown, poMould, postStone, postWoodWindow } from './hall.js'
+import { lathe, wheelRing } from '../props/utensils.js'
 import { bicycleChrome, oiledSeat, pearlMix } from '../core/lettering.js'
-import { bentRack } from '../vehicles/bicycles.js'
-import { scratchLine } from '../vehicles/microvan.js'
 import { wood } from '../../materials/arcade.js'
 import { greenBrick } from '../shops/piaoxiang.js'
 import { fanCage } from '../shops/restaurants.js'
 import { limeSoffit } from '../architecture/steps.js'
+import { flared, office, poAsh, poBrown, poMould, postStone, postWoodWindow } from './masonry.js'
+import { clothing, oldEnamel, porcelain } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
 
 // An original postcard, addressed to the old town. Painted artwork is
 // limited to the printing on the paper and the rubber mark. The press,

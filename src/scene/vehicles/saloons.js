@@ -27,13 +27,15 @@ import {
   sqrt,
   surface,
 } from '../core/geometry.js'
-import { carcoat, nickel, rubberWheel } from './chassis.js'
+import { rubberWheel } from './chassis.js'
 import { roadRail, rubberMat, textSign } from '../core/signs.js'
-import { insetLight, scratchLine } from './microvan.js'
+import { insetLight } from './microvan.js'
 import { bicycleChrome, circularStrip, splineTube } from '../core/lettering.js'
 import { carPress, lensCover } from './drivetrain.js'
-import { pressed } from '../shops/barber.js'
 import { milkPaint } from '../props/appliances.js'
+import { pressed } from '../core/rounded.js'
+import { carcoat, nickel } from '../../materials/vehicles.js'
+import { scratchLine } from '../core/metalwork.js'
 
 // Two different sedan bodies. Neither shares the old wagon's glass belt.
 function saloon(f, executive) {
@@ -429,7 +431,15 @@ function saloon(f, executive) {
     carPress(g, 0, m.tall + 0.087, 0.078, 0.428, 0.126, 0.179, 0.029, 0, 0xf1dc9c, milkPaint)
     for (let s of [0, PI]) {
       let l = Fwd(g, 0, 0, s)
-      face(l, 0, m.tall + 0.086, 0.102, 0.37, 0.094, textSign('TAXI', '#ecdeb4', '#154739', 'Swatow Hei', 'glow'))
+      face(
+        l,
+        0,
+        m.tall + 0.086,
+        0.102,
+        0.37,
+        0.094,
+        textSign('TAXI', '#ecdeb4', '#154739', 'Swatow Hei', 'glow'),
+      )
     }
     bar(f, -0.471, m.tall - 0.024, -0.651, -0.472, m.tall + 0.358, -0.862, 0.005, black, metal, 6)
     let k = Fwd(f, -0.389, 0.786, -0.082)

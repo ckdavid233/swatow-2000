@@ -39,8 +39,8 @@ import {
 import { capColors, card, faceGeo, trees } from './trees.js'
 import { banyan } from '../architecture/canopy.js'
 import { arcs, pales, tints } from '../architecture/arcades.js'
-import { shutter } from '../architecture/relief.js'
 import { board } from '../core/signs.js'
+import { shutter } from '../architecture/window-frame.js'
 
 const pearl = getMaterial.bind(
   null,

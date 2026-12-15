@@ -22,11 +22,12 @@ import {
 import { roadRail, rubberMat, textSign } from '../core/signs.js'
 import { bicycleChrome, bikeLacquer, splineTube } from '../core/lettering.js'
 import { milkPaint } from '../props/appliances.js'
-import { bentRack } from '../vehicles/bicycles.js'
-import { cushion, hairMetal, pressed, vinylOld } from './barber.js'
+import { cushion, hairMetal, vinylOld } from './barber.js'
 import { wood } from '../../materials/arcade.js'
 import { gymShoe, shoeCarton } from '../props/stock.js'
 import { littleOutfit } from '../props/clothes.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack } from '../core/metalwork.js'
 
 // Not every bay was raised. Off-axis outside racks are kept on the wall side
 // of the sheltered five-foot way, wide enough to pass them in the rain.
@@ -188,7 +189,15 @@ function clothingTrolley(f) {
   littleOutfit(Fwd(g, 0.412, 0.036, 0.058), H, 0, 1.039, 0)
   for (let s of [-1, 1]) ball(g, 0.862 * s, H, 0, 0.028, 0x805435, wood)
   bx(g, 0.586, H + 0.132, 0.001, 0.019, 0.22, 0.019, 0x33261b, roadRail)
-  face(g, 0.563, H + 0.186, 0.041, 0.418, 0.143, textSign('全场清仓', '#f9d876', '#a13214', 'Swatow Kai', 'small'))
+  face(
+    g,
+    0.563,
+    H + 0.186,
+    0.041,
+    0.418,
+    0.143,
+    textSign('全场清仓', '#f9d876', '#a13214', 'Swatow Kai', 'small'),
+  )
   exclude(g, 1.764, 0.76)
   contact(g(0, 0.16, 0.03), 2.219, 1.105, g.a, 0.437)
   // Bamboo hook with two sets high on the pillar, leaving the passage clear.

@@ -3,9 +3,10 @@ import { board } from '../core/signs.js'
 import { wood } from '../../materials/arcade.js'
 import { fans } from '../props/appliances.js'
 import { crock, dumpling, mixedKueh, panFried } from '../props/tableware.js'
-import { holder, sauce, steamer, stool, tinpot } from '../props/utensils.js'
+import { holder, sauce, stool, tinpot } from '../props/utensils.js'
 import { ricePlate } from '../food/zongzi.js'
 import { casework } from './market-shell.js'
+import { steamer } from '../food/bamboo-steamer.js'
 
 function dishRack(f, rack) {
   const { x, z, w, d } = rack

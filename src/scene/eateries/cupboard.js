@@ -136,7 +136,15 @@ export function sideBench(f, x, z, g, length = 2.9, steamy = true) {
 }
 export function onWall(q, prompt, small, offset = 0) {
   board(q, offset, 2.776, 0.072, 1.756, 0.489, prompt, '#d7c49e', '#633122', 'Swatow Kai', 'board')
-  face(q, offset + 0.033, 2.148, 0.087, 0.448, 0.516, textSign(small, '#dac99d', '#65432e', 'Swatow Song', 'card'))
+  face(
+    q,
+    offset + 0.033,
+    2.148,
+    0.087,
+    0.448,
+    0.516,
+    textSign(small, '#dac99d', '#65432e', 'Swatow Song', 'card'),
+  )
   for (let i = 0; i < 3; i++)
     bx(q, offset + 0.027, 1.918 + 0.147 * i, 0.101, 0.47, 0.009, 0.013, 0x897343, wood)
 }

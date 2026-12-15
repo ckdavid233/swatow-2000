@@ -39,7 +39,8 @@ import { cedar, co, firedRed, inkjet, limeSoffit, oct, sculptedStone, throat } f
 import { wood } from '../../materials/arcade.js'
 import { bronzeWords } from '../core/lettering.js'
 import { dimLight, lit, roadRail } from '../core/signs.js'
-import { lathe, porcelain } from '../props/utensils.js'
+import { lathe } from '../props/utensils.js'
+import { porcelain } from '../../materials/tableware.js'
 
 // Reconstruction study of the 1997 concrete pavilion. The relief sequence and plaque
 // positions follow pre-2016 photographs. Hidden upper joinery and fixtures are interpretive.

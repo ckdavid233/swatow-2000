@@ -27,7 +27,6 @@ import {
   surface,
   turn,
 } from '../core/geometry.js'
-import { oldLime, shutter } from './relief.js'
 import { roadRail } from '../core/signs.js'
 import {
   bronzeWords,
@@ -39,9 +38,11 @@ import {
   windowDark,
 } from '../core/lettering.js'
 import { wood } from '../../materials/arcade.js'
-import { silk } from './verandahs.js'
-import { arcH, arcade, banister } from './arcades.js'
+import { arcH, arcade } from './arcades.js'
 import { bearings } from '../../shared/geography.js'
+import { banister } from './rails.js'
+import { oldLime, shutter } from './window-frame.js'
+import { silk } from './window-dressing.js'
 
 // 安平路南生公司，取商业街尚未整体修缮时的分格。窗、铁花及弧形题字均能侧视。
 const nsWhite = 0xe2d5bb,

@@ -2,43 +2,34 @@ import {
   Fwd,
   PI,
   T,
+  bar,
+  cos,
+  mesh,
+  metal,
+  rod,
+  sin,
+  surface,
+  tau,
   V,
   abs,
   bankID,
-  bar,
   bx,
   clamp,
   contact,
-  cos,
   exclude,
   exp,
   face,
-  getMaterial,
   max,
-  mesh,
-  metal,
   min,
   mix,
-  rod,
-  sin,
   solid,
   sqrt,
-  surface,
-  tau,
 } from '../core/geometry.js'
-import { roadRail, rubberMat, sheet, textSign } from '../core/signs.js'
+import { rubberMat, roadRail, sheet, textSign } from '../core/signs.js'
+import { nickel, rubbery, carcoat, wGlass, cabTrim } from '../../materials/vehicles.js'
 import { carPress, dashboard, fasciaCar } from './drivetrain.js'
-import { oldEnamel } from '../props/utensils.js'
+import { oldEnamel } from '../../materials/tableware.js'
 
-// 05 · Working traffic of the old city. The local chassis axis points toward +Z.
-const carcoat = getMaterial('automotive'),
-  wGlass = getMaterial('windshield'),
-  lensRed = getMaterial('tail'),
-  lampFront = getMaterial('headlight'),
-  nickel = getMaterial('chrome'),
-  upholstery = getMaterial('fabric'),
-  rubbery = 0x211f1b,
-  cabTrim = 0x3c3933
 function rubberWheel(f, u, z, R = 0.288, h = 0.31, ww = 0.092, wire = false, phase = 0) {
   const k = Math.sign(u),
     g = Fwd(f, u, z, phase)
@@ -410,7 +401,15 @@ function wagon(f, v = false, c = 0x23725b) {
     carPress(g, 0, hi + 0.139, 0.093, 0.489, 0.137, 0.199, 0.024, 0, 0xbaa67e, oldEnamel)
     for (let s of [0, PI]) {
       let b = Fwd(g, 0, 0, s)
-      face(b, 0, hi + 0.141, 0.119, 0.409, 0.105, textSign('TAXI', '#e4ca87', '#345037', 'Swatow Hei', 'glow'))
+      face(
+        b,
+        0,
+        hi + 0.141,
+        0.119,
+        0.409,
+        0.105,
+        textSign('TAXI', '#e4ca87', '#345037', 'Swatow Hei', 'glow'),
+      )
     }
     bar(f, -0.492, hi + 0.016, -0.818, -0.48, hi + 0.414, -0.966, 0.006, rubbery, metal, 5)
     let q = Fwd(f, -0.398, 0.746)
@@ -428,7 +427,4 @@ function wagon(f, v = false, c = 0x23725b) {
   }
   exclude(f, W * 2 + 0.076, 2 * L + 0.173)
 }
-// A separate cab-over shell is authored in microvan.js.
-// The cars in this revision have their own wheelbases and cabin profiles.
-
-export { carcoat, lensRed, nickel, rubberWheel, upholstery, wGlass }
+export { rubberWheel }

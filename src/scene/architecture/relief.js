@@ -1,51 +1,10 @@
-import {
-  Fwd,
-  PI,
-  T,
-  V,
-  bar,
-  bx,
-  cap,
-  emit,
-  floor,
-  getMaterial,
-  grain,
-  metal,
-  pic,
-  rod,
-  sin,
-  solid,
-} from '../core/geometry.js'
+import { Fwd, PI, T, V, bar, bx, emit, floor, grain, metal, rod, sin, solid, cap } from '../core/geometry.js'
 import { districtDistance } from '../../shared/geography.js'
-import { livingPane, pottedFern, sheltered, silk, stained } from './verandahs.js'
+import { livingPane, pottedFern, sheltered, silk, stained } from './window-dressing.js'
 import { pier } from '../../materials/arcade.js'
-import { banister } from './arcades.js'
+import { banister } from './rails.js'
+import { shutter, oldLime, trace, tiltSlat, brassA } from './window-frame.js'
 
-const glazed = getMaterial('glass-pane', {
-  color: 0x465454,
-  roughness: 0.145,
-  metalness: 0.496,
-  envMapIntensity: 0.71,
-})
-const shutter = getMaterial('teak', {
-  map: pic('oak'),
-  normalMap: pic('oak_n', 1, false),
-  roughness: 0.801,
-  normalScale: new T.Vector2(0.26, 0.26),
-})
-const brassA = getMaterial('oxidised-brass', { roughness: 0.466, metalness: 0.511, map: pic('plaster') })
-const oldLime = getMaterial('old-lime', {
-  map: pic('peel'),
-  normalMap: pic('peel_n', 1, false),
-  normalScale: new T.Vector2(0.268, 0.268),
-  roughness: 0.879,
-})
-const trace = (a, b = 0) => {
-  let k = sin(48.969 * a + 8.4871 * b + 57.23) * 37201.8292
-  return k - Math.floor(k)
-}
-const tiltSlat = new T.BoxGeometry()
-tiltSlat.rotateX(-0.307)
 function oldWindow(f, w, h, y, k, idx, j, dept) {
   let dist = districtDistance(f(0, 0, 0).x, f(0, 0, 0).z)
   if (dist > 54) return
@@ -210,5 +169,4 @@ function shopBolts(f, w, z) {
   }
   for (let h of [3.615, 4.478]) bx(f, 0, h, z - 0.027, w + 0.031, 0.027, 0.117, 0x68533e, brassA)
 }
-
-export { oldLime, oldWindow, shopBolts, shutter, trace }
+export { oldWindow, shopBolts }

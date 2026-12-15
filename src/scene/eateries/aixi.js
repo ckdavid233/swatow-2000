@@ -1,7 +1,6 @@
 import { Fwd, PI, bankID, bar, bx, face, exclude, source, metal } from '../core/geometry.js'
 import { board, tarp, roadRail, bulb, textSign } from '../core/signs.js'
 import { wood } from '../../materials/arcade.js'
-import { pottedFern } from '../architecture/verandahs.js'
 import { fans } from '../props/appliances.js'
 import { holder, tinpot } from '../props/utensils.js'
 import { scald, terrazzo } from '../../materials/cookshop.js'
@@ -13,6 +12,7 @@ import { tabletopRack, riceBowl } from './place-setting.js'
 import { cupboard, sideBench, onWall, wallClock, wallShelves } from './cupboard.js'
 import { boilerLine } from './boiler.js'
 import { supperForOne } from './aixi-dish.js'
+import { pottedFern } from '../architecture/window-dressing.js'
 
 function lintel(f, w) {
   bankID(202, 'board')
@@ -29,7 +29,19 @@ function lintel(f, w) {
       1.898,
       textSign('爱西干面', '#e2c594', '#a3391a', 'Swatow Kai', 'gold', true),
     )
-  board(f, -1.933, 3.265, 0.108, 2.886, 0.392, '干面　饺面　粿条汤', '#d8bf83', '#7d2119', 'Swatow Song', 'board')
+  board(
+    f,
+    -1.933,
+    3.265,
+    0.108,
+    2.886,
+    0.392,
+    '干面　饺面　粿条汤',
+    '#d8bf83',
+    '#7d2119',
+    'Swatow Song',
+    'board',
+  )
   tarp(f, w - 0.067, 1.357, 4.003, 3.623, 0.172, 0xd8a540, 0xebb95a, 24, 0.249)
   for (let [x, word] of [
     [-1.911, '中华名小吃'],

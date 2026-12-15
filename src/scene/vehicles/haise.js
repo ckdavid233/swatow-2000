@@ -27,14 +27,15 @@ import {
   tau,
 } from '../core/geometry.js'
 import { fitCabin, surveyVehicle } from './coachwork.js'
-import { carcoat, nickel, rubberWheel } from './chassis.js'
-import { insetLight, scratchLine } from './microvan.js'
+import { rubberWheel } from './chassis.js'
+import { insetLight } from './microvan.js'
 import { curtain, roadRail, rubberMat, textSign } from '../core/signs.js'
 import { bicycleChrome } from '../core/lettering.js'
 import { carPress, lensCover, oldPlate } from './drivetrain.js'
-import { pressed, roundPerimeter } from '../shops/barber.js'
-import { bentRack } from './bicycles.js'
-import { oldEnamel } from '../props/utensils.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { pressed, roundPerimeter } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
+import { carcoat, nickel } from '../../materials/vehicles.js'
 
 // A long-wheelbase, four-row high-roof shuttle. Its geometry differs from the
 // short commercial van in section, axle spacing, cabin and sliding door rails.

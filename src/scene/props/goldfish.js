@@ -17,10 +17,11 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { scratchLine } from '../vehicles/microvan.js'
 import { cork, curtain, roadRail } from '../core/signs.js'
 import { pearlMix, splineTube } from '../core/lettering.js'
-import { oldEnamel } from './utensils.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { scratchLine } from '../core/metalwork.js'
+
 export const newLinen = getMaterial('linen-net')
 const tissue = getMaterial('dyed-paper')
 export function fishLantern(f, x, y, z, s = 1, a = 0, ceiling = null) {

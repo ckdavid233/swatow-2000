@@ -1,6 +1,8 @@
 import { Fwd, getMaterial, surface, tau } from '../core/geometry.js'
-import { scratchLine } from '../vehicles/microvan.js'
-import { kernel, liquid } from './zongzi.js'
+import { kernel } from './zongzi.js'
+import { liquid } from '../../materials/food.js'
+import { scratchLine } from '../core/metalwork.js'
+
 const { sin, cos, abs, max, PI, hypot, min } = Math
 const pale = getMaterial('bamboo-pastry', { roughness: 0.32 })
 const liner = getMaterial('leaf-liner', { roughness: 0.42 })

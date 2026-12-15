@@ -1,7 +1,7 @@
 import { Fwd, bx, cap, surface } from '../core/geometry.js'
-import { oldLime } from '../architecture/relief.js'
 import { STAIR as d } from '../../shared/department.js'
 import { blossom } from '../../materials/blossom.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 // Glazed strip on the stationary landing and both sloping flights. Keep the
 // square transfers vertical, even where the cuts follow the staircase.

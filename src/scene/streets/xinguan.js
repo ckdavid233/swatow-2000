@@ -24,11 +24,11 @@ import {
   surface,
 } from '../core/geometry.js'
 import { arcade, shop } from '../architecture/arcades.js'
-import { oldLime, shutter } from '../architecture/relief.js'
-import { stained } from '../architecture/verandahs.js'
 import { board, bulb, roadRail, tarp, textSign } from '../core/signs.js'
 import { rolling } from '../shops/interiors.js'
 import { sag } from './furniture.js'
+import { oldLime, shutter } from '../architecture/window-frame.js'
+import { stained } from '../architecture/window-dressing.js'
 
 // 新关街. Street strip across the old Shengping Market, linked by a chapter cut.
 // Positions are in the same world frame as 小公园, even though the in-between blocks are not navigable.
@@ -94,7 +94,19 @@ function alleyWalls() {
       for (let s of [-1, 1])
         for (let h of [1.134, 2.252, 3.06])
           bx(f, s * (w * 0.5 - 0.556), h, -0.054, 0.774, 0.051, 0.138, 0x793126, shutter)
-      board(f, -1.935, 2.731, 0.069, 0.691, 0.416, '新关街\n一　号', '#23433e', '#d8dbb3', 'Swatow Song', 'plain')
+      board(
+        f,
+        -1.935,
+        2.731,
+        0.069,
+        0.691,
+        0.416,
+        '新关街\n一　号',
+        '#23433e',
+        '#d8dbb3',
+        'Swatow Song',
+        'plain',
+      )
     } else {
       shop(segment, w, i % 3 ? 2 : 3, 190 + i, i < 0 ? 3 : 1)
     }

@@ -23,12 +23,14 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { bowl, holder, oldEnamel, porcelain, sauce, wheelRing } from './utensils.js'
-import { scratchLine } from '../vehicles/microvan.js'
-import { crispEgg, fatGlaze, kernel, liquid, marinade, ricePlate, steamedSkin } from '../food/zongzi.js'
+import { bowl, holder, sauce, wheelRing } from './utensils.js'
+import { kernel, ricePlate } from '../food/zongzi.js'
 import { wood } from '../../materials/arcade.js'
-import { pressed } from '../shops/barber.js'
 import { curtain } from '../core/signs.js'
+import { crispEgg, fatGlaze, liquid, marinade, steamedSkin } from '../../materials/food.js'
+import { oldEnamel, porcelain } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { scratchLine } from '../core/metalwork.js'
 
 // Cookshop smaller wares. Glazed pottery on both service and customer sides.
 const ceramicBlue = 0x31537a,

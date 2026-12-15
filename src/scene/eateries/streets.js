@@ -16,15 +16,16 @@ import {
   stone,
 } from '../core/geometry.js'
 import { board, bulb, roadRail, tarp, textSign, curtain } from '../core/signs.js'
-import { groundMat, tileOld, floorMesh } from '../architecture/arcades.js'
-import { oldWindow, oldLime } from '../architecture/relief.js'
-import { pottedFern } from '../architecture/verandahs.js'
+import { oldWindow } from '../architecture/relief.js'
 import { rolling } from '../shops/interiors.js'
 import { agedWall, pier } from '../../materials/arcade.js'
 import { windowCooler } from '../props/appliances.js'
 import { bike } from '../vehicles/bicycles.js'
 import { splineTube } from '../core/lettering.js'
 import { scald, terrazzo } from '../../materials/cookshop.js'
+import { groundMat, tileOld, floorMesh } from '../architecture/paving.js'
+import { oldLime } from '../architecture/window-frame.js'
+import { pottedFern } from '../architecture/window-dressing.js'
 
 // Two short connected walks, each with a working shop at the centre of its own block.
 // The far elevations close the view; they have no door or action targets on the map.

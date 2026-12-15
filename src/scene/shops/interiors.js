@@ -20,10 +20,10 @@ import {
   stone,
 } from '../core/geometry.js'
 import { bulb, curtain, dimLight, glassBlue, lit, roadRail, sheet, tarp, whiteTile } from '../core/signs.js'
-import { shutter, trace } from '../architecture/relief.js'
 import { pier, wood } from '../../materials/arcade.js'
 import { tin } from '../props/tins.js'
 import { kitchenHouse } from './restaurants.js'
+import { shutter, trace } from '../architecture/window-frame.js'
 
 // Local axes in the ports below: +Z toward the pavement, +X right, Y in metres from road.
 function customBay(f) {

@@ -1,7 +1,8 @@
 import { Fwd, getMaterial, steam, surface, tau } from '../core/geometry.js'
-import { kernel, amberRice, marinade, liquid, crispEgg } from './zongzi.js'
+import { kernel } from './zongzi.js'
 import { rise } from './plating.js'
 import { body } from './peach-mould.js'
+import { amberRice, marinade, liquid, crispEgg } from '../../materials/food.js'
 
 const steamed = getMaterial('rice-peach', { roughness: 0.347 })
 const seared = getMaterial('toasted-peach', { roughness: 0.288 })

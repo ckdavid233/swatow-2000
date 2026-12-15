@@ -1,10 +1,11 @@
 import { Fwd, bar, bx, cap, cos, ell, face, pick, range, sin, surface, tau } from '../core/geometry.js'
 import { textSign } from '../core/signs.js'
 import { splineTube } from '../core/lettering.js'
-import { lathe, oldEnamel, wheelRing, porcelain } from '../props/utensils.js'
+import { lathe, wheelRing } from '../props/utensils.js'
 import { wood } from '../../materials/arcade.js'
 import { bakelite, foil, cardboard, hansom, satin, inset } from '../../materials/department.js'
 import { glassPart, ticket } from './display.js'
+import { oldEnamel, porcelain } from '../../materials/tableware.js'
 
 const jade = 0x21524b,
   cobalt = 0x274969,
@@ -34,7 +35,15 @@ export function packageBox(f, x, y, z, w, h, d, key, a = 0, detail = true) {
   bx(g, 0, y + h * 0.937, 0, w + 0.002, h * 0.107, d + 0.003, 0xb58951, cardboard)
   if (!detail) return
   bx(g, 0, y + h * 0.475, d * 0.5, w * 0.886, h * 0.682, 0.0018, 0xd2b47d, cardboard)
-  face(g, 0, y + h * 0.47, d * 0.5 + 0.0012, w * 0.843, h * 0.625, textSign(title, bg, ink, 'Swatow Kai', 'small'))
+  face(
+    g,
+    0,
+    y + h * 0.47,
+    d * 0.5 + 0.0012,
+    w * 0.843,
+    h * 0.625,
+    textSign(title, bg, ink, 'Swatow Kai', 'small'),
+  )
   for (let k of [-1, 1])
     bx(g, k * w * 0.495, y + h * 0.719, 0.001, 0.004, 0.086 * h, d + 0.005, 0xddc796, cardboard)
 }

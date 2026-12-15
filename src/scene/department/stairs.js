@@ -1,12 +1,12 @@
 import { asUnit } from '../core/units.js'
 import { bankID, bar, bx, cap, ell, rod } from '../core/geometry.js'
 import { wood } from '../../materials/arcade.js'
-import { oldLime } from '../architecture/relief.js'
 import { roadRail } from '../core/signs.js'
 import { landingMirror } from './landing.js'
 import { hansom, aggregate } from '../../materials/department.js'
 import { STORE, STAIR } from '../../shared/department.js'
 import { hall } from './layout.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 // Two stone flights turn around a brass-and-timber handrail. The wall at
 // half height carries an actual reflected view of the landing and the hall.

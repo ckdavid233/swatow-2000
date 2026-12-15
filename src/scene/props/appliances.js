@@ -17,7 +17,7 @@ import {
 } from '../core/geometry.js'
 import { bicycleChrome, circularStrip, splineTube } from '../core/lettering.js'
 import { cork, roadRail, rubberMat, sheet, textSign } from '../core/signs.js'
-import { bentRack } from '../vehicles/bicycles.js'
+import { bentRack } from '../core/metalwork.js'
 
 // Small electrical goods, circa 1990s. Axis is +Z of the local frame.
 const milkPaint = getMaterial('ivory-abs'),

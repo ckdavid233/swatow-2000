@@ -18,7 +18,7 @@ import {
 import { pier } from '../../materials/arcade.js'
 import { lit, roadRail, sheet, textSign, whiteTile } from '../core/signs.js'
 import { sag } from './furniture.js'
-import { trace } from '../architecture/relief.js'
+import { trace } from '../architecture/window-frame.js'
 
 // 02.01–03 · Four crossarms in the main square, distribution lines disappear into side lanes.
 const poles = [

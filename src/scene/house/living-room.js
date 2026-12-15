@@ -1,4 +1,3 @@
-import { bentRack } from '../vehicles/bicycles.js'
 import { wood } from '../../materials/arcade.js'
 import {
   Fwd,
@@ -28,17 +27,18 @@ import {
   tau,
 } from '../core/geometry.js'
 import { bulb, cork, curtain, glassBlue, lit, rubberMat, textSign } from '../core/signs.js'
-import {septemberTwelve} from '../props/calendar.js'
-import { pressed } from '../shops/barber.js'
-import { bowl, lathe, oldEnamel, stool, tinpot, wheelRing } from '../props/utensils.js'
+import { septemberTwelve } from '../props/calendar.js'
+import { bowl, lathe, stool, tinpot, wheelRing } from '../props/utensils.js'
 import { bicycleChrome } from '../core/lettering.js'
 import { fans, milkPaint } from '../props/appliances.js'
 import { homeFrame, newLinen, servingTea } from './family-table.js'
-import { scratchLine } from '../vehicles/microvan.js'
 import { teaGranite } from '../shops/piaoxiang.js'
-import { oldLime } from '../architecture/relief.js'
 import { mountainTiles } from '../props/screen.js'
-import { pottedFern } from '../architecture/verandahs.js'
+import { oldLime } from '../architecture/window-frame.js'
+import { pottedFern } from '../architecture/window-dressing.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
 
 // Dinner table is already in the film. For the walkable cut, finish the sides
 // and the reverse angle: a tenement living room, with a timber door, a tube set
@@ -466,7 +466,15 @@ function everydayObjects(room, right, left, rear, back) {
     ['家和万事兴', 2.03],
   ]
   for (let [label, x] of strips)
-    face(rear, x, F + 1.292, 0.096, 0.136, 1.013, textSign(label, '#8b2b1d', '#d2a56e', 'Swatow Kai', 'ink', true))
+    face(
+      rear,
+      x,
+      F + 1.292,
+      0.096,
+      0.136,
+      1.013,
+      textSign(label, '#8b2b1d', '#d2a56e', 'Swatow Kai', 'ink', true),
+    )
 }
 
 function finishRoom() {

@@ -22,7 +22,7 @@ import {
   source,
   surface,
 } from './geometry.js'
-import { groundMat } from '../architecture/arcades.js'
+import { groundMat } from '../architecture/paving.js'
 
 // Freshly cut metal letters are painted separately from their supporting iron sheets.
 const lit = getMaterial('luminaire'),

@@ -1,6 +1,6 @@
 import { Fwd, PI, bx, cap, frame, grain, metal, stone } from '../core/geometry.js'
-import { oldLime } from './relief.js'
 import { zinc } from '../../materials/roofscape.js'
+import { oldLime } from './window-frame.js'
 
 // Low relief is still geometry on both visible sides at rooftop height.
 // Keep the skyline behind the side streets and away from Guoping's shop.

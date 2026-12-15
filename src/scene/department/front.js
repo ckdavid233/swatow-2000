@@ -1,9 +1,9 @@
 import { Fwd, bar, bx, cos, sin, PI, surface, bankID, source, face, contact, rod } from '../core/geometry.js'
 import { wood, pier } from '../../materials/arcade.js'
 import { whiteTile, textSign, roadRail } from '../core/signs.js'
-import { oldLime } from '../architecture/relief.js'
 import { aggregate, hansom, prism } from '../../materials/department.js'
 import { STORE } from '../../shared/department.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 // Joinery at the seven facets of the building. All doors look into one sales floor.
 const glass = [0x438b85, 0x7c9a87, 0x286f78, 0x608c99, 0xb89658, 0x649598]

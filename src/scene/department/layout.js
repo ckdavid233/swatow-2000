@@ -1,10 +1,10 @@
 import { frame, bankID, bar, bx, rod, surface, cap, Fwd, stone, contact } from '../core/geometry.js'
 import { whiteTile, roadRail } from '../core/signs.js'
-import { oldLime } from '../architecture/relief.js'
 import { wood } from '../../materials/arcade.js'
 import { STORE, STAIR, LIFT, facadeLimit } from '../../shared/department.js'
 import { plasterwork } from './ornament.js'
 import { floral, aggregate, hansom } from '../../materials/department.js'
+import { oldLime } from '../architecture/window-frame.js'
 
 export const hall = frame(STORE.x, STORE.z, STORE.yaw)
 const S = STORE,

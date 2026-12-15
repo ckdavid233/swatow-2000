@@ -30,13 +30,13 @@ import {
   turn,
 } from '../core/geometry.js'
 import { printPlate } from '../core/printing.js'
-import { office } from '../post/hall.js'
 import { xing } from './xinguan.js'
 import { wheelRing } from '../props/utensils.js'
 import { cork } from '../core/signs.js'
 import { districtDistance, localPlace } from '../../shared/geography.js'
 import { trees } from './trees.js'
 import { furnishReunion } from '../house/family-table.js'
+import { office } from '../post/masonry.js'
 
 // Original neighbourhood ephemera. Ink is printed on bent, torn sheets;
 // separate fragments and glue backings remain on the older layers.

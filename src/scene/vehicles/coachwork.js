@@ -14,13 +14,14 @@ import {
   surface,
   tau,
 } from '../core/geometry.js'
-import { pressed, vinylOld } from '../shops/barber.js'
-import { upholstery } from './chassis.js'
+import { vinylOld } from '../shops/barber.js'
 import { curtain, rubberMat } from '../core/signs.js'
-import { scratchLine } from './microvan.js'
 import { bicycleChrome } from '../core/lettering.js'
-import { glazePot } from '../architecture/verandahs.js'
 import { milkPaint } from '../props/appliances.js'
+import { glazePot } from '../architecture/window-dressing.js'
+import { pressed } from '../core/rounded.js'
+import { upholstery } from '../../materials/vehicles.js'
+import { scratchLine } from '../core/metalwork.js'
 
 // Local axes: x across cabin (driver to the left when facing forward), y up,
 // +z forward. Positions and sizes throughout this file are physical metres.

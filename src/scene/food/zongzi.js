@@ -1,59 +1,48 @@
 import {
-  Fwd,
-  PI,
   T,
   V,
-  abs,
-  bankID,
-  bar,
-  cos,
-  ell,
   emit,
-  geometrySeed,
-  getMaterial,
-  hypot,
-  max,
-  mechanize,
-  min,
-  mix,
-  phase,
-  pick,
-  pow,
-  r,
-  range,
-  section,
+  cos,
   sin,
-  sm,
-  sqrt,
-  steam,
   surface,
   tau,
+  Fwd,
+  PI,
+  mix,
+  abs,
+  hypot,
+  max,
+  sm,
+  sqrt,
+  ell,
+  min,
+  pow,
+  geometrySeed,
+  pick,
+  r,
+  range,
+  bankID,
+  phase,
+  section,
+  steam,
+  bar,
+  mechanize,
 } from '../core/geometry.js'
-import { lathe, oldEnamel, porcelain, wheelRing, zLeaf } from '../props/utensils.js'
-import { scratchLine } from '../vehicles/microvan.js'
+import {
+  amberRice,
+  liquid,
+  marinade,
+  fatGlaze,
+  pickledYolk,
+  beanpaste,
+  starchSkin,
+  lidBamboo,
+} from '../../materials/food.js'
+import { lathe, wheelRing } from '../props/utensils.js'
+import { oldEnamel, porcelain, zLeaf } from '../../materials/tableware.js'
+import { scratchLine, bentRack } from '../core/metalwork.js'
 import { cork } from '../core/signs.js'
-import { bentRack } from '../vehicles/bicycles.js'
 
-// Macro food views. Objects are in metres, including the broken grains on the plate.
-// The folds of the open leaf, parted sections, cut food and liquid meniscus are all
-// geometry. The small noise terms in the shader only model the surface finish.
-const starchSkin = getMaterial('gelled-rice'),
-  crispEgg = getMaterial('fried-egg'),
-  pickledYolk = getMaterial('salted-yolk')
-const amberRice = getMaterial('sticky'),
-  marinade = getMaterial('stew'),
-  liquid = getMaterial('glaze-wet'),
-  fatGlaze = getMaterial('broth'),
-  beanpaste = getMaterial('paste'),
-  steamedSkin = getMaterial('crystal'),
-  oiledWok = getMaterial('seasoned'),
-  soot = getMaterial('burner'),
-  ringWet = getMaterial('oil-stain'),
-  oldGauze = getMaterial('dishrag'),
-  lidBamboo = getMaterial('steamer-bamboo')
-const teaWhite = 0xf3e7cd,
-  eggBlue = 0x47828d,
-  wetSage = 0x7b753e
 function kernel(p, d, w, h, c, mat = amberRice, az = 0, roll = 0, pitch = 0) {
   let q = new T.Quaternion().setFromEuler(new T.Euler(pitch, az, roll, 'YXZ'))
   emit(grainBody(), mat, c, p, V(d, w, h), q, false)
@@ -537,7 +526,6 @@ function openLeaf(f, x, y, z, a = 0) {
   steam.push([g(-0.005, h + 0.076, 0.009).toArray(), 0.075, 0.387, 1.861])
   bankID(...prev)
 }
-
 function wovenCover(f, x, y, z, R, lift) {
   let m = lift ? mechanize(f(x - R, y, z), f(0, 0, 1).sub(f(0, 0, 0)), 1.367, 1) : () => {}
   let g = Fwd(f, x, z)
@@ -621,21 +609,4 @@ function wovenCover(f, x, y, z, R, lift) {
     bar(g, 0.012 * j - 0.002, y + 0.125, 0, 0.012 * j + 0.002, y + 0.125, 0, 0.0135, 0xba955f, cork, 11)
   m()
 }
-
-export {
-  amberRice,
-  beanpaste,
-  crispEgg,
-  fatGlaze,
-  kernel,
-  lidBamboo,
-  liquid,
-  marinade,
-  oiledWok,
-  oldGauze,
-  openLeaf,
-  ricePlate,
-  soot,
-  steamedSkin,
-  wovenCover,
-}
+export { kernel, openLeaf, ricePlate, wovenCover }

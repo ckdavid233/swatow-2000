@@ -28,10 +28,10 @@ import { agedWall, wood, bulbMat } from '../../materials/arcade.js'
 import { shopColors, shopNames } from './catalogue.js'
 import { tin } from '../props/tins.js'
 import { salon } from './barber.js'
-import { bespoke } from '../props/stock.js'
 import { groceries } from './grocer.js'
 import { insideShop, specialty } from './interiors.js'
 import { board } from '../core/signs.js'
+import { bespoke } from './outfitters.js'
 
 const shopImages = Array.from(
   { length: 6 },

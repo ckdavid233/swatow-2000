@@ -1,7 +1,9 @@
-import { curtain, rubberMat, textSign } from '../core/signs.js'
-import { bicycleChrome, splineTube } from '../core/lettering.js'
-import { pressed, roundPerimeter } from '../shops/barber.js'
+import { rubberMat, curtain, textSign } from '../core/signs.js'
+import { roundPerimeter, pressed } from '../core/rounded.js'
 import {
+  metal,
+  mix,
+  surface,
   Fwd,
   PI,
   abs,
@@ -15,12 +17,9 @@ import {
   exclude,
   exp,
   face,
-  frame,
   hypot,
   max,
-  metal,
   min,
-  mix,
   phase,
   pow,
   rod,
@@ -28,20 +27,16 @@ import {
   sin,
   sm,
   sqrt,
-  surface,
+  frame,
 } from '../core/geometry.js'
-import { carcoat, nickel, rubberWheel, wGlass } from './chassis.js'
+import { carcoat, wGlass, nickel } from '../../materials/vehicles.js'
+import { bicycleChrome } from '../core/lettering.js'
+import { rubberWheel } from './chassis.js'
 import { carPress, lensCover, oldPlate } from './drivetrain.js'
-import { bentRack } from './bicycles.js'
-import { oldEnamel } from '../props/utensils.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
+import { oldEnamel } from '../../materials/tableware.js'
 import { fitCabin, surveyVehicle } from './coachwork.js'
 
-// A cab-over mini truck of the turn of the century. Lofted sections share
-// press lines and tangents across the jambs, eaves, front cowl and wheel arches.
-function scratchLine(n, pt, d, C = 0x3a3932, m = rubberMat, k = 5, loop = false) {
-  let a = Array.from({ length: n + (loop ? 0 : 1) }, (_, j) => pt(j / n))
-  return splineTube(a, d, C, m, n, k, loop)
-}
 function insetLight(panel, outer, inner, r, body, doGlass, src = 'van', curve = 0.008, closed = false) {
   // panel(u,v,offset) is a local chart of the doubly curved shell, in metres.
   // Sweep the paint, folded lip, rubber gasket and optical glass separately.
@@ -430,7 +425,6 @@ function microVan(f, mail = false) {
   exclude(f, 1.711, 3.721)
   bankID(...old)
 }
-
 function pairVanEnds(f, mail, coat, roof, glazing, P) {
   const { hood, width, radius, front, rear, side, Y, Y1, Y2, W, L } = P
   let steel = 0x776d5f,
@@ -486,7 +480,15 @@ function pairVanEnds(f, mail, coat, roof, glazing, P) {
         pressed(g, 0, 0.658 + 0.031 * i, 0.033, 0.639, 0.013, 0.017, 0.005, steel, metal, 1)
       for (let s of [-1, 1]) bx(g, 0.156 * s, 0.711, 0.041, 0.008, 0.105, 0.009, 0x31312c, metal)
       carPress(g, 0, 0.708, 0.047, 0.159, 0.058, 0.025, 0.014, 0, 0x7c1f15, oldEnamel)
-      face(g, 0, 0.707, 0.059, 0.134, 0.041, textSign('微 型 汽 车', '#802f22', '#e6cb8b', 'Swatow Hei', 'plain'))
+      face(
+        g,
+        0,
+        0.707,
+        0.059,
+        0.134,
+        0.041,
+        textSign('微 型 汽 车', '#802f22', '#e6cb8b', 'Swatow Hei', 'plain'),
+      )
       for (let k of [-1, 1]) {
         let v = X * k
         scratchLine(13, (t) => P(v * 0.962, 0.818 + 0.246 * t, 0.002), 0.0039, 0x564d42, rubberMat)
@@ -618,9 +620,7 @@ function pairVanEnds(f, mail, coat, roof, glazing, P) {
     )
   }
 }
-
 export function parkMinivan() {
   microVan(frame(-33.784, -6.765, 1.527))
 }
-
-export { insetLight, microVan, scratchLine }
+export { insetLight, microVan }

@@ -27,9 +27,9 @@ import {
   tau,
   white,
 } from '../core/geometry.js'
-import { shutter, trace } from '../architecture/relief.js'
 import { rack, unitSurface } from './stock.js'
 import { board, curtain, rubberMat, whiteTile } from '../core/signs.js'
+import { shutter, trace } from '../architecture/window-frame.js'
 
 // Cotton prints are drawn as continuous UV yardage. Each garment wraps around a wire hanger.
 let prints = []

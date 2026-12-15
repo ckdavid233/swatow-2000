@@ -1,36 +1,37 @@
 import {
-  Fwd,
   PI,
-  T,
-  V,
-  abs,
-  bankID,
-  bar,
-  bx,
   cap,
-  contact,
   cos,
   ell,
-  emit,
-  exclude,
-  exp,
-  frame,
-  hypot,
   iron,
   metal,
-  min,
-  mix,
-  phase,
-  pow,
   rod,
-  section,
   sin,
   surface,
   tau,
+  T,
+  V,
+  bar,
+  emit,
+  min,
+  mix,
+  bx,
+  abs,
+  exp,
+  pow,
+  Fwd,
+  bankID,
+  contact,
+  exclude,
+  frame,
+  phase,
+  section,
+  hypot,
 } from '../core/geometry.js'
-import { cork, roadRail, rubberMat, whiteTile } from '../core/signs.js'
-import { bicycleChrome, bikeLacquer, circularStrip, oiledSeat, splineTube } from '../core/lettering.js'
-import { oldEnamel } from '../props/utensils.js'
+import { roadRail, rubberMat, whiteTile, cork } from '../core/signs.js'
+import { bicycleChrome, bikeLacquer, splineTube, circularStrip, oiledSeat } from '../core/lettering.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { bentRack } from '../core/metalwork.js'
 
 // Steel roadsters. The lacing, wheel section, chain case, handlebar stack,
 // welded joints and pressed steel fenders share wheel axle and steering pivots.
@@ -167,16 +168,6 @@ function cycleHood(f, X, Y, Z, c) {
     circularStrip(f, x, y, Z + 0.038, r, r, 0.0039, 0xb7a57b, bicycleChrome, 26, 4)
   for (let dx of [0.025, 0.035])
     bar(f, -0.168, 0.367 - dx, Z + 0.039, -0.427, 0.367 - dx, Z + 0.039, 0.0026, 0xc1a575, metal, 4)
-}
-function bentRack(f, points, R, C, M, steps = 14, n = 6) {
-  splineTube(
-    points.map((v) => f(...v)),
-    R,
-    C,
-    M,
-    steps,
-    n,
-  )
 }
 function meshBasket(f, c, hi) {
   const mat = roadRail
@@ -595,9 +586,7 @@ function squareBikes() {
       j % 2 === 0 || j === 11,
     )
 }
-
 export function parkBicycles() {
   squareBikes()
 }
-
-export { bentRack, bike, roadWheel, wornSaddle }
+export { bike, roadWheel, wornSaddle }

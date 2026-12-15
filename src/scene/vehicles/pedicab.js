@@ -24,13 +24,15 @@ import {
   tau,
 } from '../core/geometry.js'
 import { bicycleChrome, bikeLacquer } from '../core/lettering.js'
-import { bentRack, roadWheel, wornSaddle } from './bicycles.js'
+import { roadWheel, wornSaddle } from './bicycles.js'
 import { cork, roadRail, rubberMat, textSign } from '../core/signs.js'
-import { scratchLine } from './microvan.js'
-import { lathe, oldEnamel } from '../props/utensils.js'
+import { lathe } from '../props/utensils.js'
 import { oldPlate } from './drivetrain.js'
-import { pressed, vinylOld } from '../shops/barber.js'
+import { vinylOld } from '../shops/barber.js'
 import { wood } from '../../materials/arcade.js'
+import { oldEnamel } from '../../materials/tableware.js'
+import { pressed } from '../core/rounded.js'
+import { bentRack, scratchLine } from '../core/metalwork.js'
 
 // Shantou pedal taxi. Original tubular construction from two street views.
 // The pedal axle and rear jackshaft are connected at the tooth pitch circles.

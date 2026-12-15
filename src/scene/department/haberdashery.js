@@ -15,11 +15,12 @@ import {
 } from '../core/geometry.js'
 import { textSign, cork, curtain, whiteTile } from '../core/signs.js'
 import { splineTube, bicycleChrome } from '../core/lettering.js'
-import { oldEnamel, lathe, wheelRing } from '../props/utensils.js'
+import { lathe, wheelRing } from '../props/utensils.js'
 import { cottonPrint, littleOutfit } from '../props/clothes.js'
 import { wood } from '../../materials/arcade.js'
 import { cardboard, hansom, bakelite, mohair } from '../../materials/department.js'
 import { enamelCup } from './housewares.js'
+import { oldEnamel } from '../../materials/tableware.js'
 
 const russet = 0x864529,
   cream = 0xd3ba8b,
@@ -71,7 +72,13 @@ function noteBook(f, x, y, z, a, invoice = false) {
     bx(g, 0, y + 0.042, -0.299 * D + (0.706 * D * i) / rows, w * 0.885, 0.0006, 0.0007, 0xa44636, cardboard)
   for (let k of [-0.44, -0.16, 0.09, 0.239, 0.443])
     bx(g, k * w, y + 0.042, 0.055 * D, 0.0009, 0.0007, D * 0.711, 0x8e5444, cardboard)
-  const label = textSign(invoice ? '销 货 单' : '商 品 登 记 簿', '#e7dcba', '#762d25', 'Swatow Song', 'plain')
+  const label = textSign(
+    invoice ? '销 货 单' : '商 品 登 记 簿',
+    '#e7dcba',
+    '#762d25',
+    'Swatow Song',
+    'plain',
+  )
   surface(2, 1, (u, v) => g((u - 0.5) * w * 0.757, y + 0.042, -0.407 * D + 0.11 * D * (0.5 - v)), label)
   for (let j = 0; j < 3; j++) {
     const t = Fwd(g, 0, 0, j === 0 ? -0.218 : -0.143)

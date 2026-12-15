@@ -1,4 +1,4 @@
-import { clothing, grains, lathe, oldEnamel, oxide, stool } from '../props/utensils.js'
+import { lathe, stool } from '../props/utensils.js'
 import {
   Fwd,
   PI,
@@ -39,7 +39,9 @@ import {
 } from '../core/signs.js'
 import { agedWall, wood } from '../../materials/arcade.js'
 import { tin } from '../props/tins.js'
-import { cashbox, tube } from './restaurants.js'
+import { cashbox } from './restaurants.js'
+import { clothing, grains, oldEnamel, oxide } from '../../materials/tableware.js'
+import { tube } from '../props/shop-fixtures.js'
 
 function bottled(f, x, y, z, index, k = 1, styled = true) {
   let R = 0.041 * k,
@@ -101,7 +103,13 @@ function bottled(f, x, y, z, index, k = 1, styled = true) {
       z + R * 1.04,
       R * 1.51,
       h * 0.309,
-      textSign(t, index % 2 ? '#a22c15' : '#ddbb74', index % 2 ? '#f4dfa4' : '#752815', 'Swatow Kai', 'plain'),
+      textSign(
+        t,
+        index % 2 ? '#a22c15' : '#ddbb74',
+        index % 2 ? '#f4dfa4' : '#752815',
+        'Swatow Kai',
+        'plain',
+      ),
     )
   }
 }
@@ -272,7 +280,19 @@ function groceries(f, w) {
   for (let x of [-1, 1])
     bar(f, 2.26, 3.091 + x * 0.772, 2.706, 2.26, 3.091 + x * 0.772, 4.196, 0.022, 0x4d3b27, metal)
   for (let s of [0, PI])
-    board(Fwd(ad, 0, 0, s), 0, 3.146, 0.02, 0.503, 1.746, '公用电话', '#dfd3a5', '#9c2311', 'Swatow Hei', 'plain')
+    board(
+      Fwd(ad, 0, 0, s),
+      0,
+      3.146,
+      0.02,
+      0.503,
+      1.746,
+      '公用电话',
+      '#dfd3a5',
+      '#9c2311',
+      'Swatow Hei',
+      'plain',
+    )
   for (let y of [2.211, 4.081]) bx(ad, 0, y, 0, 0.629, 0.076, 0.168, 0x752a1e, roadRail)
   // Shop stock. Label panels, caps, individual tins, labels and price slips sit on solid shelves.
   for (let c = 0; c < 5; c++) {
