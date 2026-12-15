@@ -61,7 +61,13 @@ def shoot(out, indices, width, samples=0, resume=False, height=None, sequence="t
     if not files:
         print("All requested frames already present")
         return
-    client()
+    parallel = os.environ.get("SWATOW_CAMERA") == "vulkan"
+    if parallel:
+        for resource in ("index.html", "client.js", "compiled/scaffold.gz"):
+            if not (PROJECT / "build" / resource).is_file():
+                raise FileNotFoundError(f"Prepare the scene before starting cameras. Missing {resource}")
+    else:
+        client()
     http = ThreadingHTTPServer(("127.0.0.1", 0), Exposure)
     http.target = folder
     threading.Thread(target=http.serve_forever, daemon=True).start()
@@ -69,11 +75,19 @@ def shoot(out, indices, width, samples=0, resume=False, height=None, sequence="t
     print("Frames", total, res, "samples", samples or "by scene", flush=True)
     try:
         with sync_playwright() as pp:
-            b = browser(pp, True)
+            if parallel:
+                from linux_camera import start_camera, warm_up
+
+                b = start_camera(pp)
+                probe = warm_up(b, "http://127.0.0.1:%d/" % http.server_port)
+            else:
+                b = browser(pp, True)
             variant = (
                 "&assembly=1" if any(s.get("construction") for s in plan("cuts", sequence=sequence)) else ""
             )
             page = start(b, "http://127.0.0.1:%d/index.html?qa=1" % http.server_port + variant, 540, 960)
+            if parallel:
+                probe.close()
             origin = time.monotonic()
             chunk = 20
             for i in range(0, total, chunk):
