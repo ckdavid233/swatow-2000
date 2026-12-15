@@ -1,3 +1,4 @@
+import { indexObstacles, penetration } from './obstacles.js'
 import { makePathfinder } from './pathfinding.js'
 import { itinerary, chapterNames } from './itinerary.js'
 import { doorways, eye } from '../camera/views.js'
@@ -45,74 +46,15 @@ const player = {
 const keyBank = new Set(),
   hand = { x: 0, z: 0, look: -1, walk: -1 },
   trail = { path: [], target: null, ending: null, reached: 0, chapter: -1, wait: 0, story: false }
-let navigatorReady = false,
-  gridWalls = new Map(),
-  walkMax = 357
+let navigatorReady = false
+let obstaclesAt = () => undefined
 const roundAngle = (u) => Math.atan2(Math.sin(u), Math.cos(u))
-const keyXZ = (x, z) => Math.floor(x / 3) + 128 * Math.floor(z / 3)
-const never = () => false
 function makeWalk() {
-  gridWalls.clear()
-  const add = (obj, span) => {
-    for (let iz = Math.floor((obj.z - span) / 3); iz <= Math.floor((obj.z + span) / 3); iz++)
-      for (let ix = Math.floor((obj.x - span) / 3); ix <= Math.floor((obj.x + span) / 3); ix++) {
-        let k = ix + 128 * iz
-        if (!gridWalls.has(k)) gridWalls.set(k, [])
-        gridWalls.get(k).push(obj)
-      }
-  }
-  for (let [x, z, r, stage] of sceneAssets.world.obstacles) {
-    if (Math.hypot(x, z) > walkMax + 3) continue
-    add({ x, z, r, stage }, r + 0.87)
-  }
-  for (let [x, z, w, d, yaw, stage] of sceneAssets.world.boxes) {
-    if (Math.hypot(x, z) > walkMax + Math.hypot(w, d) + 2) continue
-    add({ x, z, w, d, si: Math.sin(yaw), co: Math.cos(yaw), stage }, Math.hypot(w, d) + 0.92)
-  }
-  // Piers, jambs and ledges just behind the pavement's sightline.
-  for (let [[x, y, z], yaw, w, id, big] of sceneAssets.world.facings) {
-    let si = Math.sin(yaw),
-      co = Math.cos(yaw)
-    if (Math.hypot(x, z) > walkMax + 7) continue
-    for (let q of [-1, 1]) {
-      const px = x + co * q * w * 0.5 - 4.043 * si,
-        pz = z - si * q * w * 0.5 - 4.043 * co
-      add({ x: px, z: pz, w: 0.174, d: 0.408, si, co, stage: 102 }, 1.35)
-    }
-  }
+  obstaclesAt = indexObstacles(sceneAssets.world)
   navigatorReady = true
   resetWalker(false)
 }
 const radiusWalk = 0.236
-function penetration(o, x, z, r, impulse = false) {
-  const dx = x - o.x,
-    dz = z - o.z
-  if (o.r != null) {
-    const R = r + o.r,
-      D = dx * dx + dz * dz
-    if (D >= R * R) return null
-    if (!impulse) return true
-    const k = Math.sqrt(D)
-    return k < 1e-7 ? [R + 0.001, 0] : [dx * ((R + 0.00018) / k - 1), dz * ((R + 0.00018) / k - 1)]
-  }
-  let a = dx * o.co - dz * o.si,
-    b = dx * o.si + dz * o.co,
-    wa = Math.abs(a) - o.w,
-    db = Math.abs(b) - o.d
-  if (wa >= r || db >= r) return null
-  if (wa > 0 && db > 0 && wa * wa + db * db >= r * r) return null
-  if (!impulse) return true
-  let q = 0,
-    t = 0
-  if (wa > 0 && db > 0) {
-    let d = Math.sqrt(wa * wa + db * db),
-      f = (r + 0.00021) / d - 1
-    q = Math.sign(a) * wa * f
-    t = Math.sign(b) * db * f
-  } else if (wa > db) q = (a >= 0 ? 1 : -1) * (r + 0.00022 - wa)
-  else t = (b >= 0 ? 1 : -1) * (r + 0.00022 - db)
-  return [q * o.co + t * o.si, -q * o.si + t * o.co]
-}
 // Nearest point on the union of the walkable blocks. Different districts have
 // their actual relative bearings, with an explicit cut across uncaptured streets.
 function confine(x, z, r) {
@@ -567,14 +509,13 @@ export {
   closestSpot,
   directions,
   freeSpot,
-  gridWalls,
+  obstaclesAt,
   groundLevel,
   groundedStep,
   haltJourney,
   hand,
   itinerary,
   keyBank,
-  keyXZ,
   lineWalk,
   makeWalk,
   navigate,

@@ -1,9 +1,8 @@
 import { config, lerp, readBytes, readJson } from '../render/device.js'
 import {
-  gridWalls,
+  obstaclesAt,
   groundLevel,
   keyBank,
-  keyXZ,
   player,
   radiusWalk,
   resetWalker,
@@ -107,7 +106,7 @@ function ceilingCheck() {
   return bodyClearance(player.x, player.z, false) < radiusWalk + 0.001
 }
 function walkWalls(x, z) {
-  return player.room || player.deck || inHall(x, z, 0.016) ? null : gridWalls.get(keyXZ(x, z))
+  return player.room || player.deck || inHall(x, z, 0.016) ? null : obstaclesAt(x, z)
 }
 function localFace(x, z) {
   return player.room ? 'home' : campusAt(x, z)
