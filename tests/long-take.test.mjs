@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { compose, locate, edits, count, duration, fps } from '../tools/film/shower/edit.mjs'
-import { travel } from '../tools/film/shower/motion.mjs'
+import { compose, locate, edits, count, duration, fps } from '../src/cinema/edit.js'
+import { travel } from '../src/cinema/motion.js'
 import { exposure } from '../tools/film/lens.mjs'
 import { setup } from '../src/shared/construction.js'
 

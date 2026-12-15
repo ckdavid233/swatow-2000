@@ -10,7 +10,7 @@
   <p id="greeting">落雨了，入来坐，食杯茶。</p>
   <div class="row entryActions">
    <button id="enter" class="brass" data-do="enter">走进老街 <i data-icon="right"></i></button>
-   <button id="startFilm" class="ghost" data-do="tour"><i data-icon="play"></i>跟着走</button>
+   <button id="startFilm" class="ghost" data-do="cinema"><i data-icon="play"></i>看搭建</button>
   </div>
  </div>
  <div id="startHint">按 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走<span>·</span>移动鼠标环顾<span>·</span><kbd>Esc</kbd> 释放鼠标</div>
@@ -117,3 +117,25 @@
  <div id="iris"></div>
 </div>
 <button id="reveal" hidden title="显示界面　H" aria-label="显示界面"></button>
+
+<section id="showing" hidden aria-label="街区搭建放映">
+ <div id="projection">
+  <div class="cue">
+   <strong class="reel-name">鱼灯亮时</strong>
+   <span class="chooser"><select id="cutList" aria-label="选择场景"></select></span>
+  </div>
+  <div class="timeline">
+   <input type="range" id="shuttle" min="0" value="0" step="0.01" aria-label="跳至指定时间">
+   <div id="cuts" aria-hidden="true"></div>
+  </div>
+  <div class="deck">
+   <button id="prevCut" aria-label="上一镜" title="上一镜"></button>
+   <button id="playCut" aria-label="放映"></button>
+   <button id="nextCut" aria-label="下一镜" title="下一镜"></button>
+   <div class="screenclock"><time id="elapsed">00:00</time><span>　/　02:00</span></div>
+   <button id="reelSound" aria-label="播放配乐" disabled></button>
+   <span class="blank"></span>
+   <a id="backToStreet" href="./" title="回到漫游　Esc">回到漫游</a>
+  </div>
+ </div>
+</section>

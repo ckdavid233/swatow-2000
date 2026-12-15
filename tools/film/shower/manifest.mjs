@@ -1,5 +1,5 @@
 import { exposure } from '../lens.mjs'
-import { edits, locate, compose } from './edit.mjs'
+import { edits, locate, compose } from '../../../src/cinema/edit.js'
 const [mode, h, n, frames, w] = process.argv.slice(2)
 if (mode === 'cuts') console.log(JSON.stringify(edits))
 else {

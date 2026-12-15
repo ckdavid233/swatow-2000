@@ -392,6 +392,12 @@ async function grabPhoto() {
   toast('已保存无界面照片　' + drawState.screenWidth + ' × ' + drawState.screenHeight)
 }
 function uiAction(cmd) {
+  if (cmd === 'cinema') {
+    const url = new URL(location.href)
+    url.searchParams.set('cinema', '1')
+    location.assign(url)
+    return
+  }
   if (cmd !== 'enter' && !playClock.live) enter(false)
   if (panelAllowed.includes(cmd)) {
     showPanel(activePanel === cmd ? '' : cmd)

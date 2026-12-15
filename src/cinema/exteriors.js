@@ -1,4 +1,4 @@
-import { line, picture, ramp } from '../shots/optics.mjs'
+import { line, picture, ramp } from './optics.js'
 
 const gold = {
   weather: 0,

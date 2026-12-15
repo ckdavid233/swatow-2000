@@ -1,3 +1,4 @@
+import { assembly } from '../../runtime/modes.js'
 import { device, rawBuffer, UB } from '../device.js'
 import { readPlan } from './registry.js'
 import { score } from './rules.js'
@@ -9,8 +10,7 @@ let plan,
 export const hasDrawing = () => Boolean(plan)
 export let staging
 export async function prepareAssembly(vertices) {
-  const enabled = DEV && new URLSearchParams(location.search).get('assembly') === '1'
-  if (enabled) plan = readPlan(await inflate('scaffold.gz', 1), vertices)
+  if (assembly) plan = readPlan(await inflate('scaffold.gz', 1), vertices)
   const data = plan?.map || new Uint32Array(4)
   if (data.byteLength > device.limits.maxStorageBufferBindingSize)
     throw Error('当前显卡无法装入施工数据，关闭装配预览后可继续漫游。')

@@ -6,7 +6,7 @@ import { makeWalk } from '../gameplay/navigation.js'
 import { prepareControls } from '../ui/panel.js'
 import { loop, initializeHands } from '../ui/events.js'
 import { loadScreen, progress } from '../ui/dom.js'
-import { testing, inspect } from './modes.js'
+import { testing, inspect, screening } from './modes.js'
 import { touchObject, actionObjects } from '../ui/nearby.js'
 import { tourPresenter } from '../ui/tour.js'
 
@@ -24,11 +24,16 @@ async function main() {
       await device.queue.onSubmittedWorkDone()
       if (abortReason) return
     }
-    makeWalk(tourPresenter)
-    prepareControls(touchObject)
-    actionObjects()
-    if (!testing) initializeHands()
     playClock.running = true
+    if (screening) {
+      const { screen } = await import('../cinema/screening.js')
+      await screen()
+    } else {
+      makeWalk(tourPresenter)
+      prepareControls(touchObject)
+      actionObjects()
+      if (!testing) initializeHands()
+    }
     loadScreen.style.opacity = '0'
     loadScreen.style.pointerEvents = 'none'
     if (inspect) {
@@ -36,7 +41,7 @@ async function main() {
       const { installInspection } = await import('./inspection.js')
       installInspection()
     }
-    if (!testing && typeof loop === 'function') {
+    if (!testing && !screening) {
       requestAnimationFrame(loop)
     }
     document.body.dataset.loaded = 'yes'

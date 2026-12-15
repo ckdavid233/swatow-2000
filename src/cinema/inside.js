@@ -1,9 +1,9 @@
-import { poseHere } from '../../../src/shared/geography.js'
-import { platePose } from '../../../src/shared/piaoxiang.js'
-import { stallPose } from '../../../src/shared/food-streets.js'
-import { hallPose } from '../../../src/shared/department.js'
-import { flipAt } from '../../../src/gameplay/cooking.js'
-import { line, picture, ramp } from '../shots/optics.mjs'
+import { poseHere } from '../shared/geography.js'
+import { platePose } from '../shared/piaoxiang.js'
+import { stallPose } from '../shared/food-streets.js'
+import { hallPose } from '../shared/department.js'
+import { flipAt } from '../gameplay/cooking.js'
+import { line, picture, ramp } from './optics.js'
 
 const shop = {
   weather: 2,

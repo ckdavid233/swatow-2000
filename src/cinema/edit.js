@@ -1,7 +1,7 @@
-import { defaults } from '../timeline.mjs'
-import { workingLight } from '../../../src/shared/table-lights.js'
-import { setup } from '../../../src/shared/construction.js'
-import { travel, verticalView } from './motion.mjs'
+import { defaults } from './defaults.js'
+import { workingLight } from '../shared/table-lights.js'
+import { setup } from '../shared/construction.js'
+import { travel, verticalView } from './motion.js'
 import {
   sunlight,
   relief,
@@ -13,9 +13,9 @@ import {
   fishAtHome,
   lamplight,
   plaque,
-} from './exteriors.mjs'
-import { stamp, peach, griddle, lift, lantern, mirror } from './inside.mjs'
-import { ramp } from '../shots/optics.mjs'
+} from './exteriors.js'
+import { stamp, peach, griddle, lift, lantern, mirror } from './inside.js'
+import { ramp } from './optics.js'
 
 export const fps = 60,
   duration = 120,
