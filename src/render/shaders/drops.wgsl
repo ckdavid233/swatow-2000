@@ -179,7 +179,9 @@ fn steamWorld(q:vec3f,s:vec4f,t:f32)->f32{
  let center=i.origin.xyz;
  let z=textureLoad(geometry,pixel,0);
  let st=i.clip.xy*G.size.zw;
- var alpha=i.color.w;var c=i.color.rgb;
+ let forming=G.table.x>1.5&&G.misc.z>0.;
+ let mistIn=select(1.,ss(.692,.986,G.misc.z),forming);
+ var alpha=i.color.w*mistIn;var c=i.color.rgb;
  if(kind==3){
   let q=uvToPos(st,z);let delta=q-G.eye.xyz;let farD=length(delta);
   let view=delta/farD;
@@ -212,7 +214,7 @@ fn steamWorld(q:vec3f,s:vec4f,t:f32)->f32{
   let hotSteam=select(1.,1.+1.13*G.meal.z,center.z>190.&&center.z<213.&&size.y>.51);
    let wok=select(1.,1.+1.93*G.meal.y,center.z>115.&&center.z<138.&&size.y>.49);
    let tray=select(1.,2.18,center.z< -73.&&center.z> -86.&&size.y<.316&&size.x<.056);
-   alpha=1.-exp(-weight*h*size.z*3.256*burst*hotSteam*wok*tray*select(1.,3.391,size.y<.456&&center.z>110.));
+   alpha=1.-exp(-mistIn*weight*h*size.z*3.256*burst*hotSteam*wok*tray*select(1.,3.391,size.y<.456&&center.z>110.));
   let illum=localColor(origin+vec3f(0.,.382,0.))*G.climate.z;
   c=(vec3f(.438,.403,.369)+.105*illum+.147*G.sky.rgb)*mix(1.,.518,ss(4.,26.,mid));
   return vec4f(c*alpha,alpha);

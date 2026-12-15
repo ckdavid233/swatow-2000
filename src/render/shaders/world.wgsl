@@ -14,6 +14,8 @@ fn readInk(st:vec2f,entry:i32)->vec4f{
  return textureSample(letters,edgeSam,vec2f(local.x,(local.y+f32(entry&1))*.5),entry>>1);
 }
 fn groundContact(p:vec3f)->f32{
+ let dressed=select(1.,ss(.617,.857,G.misc.z),G.table.x>1.5 && G.misc.z>0.);
+ if(dressed<.001){return 1.;}
  let loc=vec2u(clamp(floor(p.xz/2.25+vec2f(48.,60.)),vec2f(0.),vec2f(143.,214.)));
  let pos=(loc.y*144u+loc.x)*4u;
  var strength=1.;
@@ -26,11 +28,13 @@ fn groundContact(p:vec3f)->f32{
   let k=sat(1.-dot(q,q));
   strength*=1.-k*k*c.w;
  }
- return max(.068,strength);
+ return mix(1.,max(.068,strength),dressed);
 }
 // ASSEMBLY
 // MECHANISMS
 struct Vertex{
+ @builtin(vertex_index) vertex:u32,
+ @builtin(instance_index) base:u32,
  @location(0) position:vec3f,
  @location(1) normal:vec4f,
  @location(2) uv:vec2f,
@@ -48,13 +52,14 @@ struct Vary{
  @location(5) radiance:vec4f,
  @location(6) secondary:vec2f,
  @location(7) rest:vec3f,
+ @location(8) plane:f32,
 }
 fn sway(v:Vertex)->vec3f {
  var p=v.position;let section=i32(v.ids>>21u);
  let lv=inspect();
  if(section>=100){p=drive(p,section,false);}
  if(section==39){p=wheeling(p,v.normal.xyz,false);}
- if(G.misc.z>0.){
+ if(G.misc.z>0. && G.table.x<1.5){
   p=assemblyPosition(p,section,i32((v.ids>>10u)&2047u));
  }
  if((section==4||section==5)&&(lv==0||lv>=303)){
@@ -74,7 +79,7 @@ fn sway(v:Vertex)->vec3f {
 fn invisible(id:u32)->bool{
  let level=inspect();let a=i32((id>>10u)&2047u);
  if((id>>21u)==39u&&(G.sun.w<.109||(G.misc.z>0.&&G.misc.z<.824))){return true;}
- if(G.misc.z>0.){
+ if(G.misc.z>0. && G.table.x<1.5){
   let sec=i32(id>>21u);
   if(sec==1||sec==19){return G.misc.z<.128;}
   if(roofSection(sec)){
@@ -88,25 +93,28 @@ fn invisible(id:u32)->bool{
  return level>0&&level<600&&a>level;
 }
 @vertex fn street(v:Vertex)->Vary{
- let p=sway(v);
+ let piece=mount(sway(v),v.vertex+v.base);
+ let p=piece.xyz;
  var clip=G.vp*vec4f(p,1.);
- if(invisible(v.ids)){clip=vec4f(0.,0.,-1.,1.);}
+ if(piece.w< -9999. || invisible(v.ids)){clip=vec4f(0.,0.,-1.,1.);}
  var N=v.normal.xyz;
  if((v.ids>>21u)==39u){N=wheeling(v.position,N,true);}
  if((v.ids>>21u)>=100u){N=drive(N,i32(v.ids>>21u),true);}
- return Vary(clip,p,N,vec2f(v.uv.x,1.-v.uv.y),v.color.rgb*v.color.rgb*1.031,v.ids,v.radiance,vec2f(v.normal.w,v.color.w),v.position);
+ return Vary(clip,p,N,vec2f(v.uv.x,1.-v.uv.y),v.color.rgb*v.color.rgb*1.031,v.ids,v.radiance,vec2f(v.normal.w,v.color.w),v.position,piece.w);
 }
 struct Cast{
- @builtin(position) pos:vec4f, @location(0) uv:vec2f, @location(1) @interpolate(flat) ids:u32, @location(2) world:vec3f
+ @builtin(position) pos:vec4f, @location(0) uv:vec2f, @location(1) @interpolate(flat) ids:u32, @location(2) world:vec3f, @location(3) plane:f32
 }
 @vertex fn blocker(v:Vertex)->Cast{
- let displaced=sway(v);
+ let piece=mount(sway(v),v.vertex+v.base);
+ let displaced=piece.xyz;
  var clip=G.sunVP*vec4f(displaced,1.);
- if(invisible(v.ids)){clip=vec4f(0.,0.,-1.,1.);}
- return Cast(clip,vec2f(v.uv.x,1.-v.uv.y),v.ids,displaced);
+ if(piece.w< -9999. || invisible(v.ids)){clip=vec4f(0.,0.,-1.,1.);}
+ return Cast(clip,vec2f(v.uv.x,1.-v.uv.y),v.ids,displaced,piece.w);
 }
 @fragment fn shadow(i:Cast){
- if(G.misc.z>0. && assemblyClipped(i.world,i.ids)){discard;}
+ if(i.plane<0.){discard;}
+ if(G.misc.z>0. && G.table.x<1.5 && assemblyClipped(i.world,i.ids)){discard;}
  if((i.ids>>21u)==4u){
   let m=stock[i.ids&1023u];
   let q=textureSampleLevel(tiles,repeatSam,i.uv,i32(m.info.y),2.6);
@@ -163,7 +171,8 @@ fn padEdges(p:vec2f)->f32{
  let part=i32(i.ids>>21u);
  let test=inspect();
  let p=i.p;
- if(G.misc.z>0. && assemblyClipped(i.p,i.ids)){discard;}
+ if(i.plane<0.){discard;}
+ if(G.misc.z>0. && G.table.x<1.5 && assemblyClipped(i.p,i.ids)){discard;}
  if(G.screen.y>.5&&G.screen.y<1.5&&(p.y<.068||kind==2||kind==3)){discard;}
  if(G.screen.y>1.5&&(dot(p,G.mirrorClip.xyz)+G.mirrorClip.w<.005||kind==74||kind==118)){discard;}
  var n=normalU(i.normal);let eye=G.eye.xyz-p;

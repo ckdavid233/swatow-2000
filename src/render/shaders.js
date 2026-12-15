@@ -2,6 +2,10 @@ import birds from './shaders/swifts.wgsl'
 import roofscape from './surfaces/roofscape.wgsl'
 import { glass as silverProfile } from '../shared/silvering.js'
 import silverSource from './shaders/silvering.wgsl'
+import taskLights from './shaders/task-lights.wgsl'
+import elevation from './shaders/elevation.wgsl'
+import drawing from './shaders/drawing.wgsl'
+import fitting from './shaders/fitting.wgsl'
 import assembly from './shaders/assembly.wgsl'
 import mechanismsTemplate from './shaders/mechanisms.wgsl'
 import { TOY, fromHall } from '../shared/department.js'
@@ -81,7 +85,7 @@ const silvering =
 const light =
   consomme.replace('/* BOWL_CENTRE */', broth.map((x) => x.toFixed(8)).join(',')) +
   '\n' +
-  lightTemplate.replace('// SILVERING', () => silvering)
+  lightTemplate.replace('// SILVERING', () => [silvering, drawing, taskLights].join('\n'))
 const base = layout.replace('// PROBE_LAYOUT', () => siteShader())
 // The deferred pass is one material dispatch. Keep the ordering explicit:
 // a few generic texture predicates are fallbacks for older street meshes.
@@ -89,7 +93,7 @@ const chain = [paving, shopfronts, finishes, fixtures, masonry, roofscape, light
   .map((code) => code.trim())
   .join('else ')
 const world = worldTemplate
-  .replace('// ASSEMBLY', () => assembly)
+  .replace('// ASSEMBLY', () => [assembly, fitting, elevation].join('\n'))
   .replace('// MECHANISMS', () => mechanisms + '\n' + birds)
   .replace('// SURFACE_CHAIN', () => chain)
   .replace('// DETAIL_SURFACES', () => [department, cookshop, tabletop, snack, peach, cake].join('\n'))

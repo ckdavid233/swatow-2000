@@ -28,6 +28,12 @@ if(kind==96||kind==97){
      n=perturb(n,p,site*3.491,scratches(site*3.491,3),.127);roughness=.873;
    }else{
      a*=vec3f(1.,.98,.961)*(1.-.24*stain);
+     // Matte postcard, warm unbleached fibres and ragged absorbent ink.
+     // Suppress the white highlight of a glazed shop sign on horizontal paper.
+     if(G.table.x==12.){
+        a=pow(max(a,vec3f(.0005)),vec3f(1.128))*vec3f(.521,.48,.422);
+        metal=.0;
+     }
      n=perturb(n,p,site*21.1,scratches(site*21.1,3),.067);roughness=.678;
    }
   }else if(kind==60){

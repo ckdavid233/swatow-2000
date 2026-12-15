@@ -16,6 +16,7 @@ import {
   renderAttach,
   samplerClamp,
 } from './device.js'
+import { prepareAssembly } from './assembly/program.js'
 import { shaders } from './shaders.js'
 import { sceneAssets } from '../runtime/state.js'
 import { loadClearance } from '../gameplay/collision.js'
@@ -198,6 +199,7 @@ async function assets() {
     spatialLayer('field.gz', sceneAssets.world.bulbs.length, true),
     spatialLayer('roofs.gz', 1),
     loadClearance(),
+    prepareAssembly(sceneAssets.world.vertices),
   ])
   const dataPromise = (async () => {
     const [v, ix] = await Promise.all([inflate('plaster.gz', 32), inflate('detail.gz', 4)])

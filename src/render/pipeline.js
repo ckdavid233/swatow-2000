@@ -28,6 +28,9 @@ import {
 import { skyEase } from '../ui/panel.js'
 import { eye } from '../camera/views.js'
 import { drawState, playClock, sceneAssets } from '../runtime/state.js'
+import { initTaskLights, castTaskLights } from './assembly/task-lights.js'
+import { drawElevation, drawingLayer, prepareDrawing } from './assembly/elevation.js'
+import { staging, changeSetup, hasDrawing } from './assembly/program.js'
 import { shaders } from './shaders.js'
 import { actuators, detail, floorMarks, terrain, words } from './resources.js'
 import { envBank, glassLayer, lightSet, prepareProbes, shootProbes } from './mirrors.js'
@@ -258,7 +261,7 @@ function param(mirrored = false) {
   if (config.manualSun != null) {
     let sunlit = clip((config.manualSun + 4) / 23),
       atten = lerp(0.316, 1.21, sunlit)
-    k = (0.069 + 1.534 * sunlit) * (1 - rain * 0.67)
+    k = (0.069 + 1.534 * sunlit) * (1 - rain * 0.67) * (config.sunPower ?? 1)
     sky = sky.map((c) => c * atten)
     if (config.manualSun < 8) art = Math.max(art, 0.76)
   }
@@ -375,6 +378,7 @@ async function prepare() {
   zShadow = drawState.vidQuality > 0.4 ? 4096 : 2048
   skyShadow = newTexture(zShadow, zShadow, 'depth32float')
   sourceTex = newTexture(1, 1, hdr)
+  if (hasDrawing()) await prepareDrawing(pass, geo, baseU)
   let geometryGroup = (u) =>
     createGroup(worldPipe, [
       ubo(u),
@@ -386,22 +390,27 @@ async function prepare() {
       samplerClamp,
       ubo(floorMarks),
       ubo(actuators),
+      ubo(staging),
     ])
   shopU = uniformBuffer()
   shopBind = geometryGroup(shopU)
   viewMat = geometryGroup(baseU)
   turnMat = geometryGroup(flipU)
-  shadowMat = createGroup(sunPipe, [
-    ubo(baseU),
-    ubo(sceneAssets.metalBank),
-    terrain.createView(),
-    samplerWrap,
-    null,
-    null,
-    null,
-    null,
-    ubo(actuators),
-  ])
+  const depthBind = (u) =>
+    createGroup(sunPipe, [
+      ubo(u),
+      ubo(sceneAssets.metalBank),
+      terrain.createView(),
+      samplerWrap,
+      null,
+      null,
+      null,
+      null,
+      ubo(actuators),
+      ubo(staging),
+    ])
+  shadowMat = depthBind(baseU)
+  initTaskLights(hasDrawing(), depthBind)
   await prepareProbes()
   if (typeof prepareRain == 'function') await prepareRain()
 }
@@ -432,6 +441,7 @@ function allocate(w, h) {
       mirrorView,
       envBank,
       isMirror ? undefined : shopCamera.image.createView(),
+      !isMirror && hasDrawing() ? drawingLayer(tex, W, H) : undefined,
     )
     return { w: W, h: H, layers, depth, image, group }
   }
@@ -499,7 +509,8 @@ function drawCells(p, mode, matrix) {
     pg = 0
   function flush() {
     if (num > 0) {
-      p.drawIndexed(num, 1, lo, -(GPUCache.regions?.[pg]?.first || 0))
+      const base = GPUCache.regions?.[pg]?.first || 0
+      p.drawIndexed(num, 1, lo, -base, base)
       timed.calls++
       timed.faces += num / 3
       num = 0
@@ -635,6 +646,7 @@ const phasesAA = Array.from({ length: 16 }, (_, k) => [
 ])
 function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   if (!viewMat || abortReason) return
+  changeSetup(config.cityPrint)
   timed.calls = 0
   timed.faces = 0
   timed.steps = drawState.stepCount
@@ -659,14 +671,15 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   previousOffset = offset
   device.queue.writeBuffer(baseU, 0, frame)
   device.queue.writeBuffer(flipU, 0, mirror)
+  const cmd = device.createCommandEncoder({ label: 'Xiao Gong Yuan ' + drawState.stepCount })
+  if (sampleNo <= 1) castTaskLights(config.cityPrint, sceneAssets.world.bulbs, cmd, frame, sunPipe, drawCells)
   for (let k of [0, 1]) {
     frame.set(k ? [0, 2.42, 0, 0] : [2.53, 0, 0, 0], 116)
     device.queue.writeBuffer(weights[k], 0, frame)
   }
-  const cmd = device.createCommandEncoder({ label: 'Xiao Gong Yuan ' + drawState.stepCount })
   if (
     drawState.shadowDirty ||
-    config.grow > 0 ||
+    (config.grow > 0 && sampleNo <= 1) ||
     (drawState.vidQuality > 1 && playClock.simTime - t0Shadow > 0.339 && frame[75] > 0.12)
   ) {
     sunRender(cmd)
@@ -677,8 +690,14 @@ function draw(sampleNo = 0, sampleLimit = 0, subpixel = null) {
   shootProbes(cmd, frame)
   if (frame[89] > 0.059 || config.stage > 700) streetView(cmd, targetMirror, true)
   renderMirrors(cmd, frame)
+  if (config.cityPrint > 1 && config.tone > 0 && config.grow < 0.7)
+    drawElevation(cmd, scenery.depth, drawCells, vp)
   streetView(cmd, scenery, false)
-  if (typeof renderRain == 'function' && (!config.grow || config.grow > 0.984)) renderRain(cmd, frame)
+  if (
+    typeof renderRain == 'function' &&
+    (!config.grow || config.grow > (config.cityPrint > 1 ? 0.692 : 0.984))
+  )
+    renderRain(cmd, frame)
   const b = drawState.stepCount % 2,
     sets = gridBinds[b]
   fullPass(cmd, resolveTemporal, sets.aa, backBuffer[b])

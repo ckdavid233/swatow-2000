@@ -14,6 +14,7 @@ struct Bulb {location:vec4f, energy:vec4f, axis:vec4f}
 @group(0) @binding(13) var distanceMap:texture_2d_array<f32>;
 @group(0) @binding(14) var probes:texture_2d_array<f32>;
 @group(0) @binding(15) var dressing:texture_2d<f32>;
+@group(0) @binding(16) var elevation:texture_2d<f32>;
 fn shadeLocal(d:vec3f,layer:u32,nl:f32)->f32{
  let face=polarFace(d);let faceNo=i32(face.z);
  let w=i32(textureDimensions(distanceMap).x)/2;
@@ -213,9 +214,22 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
  if(z>.999998){
   if(debugStep(601,604)||debugStep(1001,1006)||debugStep(101,104)){return vec4f(select(vec3f(.186,.209,.205),vec3f(0.),lv>=1001),220.);}
   let color=environment(-v,0.);
+  if(G.table.x>1.5 && G.misc.w>0.){
+    let k=ss(.312,.681,G.misc.z);
+    return vec4f(addDrawing(st,220.,mix(vellum(st),color,k)),220.);
+  }
   return vec4f(mix(color,vec3f(.587,.632,.654),sat(G.misc.w*3.1)),220.);
  }
- let m=textureLoad(paint,pix,0);let f=textureLoad(normalR,pix,0);let ir=textureLoad(bake,pix,0);
+ let m=textureLoad(paint,pix,0);let f=textureLoad(normalR,pix,0);var ir=textureLoad(bake,pix,0);
+ // Precomputation describes a fully served table. On an empty plate use
+ // view-space contact only; add the baked fine crevices at set-down.
+ let isTray=G.table.x==5.||G.table.x==6.;
+ let blank=select(.0,invs(.717,.953,G.misc.z),isTray&&G.misc.z>0.);
+ let service=blank;
+ if(blank>.001){
+   let clean=vec4f(.868,.036,.251,.044);
+   ir=mix(ir,clean,service);
+ }
  let n=normalU(f.xyz*2.-1.);let rough=f.w;
  let h=textureLoad(glows,pix,0);let lamp=h.rgb*h.rgb*20.;
  let wet=h.w;
@@ -266,7 +280,7 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
    let l=to*inverseSqrt(r2);let cosine=sat(dot(l,n));
    let cut=sq(sat(1.-r2/sq(s.location.w)));
    let angular=select(1.,.24+.76*ss(-.36,.788,-dot(l,s.axis.xyz)),dot(s.axis.xyz,s.axis.xyz)>.18);
-   let lightShadow=shadeLocal(-to,id,cosine);
+   let lightShadow=workShadow(p,n,id,cosine,hash,mix(shadeLocal(-to,id,cosine),.907,blank));
    let energy=s.energy.xyz*(cut*angular*s.energy.w/(.432+r2))*lightShadow;
    fill+=energy*(.036+.877*cosine);
    shine+=energy*(cosine*streetLight)*reflectance(f0,rough,n,v,l);
@@ -356,7 +370,9 @@ fn traceModel(p:vec3f,d:f32,st:vec2f,z:f32,paper:vec3f)->vec3f{
   sum=vec3f(.821,.802,.753)*(.159+.622*shadowed*nl+.303*max(.0,n.y)+select(.04,.139*ir.y,lv==601))*select(ao,ambientOcclusion,lv==601);
   if(lv<=104&&p.y<.084){sum*=.481;}
  }
- if(G.misc.w>0.){
+ if(G.table.x>1.5 && G.misc.w>0.){
+   sum=addDrawing(st,d,engraving(p,n,st,z,d,sum,ambientOcclusion,shadowed));
+ }else if(G.misc.w>0.){
   var mask=ss(-.019,.052,G.misc.w-.683*(1.-st.y)-.195*st.x);
   if(G.table.x>.5){
     // A physical wavefront travels from the foundation to the street mouths.

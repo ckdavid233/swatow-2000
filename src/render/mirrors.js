@@ -1,3 +1,5 @@
+import { workingLightViews } from './assembly/task-lights.js'
+import { staging } from './assembly/program.js'
 import {
   M4,
   config,
@@ -66,7 +68,15 @@ function lensFace(p, k) {
   let proj = new M4().set(...sx, 0, ...sy, 0, ...sz.map((x) => x * m), -m * N, ...sz, 0)
   return proj.multiply(new M4().makeTranslation(-p[0], -p[1], -p[2]))
 }
-function lightSet(u, layers, depth, reflected, probes, shop = sourceTex.createView()) {
+function lightSet(
+  u,
+  layers,
+  depth,
+  reflected,
+  probes,
+  shop = sourceTex.createView(),
+  draft = sourceTex.createView(),
+) {
   return createGroup(lighting, [
     ubo(u),
     ...layers.map(sampleView),
@@ -81,6 +91,8 @@ function lightSet(u, layers, depth, reflected, probes, shop = sourceTex.createVi
     lightDepth.createView(),
     probes.createView(),
     shop,
+    draft,
+    ...workingLightViews(),
   ])
 }
 async function prepareProbes() {
@@ -120,6 +132,7 @@ async function prepareProbes() {
         samplerClamp,
         ubo(floorMarks),
         ubo(actuators),
+        ubo(staging),
       ])
       return { pos, matrix, params: u, image, lighting, bind }
     }),
