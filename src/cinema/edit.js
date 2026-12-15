@@ -30,7 +30,7 @@ export const edits = [
   [14, 'stamp', stamp, 0.83, 40, 32, [2.014, 0.027, -0.036], 1.66],
   [18.5, 'shops', shops, 0.96, 32, 37, [1.705, -0.061, -0.004], 5.23, true],
   [27.5, 'rain', rain, 0.982, 38, 53, [1.636, -0.114, 0.022]],
-  [32.5, 'doorway', doorway, 0.86, 32, 35, [1.629, 0.006, 0.014], 4.81, true],
+  [32.5, 'doorway', doorway, 0.86, 32, 35, [1.818, 0.023, 0.014], 4.81, true],
   [41, 'peach', peach, 1.167, 44, 27, [2.095, 0.012, -0.012], 4.432],
   [48.5, 'griddle', griddle, 0.947, 42, 48, [1.811, 0.01, -0.036], 3.745],
   [55.5, 'closingTime', closingTime, 1.173, 36, 36, [1.564, -0.003, 0.006], 5.86, true],
@@ -40,7 +40,7 @@ export const edits = [
   [85, 'fishAtHome', fishAtHome, 1.187, 36, 38, [2.036, -0.026, -0.071], 4.643],
   [93, 'relief', relief, 1.364, 38, 42, [1.451, 0.018, 0.006], 9.893, true],
   [107.5, 'lamplight', lamplight, 1.098, 40, 42, [1.441, 0.033, -0.031]],
-  [113.5, 'plaque', plaque, 1.535, 42, 34, [2.263, 0.002, 0.009]],
+  [113.5, 'plaque', plaque, 1.535, 42, 34, [2.39, 0.012, 0.008]],
 ].map(([seconds, name, shot, hold, samples, angle, gate, construction = 0, engrave = false], i, list) => ({
   inPoint: seconds * fps,
   end: (list[i + 1]?.[0] ?? duration) * fps,
